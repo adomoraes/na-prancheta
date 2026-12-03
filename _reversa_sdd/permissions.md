@@ -1,54 +1,57 @@
-# Matriz de Permissões e Perfis de Acesso (RBAC) — Na Prancheta
+# Matriz de Permissões e Controle de Acesso (RBAC & Multi-Tenant) — Na Prancheta
 
-> Gerado pelo **Reversa Detetive** em 18/09/2026  
+> Gerado pelo **Reversa Detetive** em 05/11/2026  
 > Nível de Documentação: **Detalhado**  
-> Escopo: Perfis de usuário, papéis operacionais e matriz RBAC/ACL
+> Escopo: Papéis de usuário (`NivelAcesso`), guardas de frontend (`AuthContext`) e middlewares de backend (`auth:sanctum`, `CheckRole`, `EnsureTenantContext`)
 
 ---
 
-## 1. Descrição dos Perfis de Acesso (`NivelAcesso`)
+## 1. Hierarquia de Perfis (`NivelAcesso`)
 
-O sistema define 5 níveis de acesso que orientam a navegação e as ações operacionais no vestiário e no dia de jogo:
-
-1. **Atleta (`atleta`)**: Perfil do jogador convencional. Focado em consultar dados da partida (adversário, horário, local e rota GPS), confirmar própria presença em 1 toque, conferir o cronômetro do vestiário e acompanhar o scout.
-2. **Comissão Técnica (`tecnico`)**: Treinador e auxiliares. Responsáveis pela condução do cronograma do vestiário, escalação tática dos 11 titulares no esquema 4-3-3, gestão de reservas e aplicação da regra de corte por atraso (T-35).
-3. **Tesoureiro do Dia (`financeiro`)**: Atleta ou membro designado para coordenar as finanças da rodada. Acompanha a meta de arbitragem (R$ 300,00), controla o checklist de pagantes/inadimplentes, divulga a chave PIX e emite o boletim financeiro formatado no WhatsApp.
-4. **Almoxarifado (`almoxarifado`)**: Responsável pela custódia física do patrimônio da agremiação (malas de jogo, uniformes, bolsão de bolas e kits de treino). Exerce a governança do checklist de fechamento pós-jogo que condiciona a liberação da resenha social.
-5. **Geral (`geral`)**: Perfil administrativo global da agremiação com visão irrestrita de todos os módulos.
-
----
-
-## 2. Matriz de Permissões (RBAC)
-
-| Módulo / Funcionalidade | Ação Específica | Atleta | Técnico | Tesoureiro | Almoxarifado | Geral | Confiança |
-|---|---|:---:|:---:|:---:|:---:|:---:|---|
-| **Protocolo de Vestiário** | Visualizar cronômetro regressivo T-X | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Protocolo de Vestiário** | Consultar regras disciplinares e atraso | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Ficha da Partida** | Visualizar data, horário, adversário e GPS | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Ficha da Partida** | Confirmar / alterar própria presença (1 toque) | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Ficha da Partida** | Visualizar quadro geral de presenças do elenco | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Prancheta Tática** | Visualizar formação tática 4-3-3 | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Prancheta Tática** | Alterar titulares e reservas no campo | 🚫 | ✅ | 🚫 | 🚫 | ✅ | 🟢 CONFIRMADO |
-| **Prancheta Tática** | Liberar escalação oficial na preleção (T-35) | 🚫 | ✅ | 🚫 | 🚫 | ✅ | 🟢 CONFIRMADO |
-| **Prancheta Tática** | Burlar trava de atraso de atleta após T-35 | 🚫 | 🚫 | 🚫 | 🚫 | 🚫 | 🟢 CONFIRMADO (Trava estrita) |
-| **Tesoureiro / Vaquinha** | Visualizar métricas e total arrecadado | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Tesoureiro / Vaquinha** | Alternar status de pagamento (Pago / Cobrar) | 🚫 | 🚫 | ✅ | 🚫 | ✅ | 🟢 CONFIRMADO |
-| **Tesoureiro / Vaquinha** | Copiar chave PIX do Tesoureiro | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Tesoureiro / Vaquinha** | Gerar e copiar resumo formatado para WhatsApp | 🚫 | 🚫 | ✅ | 🚫 | ✅ | 🟢 CONFIRMADO |
-| **Scout Pós-Jogo** | Visualizar estatísticas do time e MVP | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Scout Pós-Jogo** | Incrementar/decrementar gols e assistências | 🚫 | ✅ | 🚫 | 🚫 | ✅ | 🟡 INFERIDO |
-| **Scout Pós-Jogo** | Eleger o Craque do Jogo (MVP) | 🚫 | ✅ | 🚫 | 🚫 | ✅ | 🟡 INFERIDO |
-| **Almoxarifado** | Consultar acervo de patrimônio e malas | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Almoxarifado** | Marcar checklist de recolhimento de uniformes | 🚫 | 🚫 | 🚫 | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Almoxarifado** | Liberar status da resenha social do elenco | 🚫 | 🚫 | 🚫 | ✅ | ✅ | 🟢 CONFIRMADO |
-| **Elenco / Onboarding** | Cadastrar novo atleta (Self-Onboarding) | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
+| Papel (`role`) | Escopo | Descrição Operacional | Evidência |
+|---|---|---|---|
+| **Visitante (Anônimo)** | Público (Somente Leitura) | Acessa a Landing Page comercial, envia leads de investidor, cria novo clube (onboarding) e consulta fichas públicas de partidas compartilhadas no WhatsApp (`GET /api/partidas/{id}`). | `routes/api.php:21-67`, `AuthContext.tsx:174-177` 🟢 |
+| **`atleta`** | Agremiação (`time_id`) | Confirma própria presença em 1 toque, registra chegada ao vestiário, consulta cronômetro $T-X$, visualiza scouts e realiza auto-cadastro de elenco. | `routes/api.php:50,71-72`, `AuthContext.tsx:190-192` 🟢 |
+| **`tecnico`** | Agremiação (`time_id`) | Comissão técnica: monta e salva a escalação 4-3-3 na Prancheta Tática (respeitando a trava $T-35$) e registra scouts/MVP pós-jogo. | `routes/api.php:75,85` 🟢 |
+| **`financeiro`** *(alias `tesoureiro`)* | Agremiação (`time_id`) | Tesoureiro do Dia: dá baixa individual nos pagamentos PIX da vaquinha, gera resumo para WhatsApp e encerra a vaquinha transferindo excedente ao caixa. | `routes/api.php:78-79`, `User.php:60` 🟢 |
+| **`almoxarifado`** | Agremiação (`time_id`) | Custodiante das malas: executa o checklist pós-jogo (`fechar-malas`) que destrava a resenha social. | `routes/api.php:82` 🟢 |
+| **`geral`** *(alias `admin`)* | Agremiação (`time_id`) | Diretoria operacional do clube: acesso irrestrito a todas as abas e mutações de jogo do clube (`tatica`, `financeiro`, `almoxarifado`, `scout`) e branding, **exceto** rotas exclusivas `root`. | `User.php:59,77-82`, `AuthContext.tsx:185-187` 🟢 |
+| **`gestor`** | Agremiação (`time_id`) | Administrador contratante da agremiação criado no onboarding whitelabel: configura identidade visual (escudo/cores) e gerencia planos e faturas PIX/Cartão. | `OnboardingController.php:66`, `TenantBrandingController.php:58` 🟢 |
+| **`root`** | Global (Plataforma) | Superusuário mestre da plataforma: único autorizado em `/api/admin/*` (9 módulos de backoffice global) e em `/api/auth/impersonate` (suporte auditado a qualquer agremiação). | `User.php:71-74`, `routes/api.php:90`, `AdminController.php:850` 🟢 |
 
 ---
 
-## 3. Segurança e Lacunas de Controle de Acesso (🔴 LACUNAS)
+## 2. Matriz Completa de Permissões (RBAC)
 
-1. **Ausência de Autenticação Segura (Client-Side Trust)**:
-   - Atualmente, a alternância de perfil no [`src/components/Header.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/Header.tsx) é puramente visual e acionada por botões na barra superior sem validação de credencial, senha, PIN ou token de sessão.
-   - Qualquer usuário com acesso à aplicação pode comutar para o perfil de "Tesoureiro" ou "Comissão Técnica" e manipular dados.
-2. **Recomendação de Evolução**:
-   - Implementar autenticação via WhatsApp / Link Mágico com tokens temporários (ex: PIN de 4 dígitos para a Comissão Técnica e para o Tesoureiro do Dia).
+| Recurso / Endpoint / Tela | Ação | Anônimo | `atleta` | `tecnico` | `financeiro` | `almoxarifado` | `gestor` | `geral` | `root` | Confiança |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| **Landing Page & ROI** | Visualizar vitrine e simular ROI | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Leads Comerciais** | `POST /api/leads/investor` (`throttle:10,1`) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Onboarding Whitelabel** | `POST /api/onboarding` e `GET /api/planos` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Ficha & Protocolo T-X** | `GET /api/partidas/{id}` e `/protocolo-vestiario` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Leitura da Rodada** | `GET .../escalacao`, `/vaquinha`, `/almoxarifado`, `/scouts` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Presença & Chegada** | `POST /api/partidas/{id}/presencas` e `/chegada` | 🚫 (401) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Auto-cadastro Elenco** | `POST /api/atletas` | 🚫 (401) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Prancheta Tática 4-3-3** | `POST /api/partidas/{id}/escalacao` | 🚫 (401) | 🚫 (403) | ✅ | 🚫 (403) | 🚫 (403) | 🚫 (403) | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Burlar Trava Atraso T-35** | Escalar atrasado como titular | 🚫 | 🚫 | 🚫 (422) | 🚫 | 🚫 | 🚫 | 🚫 (422) | 🚫 (422) | 🟢 CONFIRMADO |
+| **Vaquinha & Caixa** | `POST .../vaquinha/{atletaId}/baixa` e `/encerrar` | 🚫 (401) | 🚫 (403) | 🚫 (403) | ✅ | 🚫 (403) | 🚫 (403) | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Almoxarifado / Malas** | `POST .../almoxarifado/fechar-malas` | 🚫 (401) | 🚫 (403) | 🚫 (403) | 🚫 (403) | ✅ | 🚫 (403) | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Scout Pós-Jogo & MVP** | `POST .../scouts/{atletaId}` | 🚫 (401) | 🚫 (403) | ✅ | 🚫 (403) | 🚫 (403) | 🚫 (403) | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Branding do Clube** | `PUT /api/tenant/branding` | 🚫 (401) | 🚫 (403) | 🚫 (403) | 🚫 (403) | 🚫 (403) | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Assinatura & Checkout** | `POST /api/assinaturas/checkout` & `GET /minha` | 🚫 (401) | ✅* | ✅* | ✅* | ✅* | ✅ | ✅ | ✅ | 🟢 CONFIRMADO |
+| **Backoffice Global** | Todas as rotas `/api/admin/*` | 🚫 (401) | 🚫 (403) | 🚫 (403) | 🚫 (403) | 🚫 (403) | 🚫 (403) | 🚫 (403) | ✅ | 🟢 CONFIRMADO |
+| **Personificação Suporte** | `POST /api/auth/impersonate` | 🚫 (401) | 🚫 (403) | 🚫 (403) | 🚫 (403) | 🚫 (403) | 🚫 (403) | 🚫 (403) | ✅ | 🟢 CONFIRMADO |
+
+*\*Nota: Qualquer usuário autenticado vinculado a um `time_id` consegue consultar/quitar a fatura do próprio clube em `BillingController`, destravando o clube caso esteja suspenso.*
+
+---
+
+## 3. Guardas Transversais de Segurança
+
+1. **Autenticação Bearer Token (`Laravel Sanctum`)** 🟢 CONFIRMADO:
+   - Tokens emitidos em `personal_access_tokens` e enviados via header `Authorization: Bearer <token>`.
+   - Respostas `401 Unauthorized` acionam o evento global `auth:session-expired` no frontend, limpando credenciais obsoletas e exibindo o `LoginModal`.
+2. **Guarda de Inadimplência / Trial Expirado (`EnsureTenantContext`)** 🟢 CONFIRMADO:
+   - Se `$time->isSuspenso()` for verdadeiro, qualquer requisição mutatória (`POST`, `PUT`, `PATCH`, `DELETE`) de usuários não-ROOT fora de `/api/assinaturas/*` e `/api/auth/*` é bloqueada com `HTTP 402 Payment Required`.
+3. **Auditoria de Personificação (`ImpersonationLog`)** 🟢 CONFIRMADO:
+   - Toda entrada e saída de modo suporte por um operador `root` grava `root_user_id`, `time_id`, `action` (`start`/`stop`), `ip_address` e `user_agent`.

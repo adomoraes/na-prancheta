@@ -1,25 +1,31 @@
-# Diagrama C4 — Nível 2: Containers da Aplicação
+# Diagrama C4 — Nível 2: Containers — Na Prancheta
 
-> Decomposição do sistema em containers lógicos de execução e armazenamento
+> Arquitetura de execução, armazenamento e comunicação entre containers
 
 ```mermaid
-C4Container
-    title Diagrama de Containers — Na Prancheta
+flowchart TB
+    User(["Usuários Mobile / Desktop"])
 
-    Person(usuario, "Usuário / Elenco", "Atleta, técnico, tesoureiro ou almoxarife acessando via smartphone ou computador.")
+    subgraph Edge["Proxy Reverso & TLS (Coolify / Traefik)"]
+        Traefik["Traefik Reverse Proxy\n(HTTPS Let's Encrypt: app.* e api.*)"]
+    end
 
-    System_Boundary(c1, "Na Prancheta") {
-        Container(spa, "Single Page Application (SPA)", "React 19, TypeScript, Vite, Tailwind CSS v4, Motion", "Fornece interface web interativa, gestão de estado reativa e lógica de negócio de vestiário.")
-        ContainerDb(storage, "Armazenamento Local (LocalStorage)", "Web Storage API (JSON)", "Persiste coleções de atletas, evento ativo, presenças, coletas financeiras e registros de scout.")
-        Container(mockData, "Módulo de Semente / Fallback", "TypeScript (initialData.ts)", "Fornece os dados padrão do elenco inicial (15 atletas), fardamentos e partida configurada.")
-    }
+    subgraph Platform["Containers Na Prancheta (docker-compose.prod.yml)"]
+        WebSPA["Frontend Web Container\n[Nginx + React 19 + Vite 6 + Tailwind v4]\nServe bundle estático SPA e assets PWA"]
+        SW["Service Worker & LocalStorage\n[Workbox 7 + Web Storage]\nCache offline, manifesto standalone e sessão"]
+        ApiBackend["Backend API Container\n[Nginx + PHP 8.2-FPM + Laravel 11 + Supervisor]\nREST API Multi-Tenant, Sanctum, RBAC, Scramble OpenAPI"]
+        Database[("Banco de Dados Relacional\n[PostgreSQL 16 Alpine / SQLite dev]\n20 tabelas de domínio, billing, cache e filas")]
+    end
 
-    System_Ext(gemini, "Google Gemini API", "API REST de Inteligência Artificial para geração e análise de dados esportivos.")
-    System_Ext(maps, "Google Maps", "Serviço de geolocalização e rotas.")
+    GoogleGIS["Google OAuth TokenInfo API"]
+    PaymentPSP["Provedor de Pagamentos (Webhooks)"]
 
-    Rel(usuario, spa, "Interage com as abas e botões da aplicação", "HTTPS")
-    Rel(spa, storage, "Lê e grava dados persistidos reativamente", "JavaScript API")
-    Rel(spa, mockData, "Carrega dados iniciais quando o LocalStorage está vazio", "Imports TypeScript")
-    Rel(spa, gemini, "Consome modelos generativos via SDK @google/genai", "HTTPS / JSON")
-    Rel(spa, maps, "Abre coordenadas do local da partida", "HTTPS Deep Link")
+    User -->|"HTTPS (443)"| Traefik
+    Traefik -->|"app.dominio"| WebSPA
+    Traefik -->|"api.dominio"| ApiBackend
+    WebSPA <-->|"Precache / Fallback Offline"| SW
+    WebSPA -->|"JSON/HTTPS + Authorization: Bearer"| ApiBackend
+    ApiBackend -->|"TCP 5432 (PDO pgsql) / Transações"| Database
+    ApiBackend -->|"HTTPS GET"| GoogleGIS
+    PaymentPSP -->|"HTTPS POST /api/webhooks/pagamentos"| Traefik
 ```

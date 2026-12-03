@@ -1,28 +1,36 @@
-# Diagrama C4 — Nível 1: Contexto do Sistema
+# Diagrama C4 — Nível 1: Contexto do Sistema — Na Prancheta
 
-> Mapeamento de atores, sistema central e integrações externas
+> Visão macro de personas, fronteira da plataforma SaaS e ecossistema externo
 
 ```mermaid
-C4Context
-    title Diagrama de Contexto do Sistema — Na Prancheta
+flowchart TB
+    subgraph Personas["Personas e Atores"]
+        Visitor["Visitante / Investidor\n(Acessa vitrine, simula ROI ou consulta link público do jogo)"]
+        Gestor["Gestor da Agremiação\n(Cadastra clube, personaliza marca e assina plano)"]
+        Atleta["Atleta do Elenco\n(Confirma presença em 1 toque, vê rota GPS e protocolo T-X)"]
+        Comissao["Comissão Técnica / Tesoureiro / Almoxarife\n(Escala 4-3-3, cobra vaquinha PIX, confere malas e lança scouts)"]
+        RootOp["Operador Global ROOT\n(Administra plataforma e presta suporte via personificação)"]
+    end
 
-    Person(atleta, "Atleta do Elenco", "Jogador que confirma presença, consulta horário/local e acompanha scout e cronômetro.")
-    Person(tecnico, "Comissão Técnica", "Treinador e auxiliares que definem titulares na prancheta 4-3-3, respeitando a trava T-35.")
-    Person(tesoureiro, "Tesoureiro do Dia", "Atleta encarregado de recolher a taxa da partida e prestar contas da arbitragem.")
-    Person(almoxarife, "Almoxarife / Malas", "Responsável pela integridade dos fardamentos, bolas e liberação da resenha.")
+    NaPrancheta["⚽ Plataforma Na Prancheta\n(SaaS Multi-Tenant Mobile-First / PWA + REST API)"]
 
-    System(naPrancheta, "Na Prancheta", "Sistema web integrado de gestão esportiva amadora, protocolo de vestiário, vaquinha, prancheta tática e scout.")
+    subgraph Externos["Sistemas Externos"]
+        GoogleAuth["Google Identity Services\n(Autenticação OAuth 2.0 / id_token)"]
+        PaymentGateway["Gateway de Pagamentos Nacional\n(Liquidação PIX / Cartão & Webhooks)"]
+        WhatsApp["WhatsApp\n(Links de convocação e boletim da vaquinha)"]
+        GoogleMaps["Google Maps / Waze\n(Navegação GPS até a arena)"]
+        Gemini["Google Gemini API\n(Apoio tático generativo opcional)"]
+    end
 
-    System_Ext(geminiApi, "Google Gemini API", "Serviço de IA generativa para análises táticas e relatórios inteligentes.")
-    System_Ext(whatsApp, "WhatsApp", "Canal de comunicação do elenco para envio de avisos e boletins financeiros da vaquinha.")
-    System_Ext(googleMaps, "Google Maps", "Navegação GPS para o endereço e praça esportiva do confronto.")
+    Visitor -->|"Navega na vitrine, envia lead ou abre link de jogo"| NaPrancheta
+    Gestor -->|"Cria clube (trial 14d), define escudo/cores e paga PIX"| NaPrancheta
+    Atleta -->|"Autentica e confirma presença"| NaPrancheta
+    Comissao -->|"Opera prancheta T-35, caixa, malas e scouts"| NaPrancheta
+    RootOp -->|"Gerencia clubes, cadastros globais e personifica tenants"| NaPrancheta
 
-    Rel(atleta, naPrancheta, "Confirma presença, visualiza dados do jogo e scout", "HTTPS")
-    Rel(tecnico, naPrancheta, "Escala equipe 4-3-3 e libera preleção", "HTTPS")
-    Rel(tesoureiro, naPrancheta, "Controla recebimento da taxa e copia chave PIX", "HTTPS")
-    Rel(almoxarife, naPrancheta, "Executa checklist de devolução de materiais", "HTTPS")
-
-    Rel(naPrancheta, geminiApi, "Envia requisições generativas via SDK", "JSON / HTTPS")
-    Rel(naPrancheta, whatsApp, "Transfere resumo formatado de cobrança via Clipboard", "Área de Transferência")
-    Rel(naPrancheta, googleMaps, "Redireciona para rota GPS do campo", "Deep Link HTTP")
+    NaPrancheta -->|"Valida id_token HTTPS"| GoogleAuth
+    PaymentGateway -->|"Notifica pagamento via Webhook POST"| NaPrancheta
+    NaPrancheta -->|"Copia boletim / compartilha ficha"| WhatsApp
+    NaPrancheta -->|"Abre rota do campo"| GoogleMaps
+    NaPrancheta -.->|"Consultas generativas"| Gemini
 ```

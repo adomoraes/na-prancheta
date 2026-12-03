@@ -1,6 +1,6 @@
 # Plano de Exploração — na-prancheta
 
-> Criado pelo Reversa em 2026-09-18
+> Atualizado pelo Reversa em 2026-11-05 (Re-extração completa)
 > Marque cada tarefa com ✅ quando concluída.
 > Você pode editar este plano antes de iniciar: adicione, remova ou reordene tarefas conforme necessário.
 
@@ -25,6 +25,10 @@
 - [x] **Arqueólogo** — Análise do módulo `scout-pos-jogo` ✅
 - [x] **Arqueólogo** — Análise do módulo `almoxarifado-patrimonio` ✅
 - [x] **Arqueólogo** — Análise do módulo `onboarding-elenco` ✅
+- [x] **Arqueólogo** — Análise do módulo `autenticacao-rbac` ✅
+- [x] **Arqueólogo** — Análise do módulo `painel-admin-backoffice` ✅
+- [x] **Arqueólogo** — Análise do módulo `whitelabel-assinaturas` ✅
+- [x] **Arqueólogo** — Análise do módulo `landing-investidores-pwa` ✅
 
 ## Fase 3: Interpretação 🧠
 
@@ -37,16 +41,16 @@
 
 ## Fase 4: Geração 📝
 
-- [x] **Redator** — Specs SDD por componente ✅
-- [x] **Redator** — OpenAPI (não aplicável — SPA local-first) ✅
-- [x] **Redator** — User Stories (se aplicável) ✅
-- [x] **Redator** — Code/Spec Matrix ✅
+- [ ] **Redator** — Specs SDD por componente
+- [ ] **Redator** — OpenAPI (REST API Laravel 11)
+- [ ] **Redator** — User Stories (se aplicável)
+- [ ] **Redator** — Code/Spec Matrix
 
 ## Fase 5: Revisão ✅
 
-- [x] **Revisor** — Revisão cruzada de specs ✅
-- [x] **Revisor** — Resolução de lacunas com o usuário (perguntas em questions.md) ✅
-- [x] **Revisor** — Relatório de confiança final ✅
+- [ ] **Revisor** — Revisão cruzada de specs
+- [ ] **Revisor** — Resolução de lacunas com o usuário (perguntas em questions.md)
+- [ ] **Revisor** — Relatório de confiança final
 
 ---
 

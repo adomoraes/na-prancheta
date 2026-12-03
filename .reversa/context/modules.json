@@ -1,14 +1,23 @@
 {
-  "generated_at": "2026-09-18T12:29:50-03:00",
+  "generated_at": "2026-11-05T16:25:00-03:00",
   "modules": [
     {
       "name": "protocolo-vestiario",
       "path": "src/components/VestiarioTimeline.tsx",
-      "purpose": "Cronograma temporal estrito pré-jogo (T-70, T-50, T-35, T-25), contagem regressiva e Regra Fundamental do Atraso.",
+      "purpose": "Cronograma temporal estrito pré-jogo (T-70, T-50, T-35, T-25), sequência fisiológica em 4 fases e Regra Fundamental do Atraso.",
       "primary_files": [
-        "src/components/VestiarioTimeline.tsx"
+        "src/components/VestiarioTimeline.tsx",
+        "backend/app/Http/Controllers/Api/PartidaController.php",
+        "backend/app/Models/Partida.php"
       ],
       "functions": [
+        {
+          "name": "protocoloVestiario",
+          "file": "backend/app/Http/Controllers/Api/PartidaController.php",
+          "params": ["Request $request", "string $id"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        },
         {
           "name": "VestiarioTimeline",
           "file": "src/components/VestiarioTimeline.tsx",
@@ -19,317 +28,339 @@
       ],
       "entities": [
         {
-          "name": "Evento",
+          "name": "Partida",
           "fields": [
-            { "name": "id", "type": "string", "required": true },
-            { "name": "titulo", "type": "string", "required": true },
-            { "name": "data_hora", "type": "string", "required": true },
-            { "name": "horario_vestiario_t50", "type": "string", "required": true },
-            { "name": "horario_prelecao_t35", "type": "string", "required": false },
-            { "name": "horario_aquecimento_t25", "type": "string", "required": false }
+            { "name": "id", "type": "uuid", "required": true },
+            { "name": "data_partida", "type": "date", "required": true },
+            { "name": "horario_inicio", "type": "time", "required": true },
+            { "name": "status", "type": "string", "required": true }
           ],
           "confidence": "confirmed"
         }
       ],
       "business_rules": [
         {
-          "description": "Atleta que não estiver no vestiário com uniforme e calçado trocados até T-35 min inicia compulsoriamente no banco de reservas.",
-          "location": "src/components/VestiarioTimeline.tsx:76-80",
+          "description": "Atleta que não estiver no vestiário pronto até T-35 min inicia compulsoriamente no banco de reservas.",
+          "location": "backend/app/Http/Controllers/Api/PartidaController.php:66-70",
           "confidence": "confirmed"
         },
         {
-          "description": "Aquecimento neuromuscular obrigatório de campo em 4 fases: Ativação, Mobilidade, Dinâmica e Técnica.",
-          "location": "src/components/VestiarioTimeline.tsx:182-199",
+          "description": "Sequência fisiológica obrigatória de 25 min em 4 fases: Ativação (5m), Mobilidade (7m), Deslocamentos/Saltos (6m) e Ações Técnicas com Bola (7m).",
+          "location": "backend/app/Http/Controllers/Api/PartidaController.php:80-85",
           "confidence": "confirmed"
         }
       ],
       "dependencies": [],
       "algorithms": [
-        "Contagem regressiva viva e derivação de badges de marcos pré-jogo (T-50, T-35, T-25)"
+        "Cálculo de minutos restantes até o apito inicial e determinação automática do marco ativo (T-70, T-50, T-35, T-25)"
       ],
       "complexity": "medium"
     },
     {
       "name": "confirmacao-presenca",
       "path": "src/components/MatchCardConfirmacao.tsx",
-      "purpose": "Ficha do confronto com dados de logística e confirmação de presença expressa em 1 toque (Vou, Não Vou, Dúvida).",
+      "purpose": "Ficha logística da partida e confirmação de presença em 1 toque com fila de espera automática e geração de cota na vaquinha.",
       "primary_files": [
-        "src/components/MatchCardConfirmacao.tsx"
+        "src/components/MatchCardConfirmacao.tsx",
+        "backend/app/Http/Controllers/Api/PresencaController.php",
+        "backend/app/Models/ConfirmacaoPresenca.php"
       ],
       "functions": [
         {
-          "name": "MatchCardConfirmacao",
-          "file": "src/components/MatchCardConfirmacao.tsx",
-          "params": [
-            "evento: Evento",
-            "presencas: EventoPresenca[]",
-            "onUpdatePresenca: (atletaId: string, status: StatusConfirmacao) => void",
-            "currentAtletaId: string"
-          ],
-          "returns": "JSX.Element",
+          "name": "updatePresenca",
+          "file": "backend/app/Http/Controllers/Api/PresencaController.php",
+          "params": ["Request $request", "string $partidaId"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "registrarChegada",
+          "file": "backend/app/Http/Controllers/Api/PresencaController.php",
+          "params": ["Request $request", "string $partidaId", "string $atletaId"],
+          "returns": "JsonResponse",
           "confidence": "confirmed"
         }
       ],
       "entities": [
         {
-          "name": "EventoPresenca",
+          "name": "ConfirmacaoPresenca",
           "fields": [
-            { "name": "id", "type": "string", "required": true },
-            { "name": "evento_id", "type": "string", "required": true },
-            { "name": "atleta_id", "type": "string", "required": true },
-            { "name": "status", "type": "StatusConfirmacao", "required": true },
-            { "name": "respondido_em", "type": "string", "required": true }
+            { "name": "id", "type": "uuid", "required": true },
+            { "name": "partida_id", "type": "uuid", "required": true },
+            { "name": "atleta_id", "type": "uuid", "required": true },
+            { "name": "status", "type": "string", "required": true },
+            { "name": "ordem_fila_espera", "type": "integer", "required": false },
+            { "name": "atrasado_prelecao_t35", "type": "boolean", "required": true }
           ],
           "confidence": "confirmed"
         }
       ],
       "business_rules": [
         {
-          "description": "Botões de confirmação de presença devem ter altura mínima de 52px para uso mobile com 1 toque.",
-          "location": "src/components/MatchCardConfirmacao.tsx:146",
+          "description": "Quando o número de confirmados atinge limite_confirmados (padrão 22), novas confirmações entram automaticamente em lista_espera com ordem sequencial.",
+          "location": "backend/app/Http/Controllers/Api/PresencaController.php:46-59",
           "confidence": "confirmed"
         },
         {
-          "description": "Exibir indicação Atrasou (Banco) nos atletas que possuem registro de atraso.",
-          "location": "src/components/MatchCardConfirmacao.tsx:253-256",
+          "description": "Confirmar presença provisiona automaticamente um lançamento pendente na vaquinha da partida.",
+          "location": "backend/app/Http/Controllers/Api/PresencaController.php:83-93",
           "confidence": "confirmed"
         }
       ],
-      "dependencies": ["protocolo-vestiario"],
+      "dependencies": ["protocolo-vestiario", "tesoureiro-vaquinha"],
       "algorithms": [
-        "Agregação em tempo real de confirmados, dúvidas e recusas"
+        "Transbordo automático para fila de espera ordenada e provisionamento transacional de cota financeira"
       ],
       "complexity": "medium"
     },
     {
       "name": "prancheta-tatica",
       "path": "src/components/PranchetaTecnica.tsx",
-      "purpose": "Escalação tática 4-3-3 visual no campo, gestão de titulares/reservas, trava de atraso T-35 e liberação de preleção.",
+      "purpose": "Escalação tática 4-3-3 visual responsiva, teto de 11 titulares e trava disciplinar de atraso (T-35).",
       "primary_files": [
-        "src/components/PranchetaTecnica.tsx"
+        "src/components/PranchetaTecnica.tsx",
+        "backend/app/Http/Controllers/Api/EscalacaoController.php",
+        "backend/app/Models/PartidaTitular.php",
+        "backend/app/Models/PosicaoCampo.php"
       ],
       "functions": [
         {
-          "name": "toggleTitular",
-          "file": "src/components/PranchetaTecnica.tsx",
-          "params": ["atleta: Atleta"],
-          "returns": "void",
+          "name": "getEscalacao",
+          "file": "backend/app/Http/Controllers/Api/EscalacaoController.php",
+          "params": ["string $partidaId"],
+          "returns": "JsonResponse",
           "confidence": "confirmed"
         },
         {
-          "name": "handleDivulgar",
-          "file": "src/components/PranchetaTecnica.tsx",
-          "params": [],
-          "returns": "void",
+          "name": "salvarEscalacao",
+          "file": "backend/app/Http/Controllers/Api/EscalacaoController.php",
+          "params": ["Request $request", "string $partidaId"],
+          "returns": "JsonResponse",
           "confidence": "confirmed"
         }
       ],
       "entities": [
         {
-          "name": "Atleta",
+          "name": "PartidaTitular",
           "fields": [
-            { "name": "id", "type": "string", "required": true },
-            { "name": "nome", "type": "string", "required": true },
-            { "name": "numero_camisa", "type": "number", "required": false },
-            { "name": "posicao_principal", "type": "string", "required": true },
-            { "name": "chegou_em", "type": "string", "required": false }
+            { "name": "id", "type": "uuid", "required": true },
+            { "name": "partida_id", "type": "uuid", "required": true },
+            { "name": "atleta_id", "type": "uuid", "required": true },
+            { "name": "posicao_campo_id", "type": "integer", "required": true }
           ],
           "confidence": "confirmed"
         }
       ],
       "business_rules": [
         {
-          "description": "Trava de Atraso T-35: Atletas com atraso registrado não podem ser escalados entre os 11 titulares.",
-          "location": "src/components/PranchetaTecnica.tsx:41-46",
+          "description": "Teto estrito de no máximo 11 atletas titulares por partida (HTTP 422 se excedido).",
+          "location": "backend/app/Http/Controllers/Api/EscalacaoController.php:55-59",
           "confidence": "confirmed"
         },
         {
-          "description": "Limite máximo estrito de 11 atletas na lista de titulares.",
-          "location": "src/components/PranchetaTecnica.tsx:51-54",
+          "description": "Atletas sem presença confirmada ou com atrasado_prelecao_t35 = true são bloqueados da titularidade (HTTP 422).",
+          "location": "backend/app/Http/Controllers/Api/EscalacaoController.php:68-79",
           "confidence": "confirmed"
         }
       ],
       "dependencies": ["confirmacao-presenca", "protocolo-vestiario"],
       "algorithms": [
-        "Filtro de confirmados e distribuição tática posicional 4-3-3 no canvas de campo"
+        "Validação dupla de elegibilidade (status confirmado + pontualidade T-35) e substituição transacional da escalação 4-3-3"
       ],
       "complexity": "medium"
     },
     {
       "name": "tesoureiro-vaquinha",
       "path": "src/components/TesoureiroColeta.tsx",
-      "purpose": "Gestão de arrecadação da taxa de jogo e arbitragem, alternância rápida pago/pendente e resumo formatado para WhatsApp.",
+      "purpose": "Rateio financeiro da partida em centavos, baixa de PIX em 1 toque, encerramento contábil com transferência de excedente ao caixa geral e resumo WhatsApp.",
       "primary_files": [
-        "src/components/TesoureiroColeta.tsx"
+        "src/components/TesoureiroColeta.tsx",
+        "backend/app/Http/Controllers/Api/VaquinhaController.php",
+        "backend/app/Models/VaquinhaLancamento.php",
+        "backend/app/Models/CaixaMovimentacao.php"
       ],
       "functions": [
         {
-          "name": "handleCopyPix",
-          "file": "src/components/TesoureiroColeta.tsx",
-          "params": [],
-          "returns": "void",
+          "name": "getVaquinha",
+          "file": "backend/app/Http/Controllers/Api/VaquinhaController.php",
+          "params": ["string $partidaId"],
+          "returns": "JsonResponse",
           "confidence": "confirmed"
         },
         {
-          "name": "handleCopyResumoWhatsApp",
-          "file": "src/components/TesoureiroColeta.tsx",
-          "params": [],
-          "returns": "void",
+          "name": "registrarBaixa",
+          "file": "backend/app/Http/Controllers/Api/VaquinhaController.php",
+          "params": ["Request $request", "string $partidaId", "string $atletaId"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "encerrarVaquinha",
+          "file": "backend/app/Http/Controllers/Api/VaquinhaController.php",
+          "params": ["Request $request", "string $partidaId"],
+          "returns": "JsonResponse",
           "confidence": "confirmed"
         }
       ],
       "entities": [
         {
-          "name": "EventoColetaDia",
+          "name": "VaquinhaLancamento",
           "fields": [
-            { "name": "id", "type": "string", "required": true },
-            { "name": "evento_id", "type": "string", "required": true },
-            { "name": "atleta_id", "type": "string", "required": true },
-            { "name": "valor_pago", "type": "number", "required": true },
-            { "name": "pago", "type": "boolean", "required": true },
-            { "name": "pago_em", "type": "string", "required": false }
+            { "name": "id", "type": "uuid", "required": true },
+            { "name": "partida_id", "type": "uuid", "required": true },
+            { "name": "atleta_id", "type": "uuid", "required": true },
+            { "name": "valor_devido_centavos", "type": "integer", "required": true },
+            { "name": "status", "type": "string", "required": true }
           ],
           "confidence": "confirmed"
         }
       ],
       "business_rules": [
         {
-          "description": "Apenas atletas com presença confirmada no jogo participam do rateio financeiro da taxa.",
-          "location": "src/components/TesoureiroColeta.tsx:23-27",
-          "confidence": "confirmed"
-        },
-        {
-          "description": "Meta padrão de arbitragem fixada em R$ 300,00 para acompanhamento de cobertura.",
-          "location": "src/components/TesoureiroColeta.tsx:38-39",
+          "description": "Ao encerrar a vaquinha, qualquer saldo arrecadado acima de meta_arrecadacao_centavos gera automaticamente um crédito de excedente no CaixaMovimentacao do time.",
+          "location": "backend/app/Http/Controllers/Api/VaquinhaController.php:79-98",
           "confidence": "confirmed"
         }
       ],
       "dependencies": ["confirmacao-presenca"],
       "algorithms": [
-        "Cálculo de arrecadação proporcional, montagem e cópia de resumo formatado com emojis para WhatsApp"
+        "Aritmética monetária em centavos inteiros, cálculo de excedente sobre meta de arbitragem e geração de boletim para WhatsApp"
       ],
       "complexity": "medium"
     },
     {
       "name": "scout-pos-jogo",
       "path": "src/components/ScoutPosJogo.tsx",
-      "purpose": "Registro expresso pós-partida de scouts quantitativos (gols, assistências, minutagem, cartões) e eleição do Craque do Jogo (MVP).",
+      "purpose": "Registro expresso pós-partida de estatísticas individuais e eleição exclusiva do Craque do Jogo (MVP).",
       "primary_files": [
-        "src/components/ScoutPosJogo.tsx"
+        "src/components/ScoutPosJogo.tsx",
+        "backend/app/Http/Controllers/Api/ScoutController.php",
+        "backend/app/Models/ScoutPartida.php"
       ],
       "functions": [
         {
-          "name": "updateField",
-          "file": "src/components/ScoutPosJogo.tsx",
-          "params": ["field: keyof EventoScout", "delta: number"],
-          "returns": "void",
+          "name": "getScouts",
+          "file": "backend/app/Http/Controllers/Api/ScoutController.php",
+          "params": ["string $partidaId"],
+          "returns": "JsonResponse",
           "confidence": "confirmed"
         },
         {
-          "name": "toggleMvp",
-          "file": "src/components/ScoutPosJogo.tsx",
-          "params": [],
-          "returns": "void",
+          "name": "salvarScout",
+          "file": "backend/app/Http/Controllers/Api/ScoutController.php",
+          "params": ["Request $request", "string $partidaId", "string $atletaId"],
+          "returns": "JsonResponse",
           "confidence": "confirmed"
         }
       ],
       "entities": [
         {
-          "name": "EventoScout",
+          "name": "ScoutPartida",
           "fields": [
-            { "name": "id", "type": "string", "required": true },
-            { "name": "evento_id", "type": "string", "required": true },
-            { "name": "atleta_id", "type": "string", "required": true },
-            { "name": "minutos_jogados", "type": "number", "required": true },
-            { "name": "gols", "type": "number", "required": true },
-            { "name": "assistencias", "type": "number", "required": true },
-            { "name": "cartao_amarelo", "type": "number", "required": true },
-            { "name": "cartao_vermelho", "type": "number", "required": true },
-            { "name": "foi_mvp", "type": "boolean", "required": true },
-            { "name": "gols_sofridos", "type": "number", "required": true }
+            { "name": "id", "type": "uuid", "required": true },
+            { "name": "partida_id", "type": "uuid", "required": true },
+            { "name": "atleta_id", "type": "uuid", "required": true },
+            { "name": "gols", "type": "integer", "required": true },
+            { "name": "assistencias", "type": "integer", "required": true },
+            { "name": "foi_mvp", "type": "boolean", "required": true }
           ],
           "confidence": "confirmed"
         }
       ],
       "business_rules": [
         {
-          "description": "Contadores numéricos de scout não podem assumir valores negativos (val < 0).",
-          "location": "src/components/ScoutPosJogo.tsx:45",
+          "description": "Todos os indicadores estatísticos de súmula devem ser inteiros >= 0.",
+          "location": "backend/app/Http/Controllers/Api/ScoutController.php:33-43",
           "confidence": "confirmed"
         },
         {
-          "description": "Apenas 1 atleta por partida pode deter o título de Craque do Jogo (MVP).",
-          "location": "src/components/ScoutPosJogo.tsx:50-54",
+          "description": "Exclusividade estrita de MVP por partida: eleger um atleta revoga automaticamente foi_mvp dos demais na mesma partida.",
+          "location": "backend/app/Http/Controllers/Api/ScoutController.php:49-53",
           "confidence": "confirmed"
         }
       ],
       "dependencies": ["confirmacao-presenca"],
       "algorithms": [
-        "Agregação de gols e assistências do time em tempo real e controle incremental de métricas"
+        "Revogação transacional de MVP anterior e upsert de estatísticas por atleta/partida"
       ],
       "complexity": "low"
     },
     {
       "name": "almoxarifado-patrimonio",
       "path": "src/components/AlmoxarifadoView.tsx",
-      "purpose": "Inventário de patrimônio esportivo e checklist de fechamento de malas como trava obrigatória para liberação da resenha social.",
+      "purpose": "Custódia de patrimônio esportivo e checklist pós-jogo que bloqueia ou libera a resenha social.",
       "primary_files": [
-        "src/components/AlmoxarifadoView.tsx"
+        "src/components/AlmoxarifadoView.tsx",
+        "backend/app/Http/Controllers/Api/AlmoxarifadoController.php",
+        "backend/app/Models/ItemAlmoxarifado.php",
+        "backend/app/Models/ConferenciaMala.php"
       ],
       "functions": [
         {
-          "name": "AlmoxarifadoView",
-          "file": "src/components/AlmoxarifadoView.tsx",
-          "params": ["itens: PatrimonioItem[]", "evento: Evento"],
-          "returns": "JSX.Element",
+          "name": "getStatus",
+          "file": "backend/app/Http/Controllers/Api/AlmoxarifadoController.php",
+          "params": ["string $partidaId"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "fecharMalas",
+          "file": "backend/app/Http/Controllers/Api/AlmoxarifadoController.php",
+          "params": ["Request $request", "string $partidaId"],
+          "returns": "JsonResponse",
           "confidence": "confirmed"
         }
       ],
       "entities": [
         {
-          "name": "PatrimonioItem",
+          "name": "ConferenciaMala",
           "fields": [
-            { "name": "id", "type": "string", "required": true },
-            { "name": "nome", "type": "string", "required": true },
-            { "name": "categoria", "type": "string", "required": true },
-            { "name": "quantidade_total", "type": "number", "required": true },
-            { "name": "quantidade_disponivel", "type": "number", "required": true },
-            { "name": "estado_conservacao", "type": "EstadoItem", "required": true }
+            { "name": "id", "type": "uuid", "required": true },
+            { "name": "partida_id", "type": "uuid", "required": true },
+            { "name": "camisas_recolhidas", "type": "integer", "required": true },
+            { "name": "todas_camisas_desviradas", "type": "boolean", "required": true },
+            { "name": "bolas_recolhidas", "type": "integer", "required": true },
+            { "name": "mala_trancada_no_carro", "type": "boolean", "required": true },
+            { "name": "resenha_liberada", "type": "boolean", "required": true }
           ],
           "confidence": "confirmed"
         }
       ],
       "business_rules": [
         {
-          "description": "Regra de Ouro do Vestiário: A resenha social e bebidas só são liberadas após conferência de todas as camisas desviradas, bolas e mala fechada.",
-          "location": "src/components/AlmoxarifadoView.tsx:43-51",
-          "confidence": "confirmed"
-        },
-        {
-          "description": "Obrigatoriedade de desvirar camisas do avesso antes de depositar na mala de lavagem.",
-          "location": "src/components/AlmoxarifadoView.tsx:68-70",
+          "description": "Trava da Resenha Social: exige mínimo de 22 camisas recolhidas, todas desviradas, mínimo de 6 bolas recolhidas e mala trancada no veículo.",
+          "location": "backend/app/Http/Controllers/Api/AlmoxarifadoController.php:50-78",
           "confidence": "confirmed"
         }
       ],
       "dependencies": [],
       "algorithms": [
-        "Algoritmo booleano de validação tríplice (malaConferida && uniformesLadoCorreto && bolasRecolhidas) para liberação da resenha"
+        "Validação quádrupla bloqueante (camisas >= 22, desviradas, bolas >= 6, mala trancada) para liberação da resenha"
       ],
       "complexity": "low"
     },
     {
       "name": "onboarding-elenco",
       "path": "src/components/SelfOnboardingModal.tsx",
-      "purpose": "Cadastro autônomo e imediato de atletas no elenco com tamanhos de fardamento e posições táticas.",
+      "purpose": "Auto-cadastro de atletas com validação de numeração única de camisa por clube, fardamento e número de calçado.",
       "primary_files": [
-        "src/components/SelfOnboardingModal.tsx"
+        "src/components/SelfOnboardingModal.tsx",
+        "backend/app/Http/Controllers/Api/AtletaController.php",
+        "backend/app/Models/Atleta.php"
       ],
       "functions": [
         {
-          "name": "handleSubmit",
-          "file": "src/components/SelfOnboardingModal.tsx",
-          "params": ["e: React.FormEvent"],
-          "returns": "void",
+          "name": "index",
+          "file": "backend/app/Http/Controllers/Api/AtletaController.php",
+          "params": ["Request $request"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "store",
+          "file": "backend/app/Http/Controllers/Api/AtletaController.php",
+          "params": ["Request $request"],
+          "returns": "JsonResponse",
           "confidence": "confirmed"
         }
       ],
@@ -337,37 +368,320 @@
         {
           "name": "Atleta",
           "fields": [
-            { "name": "id", "type": "string", "required": true },
+            { "name": "id", "type": "uuid", "required": true },
+            { "name": "time_id", "type": "uuid", "required": true },
             { "name": "nome", "type": "string", "required": true },
-            { "name": "apelido", "type": "string", "required": false },
-            { "name": "telefone", "type": "string", "required": false },
+            { "name": "apelido", "type": "string", "required": true },
+            { "name": "numero_camisa", "type": "integer", "required": true },
             { "name": "posicao_principal", "type": "string", "required": true },
-            { "name": "posicao_secundaria", "type": "string", "required": false },
-            { "name": "numero_camisa", "type": "number", "required": false },
-            { "name": "tipo_vinculo", "type": "TipoVinculo", "required": true },
-            { "name": "tamanho_camisa", "type": "string", "required": true },
-            { "name": "tamanho_calcao", "type": "string", "required": true }
+            { "name": "numero_calcado", "type": "integer", "required": false }
           ],
           "confidence": "confirmed"
         }
       ],
       "business_rules": [
         {
-          "description": "Validação de campo obrigatório para o nome completo do atleta.",
-          "location": "src/components/SelfOnboardingModal.tsx:42-45",
+          "description": "O número da camisa (1 a 99) é único dentro do mesmo time_id.",
+          "location": "backend/app/Http/Controllers/Api/AtletaController.php:32-39",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": ["autenticacao-rbac"],
+      "algorithms": [
+        "Validação de unicidade composta (time_id + numero_camisa) e provisionamento automático de presença no frontend"
+      ],
+      "complexity": "low"
+    },
+    {
+      "name": "autenticacao-rbac",
+      "path": "src/contexts/AuthContext.tsx",
+      "purpose": "Autenticação Sanctum, Google Identity Services (GIS) e controle hierárquico de acesso RBAC nas rotas e abas.",
+      "primary_files": [
+        "src/contexts/AuthContext.tsx",
+        "src/components/auth/LoginModal.tsx",
+        "src/components/AcessoRestrito.tsx",
+        "backend/app/Http/Controllers/Api/AuthController.php",
+        "backend/app/Http/Middleware/CheckRole.php",
+        "backend/app/Models/User.php"
+      ],
+      "functions": [
+        {
+          "name": "login",
+          "file": "backend/app/Http/Controllers/Api/AuthController.php",
+          "params": ["Request $request"],
+          "returns": "JsonResponse",
           "confidence": "confirmed"
         },
         {
-          "description": "Ao cadastrar novo atleta, adicionar automaticamente presença confirmada e registro de taxa de jogo em aberto.",
-          "location": "src/App.tsx:132-159",
+          "name": "loginGoogle",
+          "file": "backend/app/Http/Controllers/Api/AuthController.php",
+          "params": ["Request $request"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "handle",
+          "file": "backend/app/Http/Middleware/CheckRole.php",
+          "params": ["Request $request", "Closure $next", "...$roles"],
+          "returns": "Response",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "User",
+          "fields": [
+            { "name": "id", "type": "uuid", "required": true },
+            { "name": "time_id", "type": "uuid", "required": false },
+            { "name": "name", "type": "string", "required": true },
+            { "name": "email", "type": "string", "required": true },
+            { "name": "role", "type": "string", "required": true },
+            { "name": "google_id", "type": "string", "required": false }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "Consultas de partida são públicas para links compartilhados no WhatsApp, mas todas as mutações e abas operacionais exigem autenticação Sanctum e role compatível.",
+          "location": "backend/routes/api.php:59-87",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "O papel 'geral' tem acesso a todas as rotas operacionais do clube, mas é bloqueado em rotas exclusivas 'role:root'.",
+          "location": "backend/app/Models/User.php:77-82",
           "confidence": "confirmed"
         }
       ],
       "dependencies": [],
       "algorithms": [
-        "Geração de ID via timestamp e injeção em cascata nos estados de presença e cobrança do evento ativo"
+        "Validação de id_token Google via oauth2.googleapis.com/tokeninfo com vínculo automático de atleta homônimo e autorização hierárquica de papéis"
       ],
-      "complexity": "low"
+      "complexity": "high"
+    },
+    {
+      "name": "painel-admin-backoffice",
+      "path": "src/components/admin/AdminDashboard.tsx",
+      "purpose": "Backoffice global exclusivo para operadores ROOT gerenciarem usuários, atletas, partidas, caixa, patrimônio, locais, adversários, scouts e clubes.",
+      "primary_files": [
+        "src/components/admin/AdminDashboard.tsx",
+        "backend/app/Http/Controllers/Api/AdminController.php",
+        "backend/app/Http/Controllers/Api/LocalController.php",
+        "backend/app/Http/Controllers/Api/AdversarioController.php"
+      ],
+      "functions": [
+        {
+          "name": "deleteUser",
+          "file": "backend/app/Http/Controllers/Api/AdminController.php",
+          "params": ["string $id"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "leaderboardScouts",
+          "file": "backend/app/Http/Controllers/Api/AdminController.php",
+          "params": ["Request $request"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "impersonate",
+          "file": "backend/app/Http/Controllers/Api/AdminController.php",
+          "params": ["Request $request"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Local",
+          "fields": [
+            { "name": "id", "type": "uuid", "required": true },
+            { "name": "nome", "type": "string", "required": true },
+            { "name": "endereco", "type": "string", "required": true },
+            { "name": "tipo_piso", "type": "string", "required": true },
+            { "name": "ativo", "type": "boolean", "required": true }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Adversario",
+          "fields": [
+            { "name": "id", "type": "uuid", "required": true },
+            { "name": "nome", "type": "string", "required": true },
+            { "name": "cor_uniforme_principal", "type": "string", "required": false },
+            { "name": "ativo", "type": "boolean", "required": true }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "O usuário ROOT conectado é impedido de excluir a própria conta (HTTP 422).",
+          "location": "backend/app/Http/Controllers/Api/AdminController.php:134-138",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Redefinir a senha de um usuário revoga imediatamente todos os tokens Sanctum ativos daquele usuário.",
+          "location": "backend/app/Http/Controllers/Api/AdminController.php:122",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": ["autenticacao-rbac", "scout-pos-jogo", "whitelabel-assinaturas"],
+      "algorithms": [
+        "Agregação e ordenação multicritério de leaderboard de scouts (gols, assistências, MVPs) e sincronização de dados desnormalizados de local/adversário na partida"
+      ],
+      "complexity": "high"
+    },
+    {
+      "name": "whitelabel-assinaturas",
+      "path": "src/services/whitelabelService.ts",
+      "purpose": "Multi-tenancy por agremiação, auto-cadastro com trial de 14 dias, personalização dinâmica de escudo/cores, planos e checkout PIX com webhook idempotente.",
+      "primary_files": [
+        "src/services/whitelabelService.ts",
+        "src/components/whitelabel/ClubOnboardingModal.tsx",
+        "src/components/whitelabel/TenantBrandingModal.tsx",
+        "src/components/whitelabel/PlansCheckoutModal.tsx",
+        "src/components/whitelabel/ImpersonationBanner.tsx",
+        "backend/app/Http/Controllers/Api/OnboardingController.php",
+        "backend/app/Http/Controllers/Api/TenantBrandingController.php",
+        "backend/app/Http/Controllers/Api/BillingController.php",
+        "backend/app/Http/Controllers/Api/WebhookController.php",
+        "backend/app/Http/Middleware/EnsureTenantContext.php"
+      ],
+      "functions": [
+        {
+          "name": "store",
+          "file": "backend/app/Http/Controllers/Api/OnboardingController.php",
+          "params": ["Request $request"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "checkout",
+          "file": "backend/app/Http/Controllers/Api/BillingController.php",
+          "params": ["Request $request"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "handle",
+          "file": "backend/app/Http/Controllers/Api/WebhookController.php",
+          "params": ["Request $request"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Time",
+          "fields": [
+            { "name": "id", "type": "uuid", "required": true },
+            { "name": "nome", "type": "string", "required": true },
+            { "name": "slug", "type": "string", "required": true },
+            { "name": "cor_primaria", "type": "string", "required": true },
+            { "name": "cor_secundaria", "type": "string", "required": true },
+            { "name": "status", "type": "string", "required": true },
+            { "name": "trial_ends_at", "type": "datetime", "required": false }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Plano",
+          "fields": [
+            { "name": "id", "type": "integer", "required": true },
+            { "name": "slug", "type": "string", "required": true },
+            { "name": "preco_mensal_centavos", "type": "integer", "required": true },
+            { "name": "preco_anual_centavos", "type": "integer", "required": true },
+            { "name": "max_elencos", "type": "integer", "required": true },
+            { "name": "max_atletas", "type": "integer", "required": true }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "Novos clubes recebem 14 dias de trial gratuito no Plano Campeão sem exigência de cartão de crédito.",
+          "location": "backend/app/Http/Controllers/Api/OnboardingController.php:44-57",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Clubes com status suspenso ou trial expirado sofrem bloqueio HTTP 402 em qualquer mutação operacional fora de faturamento/auth.",
+          "location": "backend/app/Http/Middleware/EnsureTenantContext.php:43-57",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Notificações de pagamento duplicadas são descartadas via chave única event_id na tabela webhook_events.",
+          "location": "backend/app/Http/Controllers/Api/WebhookController.php:33-39",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": ["autenticacao-rbac"],
+      "algorithms": [
+        "Geração colisão-safe de slug de clube, injeção de variáveis CSS no :root, geração de payload PIX BR Code e conciliação idempotente de webhook"
+      ],
+      "complexity": "high"
+    },
+    {
+      "name": "landing-investidores-pwa",
+      "path": "src/components/landing/LandingPage.tsx",
+      "purpose": "Landing page comercial para investidores e clubes com calculadora de ROI, captação de leads com rate-limit, suporte PWA offline e navegação mobile-first.",
+      "primary_files": [
+        "src/components/landing/LandingPage.tsx",
+        "src/components/landing/LandingROICalculator.tsx",
+        "src/components/landing/LandingLeadModal.tsx",
+        "src/components/navigation/MobileNavigation.tsx",
+        "src/components/ui/BottomSheet.tsx",
+        "src/hooks/usePwa.ts",
+        "backend/app/Http/Controllers/Api/InvestorLeadController.php"
+      ],
+      "functions": [
+        {
+          "name": "store",
+          "file": "backend/app/Http/Controllers/Api/InvestorLeadController.php",
+          "params": ["Request $request"],
+          "returns": "JsonResponse",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "usePwa",
+          "file": "src/hooks/usePwa.ts",
+          "params": [],
+          "returns": "PwaState",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "InvestorLead",
+          "fields": [
+            { "name": "id", "type": "integer", "required": true },
+            { "name": "nome", "type": "string", "required": true },
+            { "name": "email", "type": "string", "required": true },
+            { "name": "telefone", "type": "string", "required": true },
+            { "name": "tipo_investidor", "type": "string", "required": true },
+            { "name": "ticket_estimado", "type": "string", "required": false }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "Submissão pública de leads de investidores é limitada por throttle de 10 requisições por minuto por IP.",
+          "location": "backend/routes/api.php:149",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Em viewports móveis, quando o teclado virtual reduz visualViewport.height em mais de 120px, a classe .keyboard-open oculta a Bottom Navigation Bar.",
+          "location": "src/App.tsx:129-139",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": ["whitelabel-assinaturas"],
+      "algorithms": [
+        "Detecção de teclado virtual via window.visualViewport e gerenciamento de atualização/instalação do Service Worker Workbox"
+      ],
+      "complexity": "medium"
     }
   ]
 }

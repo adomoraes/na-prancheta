@@ -1,44 +1,75 @@
 {
-  "generated_at": "2026-09-18T12:23:00-03:00",
-  "project_root": "/home/adomoraes/projects/na-prancheta",
+  "generated_at": "2026-11-05T16:20:00-03:00",
+  "project_root": "/home/eduardo-moraes/Projects/na-prancheta",
   "languages": [
-    { "name": "TypeScript", "extensions": [".ts", ".tsx"], "file_count": 13 },
-    { "name": "JSON", "extensions": [".json"], "file_count": 3 },
-    { "name": "HTML", "extensions": [".html"], "file_count": 1 },
-    { "name": "CSS", "extensions": [".css"], "file_count": 1 },
-    { "name": "Markdown", "extensions": [".md"], "file_count": 2 }
+    { "name": "PHP", "extensions": [".php"], "file_count": 104 },
+    { "name": "TypeScript", "extensions": [".ts", ".tsx"], "file_count": 39 },
+    { "name": "JSON", "extensions": [".json"], "file_count": 7 },
+    { "name": "JavaScript", "extensions": [".js", ".mjs"], "file_count": 6 },
+    { "name": "Markdown", "extensions": [".md"], "file_count": 5 },
+    { "name": "CSS", "extensions": [".css"], "file_count": 2 },
+    { "name": "Shell", "extensions": [".sh"], "file_count": 2 },
+    { "name": "YAML", "extensions": [".yml"], "file_count": 2 },
+    { "name": "HTML", "extensions": [".html"], "file_count": 1 }
   ],
-  "primary_language": "TypeScript",
+  "primary_language": "PHP / TypeScript (Full-Stack Laravel 11 + React 19)",
   "frameworks": [
+    { "name": "Laravel Framework", "version": "11.31", "source": "backend/composer.json" },
+    { "name": "Laravel Sanctum", "version": "4.0", "source": "backend/composer.json" },
+    { "name": "Dedoc Scramble (OpenAPI)", "version": "0.13.46", "source": "backend/composer.json" },
+    { "name": "PHPUnit", "version": "11.0.1", "source": "backend/composer.json" },
     { "name": "React", "version": "19.0.1", "source": "package.json" },
     { "name": "React-DOM", "version": "19.0.1", "source": "package.json" },
     { "name": "Vite", "version": "6.2.3", "source": "package.json" },
     { "name": "TailwindCSS", "version": "4.1.14", "source": "package.json" },
+    { "name": "Vite Plugin PWA / Workbox", "version": "1.3.0 / 7.4.1", "source": "package.json" },
     { "name": "Motion", "version": "12.23.24", "source": "package.json" },
     { "name": "Google GenAI SDK", "version": "2.4.0", "source": "package.json" },
-    { "name": "Lucide React", "version": "0.546.0", "source": "package.json" },
-    { "name": "Express", "version": "4.21.2", "source": "package.json" }
+    { "name": "Lucide React", "version": "0.546.0", "source": "package.json" }
   ],
-  "package_manager": "npm",
+  "package_manager": "npm + composer",
   "entry_points": [
     { "path": "index.html", "type": "html_entry" },
     { "path": "src/main.tsx", "type": "react_bootstrap" },
-    { "path": "src/App.tsx", "type": "app_entry" }
+    { "path": "src/App.tsx", "type": "app_entry" },
+    { "path": "backend/public/index.php", "type": "http_entry" },
+    { "path": "backend/bootstrap/app.php", "type": "laravel_bootstrap" },
+    { "path": "backend/routes/api.php", "type": "api_routes" },
+    { "path": "start.sh", "type": "dev_orchestrator" }
   ],
   "config_files": [
     "vite.config.ts",
     "tsconfig.json",
-    ".env.example",
     "package.json",
-    "metadata.json"
+    ".env.example",
+    ".env.production.example",
+    "backend/composer.json",
+    "backend/phpunit.xml",
+    "backend/config/app.php",
+    "backend/config/auth.php",
+    "backend/config/sanctum.php",
+    "backend/config/cors.php",
+    "backend/config/database.php",
+    "backend/config/scramble.php"
   ],
-  "ci_cd": [],
+  "ci_cd": [
+    "deploy/coolify-setup-guide.md"
+  ],
+  "docker": {
+    "dockerfile": "Dockerfile",
+    "backend_dockerfile": "backend/Dockerfile",
+    "compose": "docker-compose.yml",
+    "compose_prod": "docker-compose.prod.yml"
+  },
   "database_hints": [
-    { "path": "src/data/initialData.ts", "type": "in_memory_fallback" },
-    { "path": "localStorage (naprancheta_*)", "type": "browser_local_storage" }
+    { "path": "backend/database/migrations/", "type": "laravel_migrations (23 files)" },
+    { "path": "backend/app/Models/", "type": "eloquent_models (20 models)" },
+    { "path": "backend/database/seeders/", "type": "laravel_seeders (4 seeders)" },
+    { "path": "backend/database/database.sqlite", "type": "sqlite_database" },
+    { "path": "src/data/initialData.ts", "type": "frontend_offline_fallback" }
   ],
-  "test_framework": null,
-  "test_file_count": 0,
+  "test_framework": "PHPUnit 11",
+  "test_file_count": 15,
   "modules": [
     "protocolo-vestiario",
     "confirmacao-presenca",
@@ -46,23 +77,23 @@
     "tesoureiro-vaquinha",
     "scout-pos-jogo",
     "almoxarifado-patrimonio",
-    "onboarding-elenco"
+    "onboarding-elenco",
+    "autenticacao-rbac",
+    "painel-admin-backoffice",
+    "whitelabel-assinaturas",
+    "landing-investidores-pwa"
   ],
-  "total_files": 21,
+  "total_files": 184,
   "organization_suggestion": {
     "granularity": "feature",
-    "rationale": "Aplicação SPA em React com componentes organizados por funcionalidade em src/components/ sem roteamento centralizado ou subpastas de domínio.",
+    "rationale": "Sistema full-stack (React 19 + Laravel 11) estruturado em torno de 11 funcionalidades de domínio bem delimitadas entre componentes visuais e controllers REST.",
     "signals": [
       {
-        "type": "component_driven_features",
+        "type": "centralized_api_routes_and_feature_components",
         "evidence": [
-          "src/components/VestiarioTimeline.tsx",
-          "src/components/MatchCardConfirmacao.tsx",
-          "src/components/PranchetaTecnica.tsx",
-          "src/components/TesoureiroColeta.tsx",
-          "src/components/ScoutPosJogo.tsx",
-          "src/components/AlmoxarifadoView.tsx",
-          "src/components/SelfOnboardingModal.tsx"
+          "backend/routes/api.php",
+          "backend/app/Http/Controllers/Api/",
+          "src/components/"
         ]
       }
     ],
@@ -73,7 +104,11 @@
       "tesoureiro-vaquinha",
       "scout-pos-jogo",
       "almoxarifado-patrimonio",
-      "onboarding-elenco"
+      "onboarding-elenco",
+      "autenticacao-rbac",
+      "painel-admin-backoffice",
+      "whitelabel-assinaturas",
+      "landing-investidores-pwa"
     ]
   }
 }

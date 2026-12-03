@@ -1,33 +1,37 @@
-# Diagrama C4 — Nível 3: Componentes Internos da SPA
+# Diagrama C4 — Nível 3: Componentes Internos — Na Prancheta
 
-> Detalhamento dos componentes React que compõem a aplicação Na Prancheta
+> Decomposição interna da SPA React 19 (`src/`) e da API Laravel 11 (`backend/app/`)
 
 ```mermaid
-C4Component
-    title Diagrama de Componentes — Single Page Application
+flowchart LR
+    subgraph Frontend["Container Frontend (React 19 SPA/PWA)"]
+        AppRoot["App.tsx\n(Orquestrador de modos, hidratação e CSS vars)"]
+        AuthCtx["AuthContext.tsx + LoginModal.tsx\n(Sessão Sanctum, Google GIS, RBAC)"]
+        MobileUI["MobileNavigation.tsx + BottomSheet.tsx\n(Ergonomia Thumb Zone & visualViewport)"]
+        MatchMods["Módulos de Jogo\n(VestiarioTimeline, MatchCard, PranchetaTecnica, Tesoureiro, Scout, Almoxarifado)"]
+        WhitelabelUI["Módulos Whitelabel\n(ClubOnboarding, TenantBranding, PlansCheckout, ImpersonationBanner)"]
+        AdminUI["AdminDashboard.tsx\n(Backoffice 9 abas ROOT)"]
+        LandingUI["LandingPage.tsx\n(Vitrine, ROI Calculator, LeadModal)"]
+        ApiClients["api.ts & whitelabelService.ts\n(Clientes HTTP + Interceptor 401)"]
+    end
 
-    Container_Boundary(spa_boundary, "Single Page Application (React)") {
-        Component(appRoot, "App (Orquestrador Raiz)", "React Component (src/App.tsx)", "Centraliza estados de atletas, presenças, coletas, scout e controle de abas ativas.")
-        Component(header, "Header & Seletor de Perfis", "React Component (src/components/Header.tsx)", "Controla a barra superior fixa, perfil de visualização e disparo do modal de onboarding.")
-        Component(vestiario, "Vestiário Timeline", "React Component (src/components/VestiarioTimeline.tsx)", "Executa a contagem regressiva viva e expõe a Regra Fundamental do Atraso (T-35) e aquecimento (T-25).")
-        Component(matchCard, "Match Card & Presença", "React Component (src/components/MatchCardConfirmacao.tsx)", "Exibe ficha da partida e botões mobile de 1 toque (Vou, Não Vou, Dúvida).")
-        Component(prancheta, "Prancheta Técnica", "React Component (src/components/PranchetaTecnica.tsx)", "Renderiza o campo tático 4-3-3, gerencia titulares e bloqueia atletas atrasados via trava T-35.")
-        Component(tesoureiro, "Painel do Tesoureiro", "React Component (src/components/TesoureiroColeta.tsx)", "Acompanha rateio financeiro da arbitragem, checklist pago/pendente, cópia de PIX e resumo WhatsApp.")
-        Component(scout, "Scout Pós-Jogo", "React Component (src/components/ScoutPosJogo.tsx)", "Interface de registro rápido pós-jogo de gols, assistências, cartões e eleição do Craque (MVP).")
-        Component(almoxarifado, "Almoxarifado & Malas", "React Component (src/components/AlmoxarifadoView.tsx)", "Gerencia acervo de materiais e executa o checklist tríplice de fechamento de malas que libera a resenha.")
-        Component(onboarding, "Modal de Self-Onboarding", "React Component (src/components/SelfOnboardingModal.tsx)", "Formulário de cadastro autônomo com tamanhos de uniforme e posições táticas.")
-    }
+    subgraph Backend["Container Backend (Laravel 11 API)"]
+        Middlewares["Middlewares\n(auth:sanctum, CheckRole, EnsureTenantContext, throttle)"]
+        AuthCtrl["AuthController\n(Login, Google GIS, DevLogin, Me)"]
+        MatchCtrls["Controllers de Rodada\n(Partida, Presenca, Escalacao, Vaquinha, Almoxarifado, Scout, Atleta)"]
+        SaaSCtrls["Controllers SaaS Whitelabel\n(Onboarding, TenantBranding, Billing, Webhook)"]
+        BackofficeCtrls["AdminController + Local + Adversario + InvestorLead\n(CRUDs globais, Leaderboard e Impersonation)"]
+        Models["Camada Eloquent ORM\n(20 Models + DB::transaction)"]
+    end
 
-    ContainerDb(localDb, "LocalStorage", "Web Storage", "Armazena atletas, evento, presenças, coletas e scouts.")
-
-    Rel(appRoot, header, "Renderiza e recebe evento de troca de nível")
-    Rel(appRoot, vestiario, "Injeta dados do evento ativo")
-    Rel(appRoot, matchCard, "Passa presenças e recebe mutações de 1 toque")
-    Rel(appRoot, prancheta, "Passa atletas confirmados e recebe alterações de escalação")
-    Rel(appRoot, tesoureiro, "Passa coletas dos confirmados e recebe alternância de pagamento")
-    Rel(appRoot, scout, "Passa elenco e recebe novos scouts e MVP")
-    Rel(appRoot, almoxarifado, "Passa itens de patrimônio e evento")
-    Rel(appRoot, onboarding, "Abre modal e recebe novo atleta cadastrado")
-
-    Rel(appRoot, localDb, "Efetua leitura inicial e sincronização contínua via useEffect", "JSON Serialization")
+    AppRoot --> AuthCtx
+    AppRoot --> MobileUI
+    AppRoot --> MatchMods
+    AppRoot --> WhitelabelUI
+    AppRoot --> AdminUI
+    AppRoot --> LandingUI
+    MatchMods & WhitelabelUI & AdminUI & LandingUI & AuthCtx --> ApiClients
+    ApiClients -->|"REST JSON"| Middlewares
+    Middlewares --> AuthCtrl & MatchCtrls & SaaSCtrls & BackofficeCtrls
+    AuthCtrl & MatchCtrls & SaaSCtrls & BackofficeCtrls --> Models
 ```

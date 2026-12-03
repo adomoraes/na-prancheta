@@ -1,141 +1,159 @@
 # Máquinas de Estado — Na Prancheta
 
-> Gerado pelo **Reversa Detetive** em 18/09/2026  
+> Gerado pelo **Reversa Detetive** em 05/11/2026  
 > Nível de Documentação: **Detalhado**  
-> Escopo: Ciclos de vida, transições de status e diagramas de estado em Mermaid
+> Escopo: Ciclos de vida de entidades operacionais, financeiras, disciplinares e SaaS Multi-Tenant
 
 ---
 
-## 1. Máquina de Estados: Ciclo de Vida do Evento / Partida
-
-Controla o progresso cronológico de um confronto esportivo desde a criação até o encerramento da rodada.
+## 1. Máquina de Estados: Ciclo de Vida da Partida (`Partida.status`)
 
 ```mermaid
 stateDiagram-v2
-    [*] --> agendado: Criação da partida e divulgação de data/local
+    [*] --> agendada: Criação no Admin ou Seeder
     
-    agendado --> em_vestiario: Abertura do vestiário (T-70 min)
-    em_vestiario --> em_aquecimento: Conclusão da preleção e saída ao campo (T-25 min)
-    em_aquecimento --> em_jogo: Término do aquecimento e apito inicial (T-0)
-    em_jogo --> finalizado: Apito final, registro de scout e fechamento das malas
+    agendada --> em_andamento: Abertura do vestiário / início do protocolo T-70
+    agendada --> cancelada: Cancelamento administrativo (chuva, W.O., interdição)
     
-    finalizado --> [*]
+    em_andamento --> encerrada: Apito final, registro de scouts, encerramento da vaquinha e fechamento de malas
+    em_andamento --> cancelada: Interrupção definitiva
+    
+    encerrada --> [*]
+    cancelada --> [*]
 ```
 
 ---
 
-## 2. Máquina de Estados: Confirmação de Presença (`EventoPresenca`)
-
-Controla a resposta individual do atleta no quadro de presenças da partida.
+## 2. Máquina de Estados: Protocolo Regressivo do Vestiário (`PartidaController::protocoloVestiario`)
 
 ```mermaid
 stateDiagram-v2
-    [*] --> duvida: Convocação gerada (status inicial padrão)
+    [*] --> AberturaT70: minutosRestantes > 50
     
-    duvida --> confirmado: Atleta clica no botão 'Vou'
-    duvida --> recusado: Atleta clica no botão 'Não Vou'
+    AberturaT70 --> FardamentoT50: 35 < minutosRestantes <= 50
+    FardamentoT50 --> PrelecaoT35: 25 < minutosRestantes <= 35 (Portas fechadas / Trava T-35 ativa)
+    PrelecaoT35 --> AquecimentoT25: 0 <= minutosRestantes <= 25 (4 fases fisiológicas em campo)
+    AquecimentoT25 --> BolaRolando: minutosRestantes < 0
     
-    confirmado --> recusado: Imprevisto informado pelo atleta
-    confirmado --> duvida: Incerteza comunicada antes da partida
-    
-    recusado --> confirmado: Reversão de disponibilidade
-    recusado --> duvida: Reavaliação de agenda
-    
-    confirmado --> lista_espera: Excedente de vagas no elenco (regra futura)
-    lista_espera --> confirmado: Desistência de outro titular/reserva
+    BolaRolando --> [*]
 ```
 
 ---
 
-## 3. Máquina de Estados: Protocolo Oficial de Vestiário
-
-Regula a linha do tempo regressiva de 70 minutos pré-jogo e as obrigações disciplinares.
+## 3. Máquina de Estados: Confirmação de Presença e Fila de Espera (`ConfirmacaoPresenca.status`)
 
 ```mermaid
 stateDiagram-v2
-    [*] --> PreAbertura: T > 70 min
+    [*] --> SemResposta
     
-    PreAbertura --> ComissaoEMalas: T <= 70 min (Chegada da comissão e malas de fardamento)
-    ComissaoEMalas --> VestiarioObrigatorio: T <= 50 min (Apresentação obrigatória de todo o elenco)
+    SemResposta --> confirmado: Clica 'Vou' (confirmados < limite_confirmados)
+    SemResposta --> lista_espera: Clica 'Vou' (confirmados >= limite_confirmados)
+    SemResposta --> duvida: Clica 'Dúvida'
+    SemResposta --> ausente: Clica 'Não Vou'
     
-    VestiarioObrigatorio --> PrelecaoEEscalacao: T <= 35 min (Fechamento das portas da preleção)
-    note right of PrelecaoEEscalacao
-        Corte automático de atrasados:
-        Atleta que chegar após este marco
-        inicia compulsoriamente no banco.
+    duvida --> confirmado: Confirma vaga disponível
+    duvida --> lista_espera: Confirma após lotação
+    duvida --> ausente: Declina convocação
+    
+    confirmado --> ausente: Comunica imprevisto
+    confirmado --> duvida: Reavalia disponibilidade
+    
+    lista_espera --> confirmado: Promovido após desistência
+    lista_espera --> ausente: Retira nome da fila
+    
+    ausente --> confirmado: Reverte ausência (com vaga)
+    ausente --> lista_espera: Reverte ausência (lotado)
+```
+
+---
+
+## 4. Máquina de Estados: Elegibilidade Tática do Atleta (`EscalacaoController`)
+
+```mermaid
+stateDiagram-v2
+    [*] --> Inelegivel: status != 'confirmado'
+    [*] --> ConfirmadoPontual: status == 'confirmado' && !atrasado_prelecao_t35
+    [*] --> ConfirmadoAtrasado: status == 'confirmado' && atrasado_prelecao_t35
+    
+    ConfirmadoPontual --> Titular433: Escalado na Prancheta (total titulares <= 11)
+    ConfirmadoPontual --> ReservaTatico: Mantido à disposição no banco
+    
+    ReservaTatico --> Titular433: Promovido pelo Técnico (total <= 11)
+    Titular433 --> ReservaTatico: Removido dos 11 iniciais
+    
+    ConfirmadoAtrasado --> ReservaDisciplinarCompulsorio: Corte automático Regra T-35 (HTTP 422 se tentar titularidade)
+```
+
+---
+
+## 5. Máquina de Estados: Vaquinha da Partida e Excedente (`VaquinhaLancamento.status`)
+
+```mermaid
+stateDiagram-v2
+    [*] --> pendente: Gerado automaticamente ao confirmar presença
+    
+    pendente --> pago: Tesoureiro registra baixa (PIX / Dinheiro)
+    pago --> ConciliadoCaixa: Tesoureiro aciona encerrarVaquinha()
+    
+    note right of ConciliadoCaixa
+        Se total_arrecadado > meta_arrecadacao:
+        Gera CaixaMovimentacao (credito_excedente_partida)
     end note
     
-    PrelecaoEEscalacao --> AquecimentoCampo: T <= 25 min (Início das 4 etapas neuromusculares)
-    AquecimentoCampo --> JogoIniciado: T - 0 min (Apito inicial do árbitro)
-    
-    JogoIniciado --> [*]
+    ConciliadoCaixa --> [*]
 ```
 
 ---
 
-## 4. Máquina de Estados: Escalação Tática e Condição do Atleta
-
-Determina o enquadramento de um atleta na prancheta técnica durante o dia do jogo.
+## 6. Máquina de Estados: Trava da Resenha Social (`ConferenciaMala`)
 
 ```mermaid
 stateDiagram-v2
-    [*] --> NaoConfirmado: Presença em dúvida ou recusada
-    [*] --> ConfirmadoPontual: Presença confirmada e chegada antes de T-35
-    [*] --> ConfirmadoAtrasado: Presença confirmada mas chegada após T-35
+    [*] --> ResenhaBloqueada: Fim do jogo (resenha_liberada = false)
     
-    ConfirmadoPontual --> Titular433: Escalado entre os 11 titulares
-    ConfirmadoPontual --> BancoReservasApto: Alocado como reserva (opção tática)
+    ResenhaBloqueada --> ResenhaBloqueada: fecharMalas() com < 22 camisas, avesso, < 6 bolas ou mala destrancada (HTTP 422)
+    ResenhaBloqueada --> ResenhaLiberada: camisas >= 22 && todas_camisas_desviradas && bolas >= 6 && mala_trancada_no_carro
     
-    BancoReservasApto --> Titular433: Promovido a titular (limite <= 11)
-    Titular433 --> BancoReservasApto: Substituído / desmarcado
-    
-    ConfirmadoAtrasado --> BancoCompulsorio: Trava T-35 ativa (corte automático)
-    note right of BancoCompulsorio
-        Bloqueado: Tentativa de promover
-        a titular dispara pop-up disciplinar.
-    end note
+    ResenhaLiberada --> [*]: Confraternização autorizada (liberada_em preenchido)
 ```
 
 ---
 
-## 5. Máquina de Estados: Cobrança da Vaquinha do Jogo (`EventoColetaDia`)
-
-Controla o fluxo financeiro da taxa individual da partida.
+## 7. Máquina de Estados: Ciclo de Vida SaaS da Agremiação (`Time.status` & `Assinatura`)
 
 ```mermaid
 stateDiagram-v2
-    [*] --> pendente: Atleta confirma presença no evento
+    [*] --> trial: Auto-cadastro em POST /api/onboarding (14 dias no Plano Campeão)
     
-    pendente --> pago: Tesoureiro registra recebimento (PIX / Dinheiro)
-    pago --> pendente: Estorno / correção de lançamento manual
+    trial --> ativo: Liquidação de fatura confirmada via Webhook PIX/Cartão
+    trial --> suspenso: Expiração de trial_ends_at sem assinatura ativa (bloqueio HTTP 402 em mutações)
     
-    pago --> [*]: Fechamento financeiro da rodada
+    ativo --> carencia: Atraso na renovação periódica (janela de 5 dias)
+    carencia --> ativo: Quitação confirmada via Webhook
+    carencia --> suspenso: Fim da carência sem pagamento (bloqueio HTTP 402 em mutações)
+    
+    suspenso --> ativo: Nova fatura gerada no checkout e liquidada via Webhook
+    ativo --> cancelado: Cancelamento formal solicitado pelo gestor
+    suspenso --> cancelado: Encerramento definitivo da conta
 ```
 
 ---
 
-## 6. Máquina de Estados: Trava da Resenha Social (Almoxarifado)
-
-Regula a liberação da resenha e consumo de bebidas pelo elenco no pós-jogo.
+## 8. Máquina de Estados: Fatura de Cobrança (`FaturaCobranca.status`) e Leads (`InvestorLead.status`)
 
 ```mermaid
 stateDiagram-v2
-    [*] --> ResenhaBloqueada: Término da partida
-    
-    state ResenhaBloqueada {
-        [*] --> PendenteCamisas
-        PendenteCamisas --> CamisasConferidas: 22 camisas desviradas na mala
-        
-        [*] --> PendenteBolas
-        PendenteBolas --> BolasConferidas: 6 bolas oficiais recolhidas
-        
-        [*] --> PendenteMala
-        PendenteMala --> MalaFechada: Mala trancada no veículo oficial
+    state "FaturaCobranca" as Fatura {
+        [*] --> f_pendente: POST /api/assinaturas/checkout (QR Code PIX 24h)
+        f_pendente --> paga: POST /api/webhooks/pagamentos (event_id único)
+        f_pendente --> vencida: Expiração sem pagamento
+        f_pendente --> f_cancelada: Substituída / cancelada
     }
-    
-    ResenhaBloqueada --> ResenhaLiberada: Todas as 3 condições satisfeitas (tudoConferido === true)
-    
-    state ResenhaLiberada {
-        [*] --> SocialLiberado: Confraternização e resenha autorizadas
+
+    state "InvestorLead" as Lead {
+        [*] --> novo: POST /api/leads/investor
+        novo --> em_contato: Triagem pelo time comercial/ROOT
+        em_contato --> qualificado: Reunião/proposta avançada
+        em_contato --> arquivado: Sem fit no momento
     }
 ```

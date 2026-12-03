@@ -1,7 +1,7 @@
 # Inventário do Sistema — Na Prancheta
 
-> Gerado pelo **Reversa Scout** em 18/09/2026  
-> Escopo: Mapeamento de superfície e inventário estrutural de código
+> Gerado pelo **Reversa Scout** em 05/11/2026  
+> Escopo: Mapeamento completo de superfície e inventário estrutural full-stack (React 19 + Laravel 11)
 
 ---
 
@@ -10,12 +10,12 @@
 | Atributo | Detalhe |
 |---|---|
 | **Nome do Projeto** | Na Prancheta |
-| **Descrição** | Sistema integrado de gestão esportiva amadora, protocolo de vestiário T-50/T-35/T-25, presença, vaquinha e scout |
-| **Linguagem Principal** | TypeScript (~5.8.2) |
-| **Arquitetura** | Frontend SPA (Single Page Application) baseada em Componentes React |
-| **Build & Tooling** | Vite 6.2.3, TailwindCSS 4.1.14 (@tailwindcss/vite), PostCSS/Autoprefixer |
-| **Gerenciador de Pacotes** | npm |
-| **Total de Arquivos Rastreados** | 21 arquivos (excluindo dependências e artefatos de build) |
+| **Descrição** | Plataforma SaaS multi-tenant (Whitelabel) de gestão esportiva amadora: protocolo de vestiário T-50/T-35/T-25, presença, prancheta tática 4-3-3, vaquinha PIX, scout pós-jogo, almoxarifado, painel administrativo ROOT, assinaturas/planos e landing page comercial |
+| **Linguagens Principais** | PHP (^8.2 — 104 arquivos) & TypeScript (~5.8.2 — 39 arquivos `.ts`/`.tsx`) |
+| **Arquitetura** | Full-Stack desacoplado: Frontend SPA/PWA Mobile-First (React 19 + Vite 6 + Tailwind v4) + Backend REST API Multi-Tenant (Laravel 11 + Sanctum + SQLite/PostgreSQL) |
+| **Build & Tooling** | Vite 6.2.3, TailwindCSS 4.1.14 (`@tailwindcss/vite`), `vite-plugin-pwa` 1.3.0, Composer, PHPUnit 11, Dedoc Scramble (OpenAPI) |
+| **Gerenciadores de Pacotes** | `npm` (Frontend) e `composer` (Backend) |
+| **Total de Arquivos Rastreados** | 184 arquivos de código, configuração e testes (excluindo `node_modules`, `vendor`, `dist`, `.reversa` e `_reversa_*`) |
 
 ---
 
@@ -23,103 +23,154 @@
 
 ```
 na-prancheta/
-├── .agents/                      # Configurações e skills de agentes
-├── .env.example                  # Variáveis de ambiente de exemplo (GEMINI_API_KEY, APP_URL)
-├── .gitignore                    # Regras de exclusão do Git
-├── .reversa/                     # Estado, contexto e planos do framework Reversa
-├── AGENTS.md                     # Diretrizes e comandos do framework Reversa
-├── GEMINI.md                     # Diretrizes de integração Gemini CLI
-├── index.html                    # Ponto de entrada HTML do Vite
-├── metadata.json                 # Metadados da aplicação AI Studio / Cloud Run
-├── package.json                  # Manifesto de dependências e scripts npm
-├── public/                       # Assets estáticos
-│   └── assets/
-│       └── aistudio/
-├── src/                          # Código-fonte da aplicação
-│   ├── App.tsx                   # Componente raiz, orquestrador de estado e abas
-│   ├── index.css                 # Estilos globais e importação do TailwindCSS v4
-│   ├── main.tsx                  # Ponto de entrada React DOM
-│   ├── types.ts                  # Definições de tipos, contratos e modelos de domínio
-│   ├── components/               # Módulos funcionais e interface visual
-│   │   ├── AlmoxarifadoView.tsx      # Almoxarifado, patrimônio e checklist de malas
-│   │   ├── Header.tsx                # Cabeçalho com seletor de perfil/visão e onboarding
-│   │   ├── MatchCardConfirmacao.tsx  # Ficha do jogo e confirmação de presença (1 toque)
-│   │   ├── PranchetaTecnica.tsx      # Prancheta tática 4-3-3 e trava de atraso
-│   │   ├── ScoutPosJogo.tsx          # Lançamento expresso de scout e eleição de MVP
-│   │   ├── SelfOnboardingModal.tsx   # Modal de auto-cadastro de novos atletas
-│   │   ├── TesoureiroColeta.tsx      # Painel de rateio da vaquinha e PIX do tesoureiro
-│   │   └── VestiarioTimeline.tsx     # Linha do tempo T-50/T-35/T-25 e cronômetro vivo
-│   └── data/
-│       └── initialData.ts        # Dados iniciais e fallback mock de elenco, evento e patrimônio
-├── tsconfig.json                 # Configuração do TypeScript
-└── vite.config.ts                # Configuração do bundler Vite e plugins
+├── .env.example                  # Variáveis de ambiente de exemplo (Frontend / Vite)
+├── .env.production.example       # Variáveis de ambiente de produção (Frontend)
+├── Dockerfile                    # Container multi-stage Frontend (Node build + Nginx)
+├── docker-compose.yml            # Orquestração local Docker (Frontend + Backend + DB)
+├── docker-compose.prod.yml       # Orquestração de produção (Coolify / Docker Compose)
+├── index.html                    # Entrada HTML da SPA / PWA com ícones e Google Fonts
+├── metadata.json                 # Metadados de capacidades da aplicação
+├── package.json                  # Manifesto npm, scripts e dependências React 19 / PWA
+├── start.sh                      # Script de inicialização unificada (Backend + Frontend)
+├── tsconfig.json                 # Configuração do compilador TypeScript
+├── vite.config.ts                # Configuração Vite 6 + Tailwind v4 + VitePWA + proxy /api
+├── deploy/
+│   └── coolify-setup-guide.md    # Guia de implantação em produção (Coolify)
+├── docker/
+│   └── frontend/nginx.conf       # Configuração Nginx da SPA com fallback e cache PWA
+├── public/                       # Assets públicos e ícones PWA (192x192, 512x512, maskable)
+├── scripts/
+│   └── verify-pwa.mjs            # Script automatizado de verificação de manifesto/SW PWA
+├── src/                          # Código-fonte Frontend (React 19 + TypeScript)
+│   ├── App.tsx                   # Orquestrador raiz: abas, hidratação API, tenant branding e modais
+│   ├── index.css                 # Tokens visuais Tailwind v4, CSS vars whitelabel e utilitários mobile-first
+│   ├── main.tsx                  # Bootstrap React DOM + AuthProvider
+│   ├── types.ts                  # Contratos TypeScript de domínio, RBAC, Whitelabel e Billing
+│   ├── vite-env.d.ts             # Tipagens de ambiente Vite e PWA
+│   ├── components/
+│   │   ├── AcessoRestrito.tsx        # Tela de bloqueio de acesso e solicitação de login
+│   │   ├── AlmoxarifadoView.tsx      # Patrimônio, fardamentos e trava booleana da resenha
+│   │   ├── Header.tsx                # Cabeçalho responsivo (< 60px mobile), branding do clube, trial e perfil
+│   │   ├── MatchCardConfirmacao.tsx  # Ficha do jogo, GPS e confirmação de presença em 1 toque (RN-04)
+│   │   ├── PranchetaTecnica.tsx      # Campo tático 4-3-3 fluido e trava disciplinar de atraso (T-35)
+│   │   ├── PwaPrompt.tsx             # Banner de instalação PWA e atualização de Service Worker
+│   │   ├── ScoutPosJogo.tsx          # Registro expresso de estatísticas e eleição única de MVP
+│   │   ├── SelfOnboardingModal.tsx   # Auto-cadastro de atleta (uniformes + número de calçado)
+│   │   ├── TesoureiroColeta.tsx      # Rateio da vaquinha, PIX e boletim formatado para WhatsApp
+│   │   ├── VestiarioTimeline.tsx     # Cronômetro regressivo T-70/T-50/T-35/T-25 e protocolo fisiológico
+│   │   ├── admin/
+│   │   │   └── AdminDashboard.tsx    # Backoffice ROOT (9 abas: Usuários, Atletas, Partidas, Caixa, Patrimônio, Locais, Adversários, Scouts, Clubes & Whitelabel)
+│   │   ├── auth/
+│   │   │   └── LoginModal.tsx        # Autenticação e-mail/senha, Google GIS e atalhos Dev Login
+│   │   ├── landing/                  # Landing Page institucional para investidores e clubes
+│   │   │   ├── LandingPage.tsx
+│   │   │   ├── LandingNavbar.tsx
+│   │   │   ├── LandingHero.tsx
+│   │   │   ├── LandingMarketThesis.tsx
+│   │   │   ├── LandingProblemSolution.tsx
+│   │   │   ├── LandingFeatureShowcase.tsx
+│   │   │   ├── LandingBusinessModel.tsx
+│   │   │   ├── LandingROICalculator.tsx
+│   │   │   ├── LandingSocialProof.tsx
+│   │   │   ├── LandingLeadModal.tsx
+│   │   │   └── LandingFooter.tsx
+│   │   ├── navigation/
+│   │   │   └── MobileNavigation.tsx  # Bottom Navigation Bar fixa de 5 abas para viewports < 768px
+│   │   ├── ui/
+│   │   │   └── BottomSheet.tsx       # Gaveta modal inferior deslizável touch-friendly
+│   │   └── whitelabel/               # Modais SaaS Multi-Tenant e Billing
+│   │       ├── ClubOnboardingModal.tsx
+│   │       ├── ImpersonationBanner.tsx
+│   │       ├── PlansCheckoutModal.tsx
+│   │       └── TenantBrandingModal.tsx
+│   ├── contexts/
+│   │   └── AuthContext.tsx           # Estado global de autenticação Sanctum, Google OAuth e RBAC
+│   ├── data/
+│   │   └── initialData.ts            # Sementes locais / fallback offline da SPA
+│   ├── hooks/
+│   │   └── usePwa.ts                 # Hook de ciclo de vida PWA, conectividade e instalação
+│   └── services/
+│       ├── api.ts                    # Cliente HTTP REST principal com interceptor Bearer Token e 401
+│       └── whitelabelService.ts      # Cliente HTTP para onboarding de clubes, branding, planos, PIX e impersonation
+└── backend/                      # Código-fonte Backend (Laravel 11 + PHP 8.2+)
+    ├── Dockerfile                # Container PHP-FPM + Nginx + Supervisor
+    ├── artisan                   # CLI oficial do Laravel
+    ├── composer.json             # Dependências PHP (Laravel 11, Sanctum 4, Scramble)
+    ├── phpunit.xml               # Configuração da suíte de testes automatizados
+    ├── app/
+    │   ├── Http/
+    │   │   ├── Controllers/Api/  # 16 Controllers REST da API
+    │   │   └── Middleware/       # CheckRole (RBAC) e EnsureTenantContext (Multi-tenant)
+    │   └── Models/               # 20 Models Eloquent ORM
+    ├── config/                   # Configurações Laravel (auth, sanctum, cors, database, scramble)
+    ├── database/
+    │   ├── migrations/           # 23 migrações versionadas do schema relacional
+    │   └── seeders/              # 4 seeders (DatabaseSeeder, LegacyInitialDataSeeder, FullSystemCompleteSeeder, PlanosSeeder)
+    ├── routes/
+    │   ├── api.php               # Roteamento centralizado REST API (público, auth:sanctum, role:* e admin)
+    │   ├── web.php               # Rota web base e documentação Scramble (/docs/api)
+    │   └── console.php           # Comandos de console
+    └── tests/
+        ├── Feature/              # 14 arquivos de testes de integração (82 testes / 425 asserções)
+        └── Unit/                 # 1 arquivo de teste unitário
 ```
 
 ---
 
-## 3. Catálogo de Arquivos
+## 3. Catálogo de Componentes e Controladores
 
-### 3.1 Pontos de Entrada e Configurações
+### 3.1 Backend — Controladores REST (`backend/app/Http/Controllers/Api/`)
 
-| Arquivo | Papel / Responsabilidade |
+| Controlador | Responsabilidade Principal |
 |---|---|
-| `index.html` | Entrada HTML da SPA com carregamento de fontes do Google Fonts (`Plus Jakarta Sans`, `Cabinet Grotesk`). |
-| `src/main.tsx` | Bootstrap React (`createRoot`) renderizando `<App />` em modo estrito. |
-| `src/App.tsx` | Componente central que gerencia os estados locais, persistência em `localStorage`, sincronização de presenças e navegação entre abas. |
-| `vite.config.ts` | Configuração do Vite com aliases (`@`), `@tailwindcss/vite`, `@vitejs/plugin-react` e suporte a HMR condicional. |
-| `tsconfig.json` | Configuração do compilador TypeScript com target ES2020 e módulos ESNext. |
-| `metadata.json` | Metadados do Google AI Studio com indicação de capacidades (`MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API`). |
-| `.env.example` | Template de chaves (`GEMINI_API_KEY`, `APP_URL`). |
+| `AuthController.php` | Login por e-mail/senha, autenticação Google GIS (`id_token`), login rápido de desenvolvimento (`devLogin`), consulta de sessão (`/auth/me`) e logout Sanctum. |
+| `OnboardingController.php` | Auto-cadastro público de nova agremiação esportiva (`POST /api/onboarding`), criação do usuário `gestor` e ativação imediata do trial de 14 dias no Plano Campeão. |
+| `TenantBrandingController.php` | Consulta e atualização da identidade visual da agremiação (`GET/PUT /api/tenant/branding`): nome, sigla, escudo e cores hexadecimais. |
+| `BillingController.php` | Listagem pública de planos (`GET /api/planos`), geração de checkout com QR Code PIX Copia-e-Cola (`POST /api/assinaturas/checkout`) e consulta da assinatura ativa (`GET /api/assinaturas/minha`). |
+| `WebhookController.php` | Recepção de notificações de pagamento (`POST /api/webhooks/pagamentos`) com chave de idempotência em `webhook_events`, conciliação de fatura e ativação da assinatura. |
+| `PartidaController.php` | Exibição dos detalhes da partida (`GET /api/partidas/{id}`) e cálculo do protocolo regressivo do vestiário (`GET /api/partidas/{id}/protocolo-vestiario`). |
+| `PresencaController.php` | Confirmação de presença em 1 toque (`POST /api/partidas/{id}/presencas`) e registro de horário de chegada ao vestiário com marcação automática de atraso em $T-35$ (`POST .../chegada`). |
+| `EscalacaoController.php` | Consulta e persistência da escalação tática 4-3-3 (`GET/POST /api/partidas/{id}/escalacao`), impondo o limite de 11 titulares e o bloqueio de atletas atrasados (`chegou_apos_t35`). |
+| `VaquinhaController.php` | Painel financeiro da partida (`GET /api/partidas/{id}/vaquinha`), baixa individual de pagamento PIX (`POST .../baixa`) e encerramento com lançamento no caixa geral (`POST .../encerrar`). |
+| `AlmoxarifadoController.php` | Inventário de patrimônio e status da conferência de malas (`GET /api/partidas/{id}/almoxarifado`) e fechamento pós-jogo que destrava a resenha social (`POST .../fechar-malas`). |
+| `ScoutController.php` | Consulta e gravação de estatísticas individuais pós-jogo (`GET/POST /api/partidas/{id}/scouts`), garantindo contadores não-negativos e unicidade do MVP da partida. |
+| `AtletaController.php` | Listagem do elenco (`GET /api/atletas`) e auto-cadastro de atletas (`POST /api/atletas`) com tamanhos de camisa/calção e numeração de calçado (34–48). |
+| `LocalController.php` | Listagem pública de locais e campos esportivos ativos (`GET /api/locais`). |
+| `AdversarioController.php` | Listagem pública de equipes adversárias ativas (`GET /api/adversarios`). |
+| `AdminController.php` | Backoffice exclusivo `role:root` (`/api/admin/*`): CRUD completo de usuários, atletas, partidas, caixa, patrimônio, locais, adversários, scouts + leaderboard, listagem de clubes whitelabel e personificação auditada (`impersonate`/`stopImpersonate`). |
+| `InvestorLeadController.php` | Captação pública com rate limit (`throttle:10,1`) de leads de investidores/parceiros (`POST /api/leads/investor`) e listagem administrativa (`GET /api/admin/leads/investor`). |
 
-### 3.2 Módulos Funcionais e Componentes (`src/components/`)
+### 3.2 Backend — Modelos Eloquent (`backend/app/Models/`)
 
-| Componente | Linhas | Responsabilidade |
-|---|---|---|
-| `VestiarioTimeline.tsx` | ~204 | Cronômetro regressivo ao vivo até o início da partida. Exibe os marcos **T-1h10** (Comissão & Malas), **T-50** (Chegada obrigatória de todos), **T-35** (Preleção, escalação e corte de titulares atrasados) e **T-25** (Aquecimento fisiológico em 4 etapas). |
-| `MatchCardConfirmacao.tsx` | ~276 | Banner do jogo (data, local, adversário, link GPS Google Maps, fardamento), botões mobile-first de 1 toque (Vou, Não Vou, Dúvida) e listagem do elenco com contadores. |
-| `PranchetaTecnica.tsx` | ~254 | Campo tático visual interativo (formação 4-3-3), lista de titulares/reservas, **trava automática da Regra T-35** (atleta que chegou após T-35 é forçado para o banco de reservas) e botão de liberação da escalação. |
-| `TesoureiroColeta.tsx` | ~262 | Controle financeiro do rateio da taxa de jogo/arbitragem (R$ 25,00/atleta, meta R$ 300,00). Alternância rápida pago/pendente, cópia de chave PIX e geração de relatório formatado para WhatsApp. |
-| `ScoutPosJogo.tsx` | ~295 | Registro ágil pós-jogo (< 2 minutos) de gols, assistências, minutagem e cartões com controles `+`/`-`, métricas agregadas da equipe e eleição de Craque da Partida (MVP). |
-| `AlmoxarifadoView.tsx` | ~129 | Catálogo de patrimônio (malas de fardamento, bolsão de bolas, kit agilidade) e checklist rigoroso pós-jogo (camisas do lado certo, bolas recolhidas, mala fechada) que libera ou bloqueia a resenha/social. |
-| `Header.tsx` | ~126 | Cabeçalho sticky com comutação de perfis de visualização (Elenco, Comissão Técnica, Tesoureiro do Dia, Almoxarifado) e botão de auto-cadastro. |
-| `SelfOnboardingModal.tsx` | ~287 | Modal com formulário de cadastro de novo atleta no elenco com nome, apelido, whatsapp, número de camisa, posições e tamanhos de uniforme. |
-
-### 3.3 Dados e Tipos (`src/data/` e `src/types.ts`)
-
-| Arquivo | Responsabilidade |
-|---|---|
-| `src/types.ts` | Contratos TypeScript: `Atleta`, `PatrimonioItem`, `Evento`, `EventoPresenca`, `EventoConvocacao`, `EventoScout`, `EventoColetaDia`, `NivelAcesso`, `StatusConfirmacao`, `TipoVinculo`, etc. |
-| `src/data/initialData.ts` | Base de dados mock/semente contendo elenco inicial de 15 atletas (mensalistas e convidados), partida configurada (`Copa Regional dos Campeões`), patrimônio inicial (2 malas e kit treino) e coletas iniciais. |
+`Time`, `User`, `Atleta`, `Partida`, `ConfirmacaoPresenca`, `PosicaoCampo`, `PartidaTitular`, `VaquinhaLancamento`, `CaixaMovimentacao`, `ItemAlmoxarifado`, `ConferenciaMala`, `ScoutPartida`, `Local`, `Adversario`, `InvestorLead`, `Plano`, `Assinatura`, `FaturaCobranca`, `WebhookEvent`, `ImpersonationLog`.
 
 ---
 
-## 4. Módulos Funcionais Identificados
+## 4. Módulos Funcionais Identificados (11 Módulos)
 
-1. **`protocolo-vestiario`**: Gerenciamento temporal pré-jogo rigoroso (T-50/T-35/T-25), contagem regressiva viva e aplicação da regra de corte por atraso.
-2. **`confirmacao-presenca`**: Ficha da partida e confirmação expressa de presença de atletas com contagem em tempo real de confirmados, dúvidas e recusas.
-3. **`prancheta-tatica`**: Prancheta tática com formação 4-3-3 visual, posicionamento em campo, gestão de reservas e bloqueio de titulares atrasados.
-4. **`tesoureiro-vaquinha`**: Painel do Tesoureiro do Dia com rateio de custos de arbitragem, checklist de cobrança com alternância de 1 toque, PIX e envio para WhatsApp.
-5. **`scout-pos-jogo`**: Registro rápido pós-partida de scouts individuais (gols, assistências, cartões, minutagem) e eleição do Craque do Jogo (MVP).
-6. **`almoxarifado-patrimonio`**: Gestão do patrimônio esportivo (fardamentos e equipamentos) e checklist de encerramento da mala como trava para a resenha.
-7. **`onboarding-elenco`**: Cadastro autônomo (self-onboarding) de atletas com validação de tamanhos e vínculos.
+1. **`protocolo-vestiario`**: Cronograma regressivo pré-jogo ($T-70$, $T-50$, $T-35$, $T-25$), aquecimento fisiológico em 4 etapas e regra disciplinar de pontualidade (`VestiarioTimeline.tsx`, `PartidaController`).
+2. **`confirmacao-presenca`**: Ficha da partida (local, link GPS, adversário, uniforme) e confirmação mobile-first em 1 toque com registro de chegada no vestiário (`MatchCardConfirmacao.tsx`, `PresencaController`).
+3. **`prancheta-tatica`**: Campo tático 4-3-3 responsivo, escalação de 11 titulares, gestão de reservas e trava inegociável para atletas atrasados após $T-35$ (`PranchetaTecnica.tsx`, `EscalacaoController`).
+4. **`tesoureiro-vaquinha`**: Rateio da cota do jogo (R$ 25,00 / meta R$ 300,00), baixa de PIX em 1 toque, fechamento no caixa geral e resumo formatado para WhatsApp (`TesoureiroColeta.tsx`, `VaquinhaController`).
+5. **`scout-pos-jogo`**: Registro expresso pós-partida de gols, assistências, cartões, minutagem e eleição exclusiva do Craque do Jogo — MVP (`ScoutPosJogo.tsx`, `ScoutController`).
+6. **`almoxarifado-patrimonio`**: Gestão de malas de uniformes (cores, numeração, peças), bolas e kits de treino, e trava booleana pós-jogo que condiciona a liberação da resenha (`AlmoxarifadoView.tsx`, `AlmoxarifadoController`).
+7. **`onboarding-elenco`**: Auto-cadastro de atletas com vínculo, posições, tamanhos de camisa/calção e número de calçado/chuteira (`SelfOnboardingModal.tsx`, `AtletaController`).
+8. **`autenticacao-rbac`**: Autenticação Sanctum + Google OAuth (GIS), bloqueio de mutações não autenticadas, controle de papéis (`root`, `gestor`, `geral`, `tecnico`, `financeiro`, `almoxarifado`, `atleta`) (`AuthContext.tsx`, `LoginModal.tsx`, `AcessoRestrito.tsx`, `AuthController`, `CheckRole`).
+9. **`painel-admin-backoffice`**: Painel mestre exclusivo `ROOT` com 9 abas de gestão global: usuários, atletas, partidas, caixa, patrimônio, locais/campos, adversários, scouts/leaderboard e clubes (`AdminDashboard.tsx`, `AdminController`, `LocalController`, `AdversarioController`).
+10. **`whitelabel-assinaturas`**: Multi-tenancy por agremiação (`EnsureTenantContext`), auto-cadastro de clubes com trial de 14 dias (`OnboardingController`, `ClubOnboardingModal.tsx`), personalização de escudo/cores (`TenantBrandingController`, `TenantBrandingModal.tsx`), planos e checkout PIX (`BillingController`, `PlansCheckoutModal.tsx`), webhook idempotente (`WebhookController`) e personificação ROOT auditada (`ImpersonationBanner.tsx`).
+11. **`landing-investidores-pwa`**: Vitrine executiva para investidores com calculadora de ROI e captação de leads (`LandingPage.tsx`, `InvestorLeadController`), infraestrutura PWA offline-ready (`usePwa.ts`, `PwaPrompt.tsx`) e navegação 100% mobile-first (`MobileNavigation.tsx`, `BottomSheet.tsx`).
 
 ---
 
-## 5. Armazenamento e Persistência de Dados
+## 5. Persistência e Banco de Dados
 
-- **Persistência do Usuário**: `window.localStorage` sob as chaves:
-  - `naprancheta_atletas`: Coleção de atletas cadastrados.
-  - `naprancheta_evento`: Dados da partida ativa.
-  - `naprancheta_presencas`: Confirmações de presença por evento.
-  - `naprancheta_coletas`: Situação de pagamento de taxa de jogo.
-  - `naprancheta_scout`: Registro estatístico de desempenho.
-- **Camada de Fallback / Inicial**: `src/data/initialData.ts`.
-- **Banco de Dados Tradicional / Backend**: Ausente no momento da análise (aplicação focada em frontend/client-side local).
+- **Banco de Dados Relacional**: SQLite em desenvolvimento/testes (`backend/database/database.sqlite`) e suporte a PostgreSQL/MySQL em produção via Laravel Eloquent ORM.
+- **Migrações Versionadas**: 23 arquivos em `backend/database/migrations/`.
+- **Cache Local / Fallback Offline**: `window.localStorage` (`naprancheta_*`) + Workbox Service Worker (`vite-plugin-pwa`) + sementes em `src/data/initialData.ts`.
 
 ---
 
 ## 6. Cobertura e Qualidade de Testes
 
-- **Frameworks de Testes Automatizados**: Nenhum configurado no projeto (nem Vitest, Jest, Cypress ou Playwright).
-- **Contagem de Arquivos de Teste**: 0 arquivos.
-- **Tipagem Estática**: TypeScript rigoroso com script de verificação (`npm run lint` executa `tsc --noEmit`).
+- **Backend (PHPUnit 11)**: 15 arquivos de teste em `backend/tests/` (`14 Feature` + `1 Unit`), totalizando **82 testes automatizados e 425 asserções** cobrindo paridade de regras de negócio, autenticação/RBAC, proteção de rotas, CRUDs administrativos, calçado de atleta, locais, adversários, uniformes, leads de investidores, onboarding whitelabel, personificação ROOT e webhooks de pagamento idempotentes.
+- **Frontend (TypeScript & PWA)**: Verificação estática de tipos (`npm run lint` → `tsc --noEmit`) e script de validação de artefatos PWA (`scripts/verify-pwa.mjs`).
