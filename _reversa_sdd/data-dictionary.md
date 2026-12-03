@@ -1,160 +1,126 @@
 # Dicionário de Dados — Na Prancheta
 
-> Gerado pelo **Reversa Arqueólogo** em 18/09/2026  
+> Gerado pelo **Reversa Arqueólogo** em 05/11/2026  
 > Nível de Documentação: **Detalhado**  
-> Escopo: Tipos, Modelos de Entidades, Enums e Persistência em LocalStorage
+> Escopo: Schema Relacional (20 Models Eloquent / 23 Migrações) + Tipos e DTOs TypeScript (`src/types.ts`)
 
 ---
 
-## 1. Enums e Tipos Primitivos de Domínio
+## 1. Enums e Tipos de Domínio (`src/types.ts` & Banco de Dados)
 
-### 1.1 `NivelAcesso`
-Nível de acesso e visão operacional no sistema.
-- **Valores possíveis**: `'atleta'`, `'tecnico'`, `'financeiro'`, `'geral'`, `'almoxarifado'`
-- **Confiança**: 🟢 CONFIRMADO (`src/types.ts:1`)
-
-### 1.2 `TipoVinculo`
-Natureza do vínculo esportivo e associativo do atleta com a agremiação.
-- **Valores possíveis**:
-  - `'mensalista'`: Atleta fixo associado que contribui mensalmente.
-  - `'convidado'`: Atleta participante convidado para a partida.
-  - `'inativo'`: Atleta desligado ou temporariamente suspenso.
-- **Confiança**: 🟢 CONFIRMADO (`src/types.ts:2`)
-
-### 1.3 `TipoEvento`
-Classificação da partida ou agenda esportiva.
-- **Valores possíveis**: `'amistoso'`, `'campeonato'`, `'treino'`, `'evento_social'`
-- **Confiança**: 🟢 CONFIRMADO (`src/types.ts:3`)
-
-### 1.4 `StatusConfirmacao`
-Estado da confirmação de presença do atleta na rodada.
-- **Valores possíveis**:
-  - `'confirmado'`: Presença garantida no jogo.
-  - `'recusado'`: Atleta comunicou ausência ("Não Vou").
-  - `'duvida'`: Atleta aguardando definição de disponibilidade.
-  - `'lista_espera'`: Atleta aguardando desistência de vaga titular/reserva.
-- **Confiança**: 🟢 CONFIRMADO (`src/types.ts:4`)
-
-### 1.5 `EstadoItem`
-Estado físico e de conservação do patrimônio esportivo.
-- **Valores possíveis**: `'novo'`, `'bom'`, `'desgastado'`, `'avariado'`
-- **Confiança**: 🟢 CONFIRMADO (`src/types.ts:5`)
-
-### 1.6 `StatusCustodia`
-Situação de posse temporária de materiais do clube.
-- **Valores possíveis**: `'em_uso'`, `'devolvido'`, `'com_pendencia'`
-- **Confiança**: 🟢 CONFIRMADO (`src/types.ts:6`)
-
----
-
-## 2. Entidades Principais de Dados
-
-### 2.1 Entidade: `Atleta`
-Representa um membro do elenco esportivo, jogador ou comissão.
-
-| Campo | Tipo | Obrigatório | Valor Padrão / Exemplo | Descrição |
-|---|---|---|---|---|
-| `id` | `string` | Sim | `"atl-1"` ou `"atl-${Date.now()}"` | Identificador único do atleta. |
-| `nome` | `string` | Sim | `"Lucas Silva"` | Nome de registro do atleta. |
-| `apelido` | `string` | Não | `"Lucão"` | Apelido reconhecido no vestiário e escalação. |
-| `telefone` | `string` | Não | `"(11) 98765-4321"` | Número de telefone / WhatsApp com DDD. |
-| `foto_url` | `string` | Não | `undefined` | URL da foto de perfil do atleta. |
-| `posicao_principal` | `string` | Sim | `"Goleiro"`, `"Zagueiro"`, `"Meio-Campo"` | Posição tática primária preferencial. |
-| `posicao_secundaria` | `string` | Não | `"Lateral Esquerdo"` | Posição secundária alternativa. |
-| `numero_camisa` | `number` | Não | `10` | Número preferido do fardamento (1-99). |
-| `tipo_vinculo` | `TipoVinculo` | Sim | `'mensalista'` | Relação com a equipe (mensalista ou convidado). |
-| `nivel_acesso` | `NivelAcesso` | Sim | `'atleta'` | Perfil de permissão e visão no sistema. |
-| `tamanho_camisa` | `string` | Sim | `'G'` | Tamanho da camisa do uniforme (P, M, G, GG). |
-| `tamanho_calcao` | `string` | Sim | `'G'` | Tamanho do calção do uniforme (P, M, G, GG). |
-| `ativo` | `boolean` | Sim | `true` | Se o atleta está ativo para convocações. |
-| `criado_em` | `string` | Sim | ISO 8601 string | Data e hora de inclusão no cadastro. |
-| `chegou_vestiario` | `boolean` | Não | `true` | Indicador se o atleta já ingressou no vestiário. |
-| `chegou_em` | `string` | Não | `"T-50 min (No Horário)"` | Registro textual da pontualidade. Se contiver `"Atrasado"`, aciona a Regra T-35. |
-
-### 2.2 Entidade: `Evento`
-Representa uma partida, confronto ou treino agendado.
-
-| Campo | Tipo | Obrigatório | Exemplo | Descrição |
-|---|---|---|---|---|
-| `id` | `string` | Sim | `"evt-001"` | Identificador único do evento esportivo. |
-| `titulo` | `string` | Sim | `"Copa Regional dos Campeões — Rodada 4"` | Nome ou cabeçalho do evento. |
-| `tipo_evento` | `TipoEvento` | Sim | `'campeonato'` | Classificação da partida. |
-| `data_hora` | `string` | Sim | ISO 8601 string | Horário oficial de início da partida (apito inicial T-0). |
-| `horario_vestiario_t50` | `string` | Sim | ISO 8601 string | Horário obrigatório de apresentação de todos no vestiário (T-50). |
-| `horario_prelecao_t35` | `string` | Não | ISO 8601 string | Horário de início da preleção e trava de corte por atraso (T-35). |
-| `horario_aquecimento_t25`| `string` | Não | ISO 8601 string | Horário de saída a campo para aquecimento fisiológico (T-25). |
-| `local_nome` | `string` | Sim | `"Arena Soccer Ville — Campo 1 Oficial"` | Nome do complexo esportivo / campo. |
-| `local_link_gps` | `string` | Não | `"https://maps.google.com/?q=..."` | Link externo para navegação via Google Maps / Waze. |
-| `adversario` | `string` | Não | `"União Alvinegra F.C."` | Nome da equipe adversária. |
-| `fardamento_definido_id` | `string` | Não | `"pat-1"` | ID da mala de fardamento escalada para o confronto. |
-| `fardamento_nome` | `string` | Não | `"Kit 1 — Branco com Faixa Diagonal"` | Nome legível do kit de uniforme da equipe. |
-| `tesoureiro_dia_id` | `string` | Não | `"atl-5"` | ID do atleta responsável pela coleta da taxa na data. |
-| `tesoureiro_nome` | `string` | Não | `"Thiago Oliveira (Thiaguinho)"` | Nome do tesoureiro do dia. |
-| `valor_taxa_jogo` | `number` | Sim | `25.0` | Valor individual da cota da vaquinha em Reais (R$). |
-| `observacoes` | `string` | Não | `"Tolerância zero para atraso no vestiário..."` | Instruções e avisos gerais para o elenco. |
-| `status_partida` | `string` | Não | `'em_vestiario'` | Estado do jogo (`agendado`, `em_vestiario`, etc.). |
-
-### 2.3 Entidade: `EventoPresenca`
-Relação de convocação e resposta de disponibilidade do atleta para um evento específico.
-
-| Campo | Tipo | Obrigatório | Exemplo | Descrição |
-|---|---|---|---|---|
-| `id` | `string` | Sim | `"pres-atl-1"` | Identificador único do registro de presença. |
-| `evento_id` | `string` | Sim | `"evt-001"` | Referência para o evento associado. |
-| `atleta_id` | `string` | Sim | `"atl-1"` | Referência para o atleta convocado. |
-| `status` | `StatusConfirmacao` | Sim | `'confirmado'` | Resposta atual (`confirmado`, `recusado`, `duvida`). |
-| `respondido_em` | `string` | Sim | ISO 8601 string | Carimbo de data/hora do último voto/toque do atleta. |
-| `atleta` | `Atleta` | Não | Objeto `Atleta` | Dados desnormalizados do atleta para renderização rápida em tela. |
-
-### 2.4 Entidade: `EventoColetaDia`
-Controle financeiro da taxa individual de rateio por evento.
-
-| Campo | Tipo | Obrigatório | Exemplo | Descrição |
-|---|---|---|---|---|
-| `id` | `string` | Sim | `"col-atl-1"` | Identificador único da cobrança. |
-| `evento_id` | `string` | Sim | `"evt-001"` | Referência para o evento associado. |
-| `atleta_id` | `string` | Sim | `"atl-1"` | Referência para o atleta devedor/pagante. |
-| `valor_pago` | `number` | Sim | `25.0` | Valor da taxa individual atribuída. |
-| `pago` | `boolean` | Sim | `true` ou `false` | Flag indicando quitação da cota. |
-| `pago_em` | `string` | Não | ISO 8601 string | Timestamp do momento em que o pagamento foi registrado. |
-
-### 2.5 Entidade: `EventoScout`
-Estatísticas quantitativas individuais do atleta em uma partida.
-
-| Campo | Tipo | Obrigatório | Exemplo | Descrição |
-|---|---|---|---|---|
-| `id` | `string` | Sim | `"scout-1"` | Identificador único do scout do atleta. |
-| `evento_id` | `string` | Sim | `"evt-001"` | Referência para o evento associado. |
-| `atleta_id` | `string` | Sim | `"atl-10"` | Referência para o atleta. |
-| `minutos_jogados` | `number` | Sim | `40` | Minutos de participação efetiva no campo. |
-| `gols` | `number` | Sim | `2` | Gols marcados pelo atleta. |
-| `assistencias` | `number` | Sim | `1` | Passes para gol concedidos pelo atleta. |
-| `cartao_amarelo` | `number` | Sim | `0` | Quantidade de cartões amarelos recebidos. |
-| `cartao_vermelho` | `number` | Sim | `0` | Quantidade de cartões vermelhos recebidos. |
-| `foi_mvp` | `boolean` | Sim | `true` | Se o atleta foi eleito o Craque da Partida. |
-| `gols_sofridos` | `number` | Sim | `0` | Gols sofridos no período em campo (relevante para goleiros). |
-
-### 2.6 Entidade: `PatrimonioItem`
-Item de inventário físico pertencente ao acervo da agremiação.
-
-| Campo | Tipo | Obrigatório | Exemplo | Descrição |
-|---|---|---|---|---|
-| `id` | `string` | Sim | `"pat-1"` | Identificador único do item no almoxarifado. |
-| `nome` | `string` | Sim | `"Mala 1 — Fardamento Principal"` | Descrição do conjunto ou equipamento. |
-| `categoria` | `string` | Sim | `'fardamento'`, `'treino'`, `'apoio'` | Segmento do patrimônio. |
-| `quantidade_total` | `number` | Sim | `22` | Quantidade original/total cadastrada. |
-| `quantidade_disponivel`| `number` | Sim | `22` | Quantidade pronta para uso na data. |
-| `estado_conservacao` | `EstadoItem` | Sim | `'bom'` | Condição física do material. |
-| `observacoes` | `string` | Não | `"Kit completo com 20 camisas..."` | Detalhes adicionais de composição do item. |
-
----
-
-## 3. Chaves de Persistência no `localStorage`
-
-| Chave de Armazenamento | Tipo do Conteúdo | Finalidade |
+| Enum / Tipo | Valores Permitidos | Origem Confirmada |
 |---|---|---|
-| `naprancheta_atletas` | `Atleta[]` | Lista persistida de todos os atletas cadastrados no clube. |
-| `naprancheta_evento` | `Evento` | Dados do evento esportivo em foco/andamento. |
-| `naprancheta_presencas`| `EventoPresenca[]` | Respostas individuais de presença para o evento ativo. |
-| `naprancheta_coletas` | `EventoColetaDia[]` | Registros de pagamento da vaquinha do dia. |
-| `naprancheta_scout` | `EventoScout[]` | Lançamento dos dados estatísticos e scout pós-jogo. |
+| `NivelAcesso` / `User.role` | `'root'`, `'gestor'`, `'geral'`, `'tecnico'`, `'financeiro'`, `'almoxarifado'`, `'atleta'` (aliases: `'admin'`, `'tesoureiro'`) | `src/types.ts:1`, `backend/app/Models/User.php:57-89` 🟢 |
+| `TipoVinculo` | `'mensalista'`, `'convidado'`, `'inativo'` | `src/types.ts:2`, `atletas.tipo_vinculo` 🟢 |
+| `StatusConfirmacao` | `'confirmado'`, `'ausente'` (`'recusado'` no legado local), `'duvida'`, `'lista_espera'` | `src/types.ts:4`, `PresencaController.php:20` 🟢 |
+| `StatusPartida` | `'agendada'`, `'em_andamento'`, `'encerrada'`, `'cancelada'` | `AdminPartidaDTO`, `partidas.status` 🟢 |
+| `StatusTimeWhitelabel` | `'trial'`, `'ativo'`, `'carencia'`, `'suspenso'`, `'cancelado'` | `src/types.ts:338`, `Time.php:76-93` 🟢 |
+| `SlugPlano` | `'amador'`, `'campeao'`, `'liga'` | `src/types.ts:346`, `PlanosSeeder.php` 🟢 |
+| `TipoInvestidor` | `'anjo'`, `'fundo_vc'`, `'arena_liga'`, `'outro'` | `src/types.ts:280`, `InvestorLeadController.php:21` 🟢 |
+
+---
+
+## 2. Tabelas e Entidades do Banco de Dados Relacional (Laravel 11)
+
+### 2.1 `times` (`App\Models\Time`)
+Representa cada agremiação esportiva (tenant) cadastrada na plataforma.
+
+| Coluna | Tipo | Obrigatório | Padrão | Descrição |
+|---|---|---|---|---|
+| `id` | `uuid` (PK) | Sim | UUID v4 | Identificador único da agremiação. |
+| `nome` | `string(100)` | Sim | - | Nome oficial do clube esportivo. |
+| `slug` | `string(100)` | Sim (Unique) | - | Identificador amigável único do clube. |
+| `sigla` | `string(10)` | Não | `substr(slug,0,3)` | Sigla de 2 a 10 caracteres exibida no emblema/header. |
+| `escudo_url` | `string` | Não | `null` | URL ou Data URI do escudo oficial do clube. |
+| `cor_primaria` | `string(20)` | Sim | `'#10b981'` | Cor hexadecimal primária injetada em `--club-primary`. |
+| `cor_secundaria` | `string(20)` | Sim | `'#0f172a'` | Cor hexadecimal secundária injetada em `--club-secondary`. |
+| `modalidade` | `string(50)` | Sim | `'futebol_campo'` | Modalidade principal (`futebol_campo`, `society`, `futsal`). |
+| `status` | `string(30)` | Sim | `'trial'` | Estado da conta: `trial`, `ativo`, `carencia`, `suspenso`, `cancelado`. |
+| `trial_ends_at` | `timestamp` | Não | `+14 dias` | Data/hora de término do período de avaliação gratuita. |
+| `plano_id` | `bigint` (FK) | Não | `planos.id` | Referência para o plano associado à agremiação. |
+
+### 2.2 `users` (`App\Models\User`)
+Contas de acesso autenticáveis via Sanctum ou Google OAuth.
+
+| Coluna | Tipo | Obrigatório | Padrão | Descrição |
+|---|---|---|---|---|
+| `id` | `uuid` (PK) | Sim | UUID v4 | Identificador único do usuário. |
+| `time_id` | `uuid` (FK) | Não | `times.id` | Agremiação à qual o usuário pertence (`null` permitido para `root`). |
+| `name` | `string(255)` | Sim | - | Nome completo do usuário. |
+| `email` | `string(255)` | Sim (Unique) | - | Endereço de e-mail de login. |
+| `phone` | `string(30)` | Não | `null` | Telefone celular / WhatsApp para login alternativo. |
+| `password` | `string` | Sim | Bcrypt Hash | Senha criptografada. |
+| `role` | `string(30)` | Sim | `'atleta'` | Papel RBAC (`root`, `gestor`, `geral`, `tecnico`, `financeiro`, `almoxarifado`, `atleta`). |
+| `google_id` | `string` | Não | `null` | Identificador `sub` da conta Google (GIS). |
+| `avatar_url` | `string` | Não | `null` | URL da foto de perfil do usuário. |
+
+### 2.3 `atletas` (`App\Models\Atleta`)
+Jogadores do elenco vinculados a uma agremiação.
+
+| Coluna | Tipo | Obrigatório | Padrão | Descrição |
+|---|---|---|---|---|
+| `id` | `uuid` (PK) | Sim | UUID v4 | Identificador único do atleta. |
+| `time_id` | `uuid` (FK) | Sim | `times.id` | Agremiação do atleta. |
+| `user_id` | `uuid` (FK) | Não | `null` | Conta de usuário vinculada ao atleta (1:1 opcional). |
+| `nome` | `string(100)` | Sim | - | Nome completo do jogador. |
+| `apelido` | `string(50)` | Sim | - | Apelido exibido na prancheta e lista de presença. |
+| `numero_camisa` | `integer` | Sim | 1..99 | Número da camisa (único por `time_id`). |
+| `posicao_principal` | `string(10)` | Sim | - | Sigla da posição principal (`GOL`, `ZAG`, `LAT`, `VOL`, `MEI`, `ATA`). |
+| `posicao_secundaria` | `string(10)` | Não | `null` | Sigla da posição secundária. |
+| `tipo_vinculo` | `string(20)` | Sim | `'mensalista'` | `mensalista` ou `convidado`. |
+| `numero_calcado` | `integer` | Não | `null` | Numeração do calçado/chuteira (25 a 50). |
+| `ativo` | `boolean` | Sim | `true` | Indica se o atleta está ativo para convocações. |
+
+### 2.4 `locais` (`App\Models\Local`) e `adversarios` (`App\Models\Adversario`)
+Cadastros auxiliares de arenas esportivas e equipes rivais.
+
+| Entidade | Campos Principais |
+|---|---|
+| `Local` (`locais`) | `id` (UUID PK), `time_id` (FK), `nome`, `endereco`, `maps_url`, `tipo_piso` (`grama_natural`, `grama_sintetica`, `terra`, `quadra`), `observacoes`, `ativo` (`boolean`). |
+| `Adversario` (`adversarios`) | `id` (UUID PK), `time_id` (FK), `nome`, `responsavel_nome`, `responsavel_telefone`, `cor_uniforme_principal`, `escudo_url`, `observacoes`, `ativo` (`boolean`). |
+
+### 2.5 `partidas` (`App\Models\Partida`)
+Evento de jogo agendado para uma agremiação.
+
+| Coluna | Tipo | Obrigatório | Padrão | Descrição |
+|---|---|---|---|---|
+| `id` | `uuid` (PK) | Sim | UUID v4 | Identificador único da partida. |
+| `time_id` | `uuid` (FK) | Sim | `times.id` | Agremiação mandante. |
+| `local_id` | `uuid` (FK) | Não | `locais.id` | Referência ao local cadastrado. |
+| `adversario_id` | `uuid` (FK) | Não | `adversarios.id` | Referência ao adversário cadastrado. |
+| `adversario` | `string(100)` | Sim | - | Nome do adversário (sincronizado com `Adversario.nome`). |
+| `data_partida` | `date` | Sim | - | Data do confronto (`YYYY-MM-DD`). |
+| `horario_inicio` | `time` | Sim | - | Horário do apito inicial ($T-0$). |
+| `local_nome` | `string(150)` | Sim | - | Nome da arena/campo. |
+| `local_endereco` | `string(255)` | Não | `null` | Endereço físico completo. |
+| `local_maps_url` | `string` | Não | `null` | Link direto para Google Maps. |
+| `cor_uniforme` | `string(100)` | Sim | - | Descrição do fardamento escalado para o jogo. |
+| `limite_confirmados` | `integer` | Sim | `22` | Teto de atletas confirmados antes de ativar a fila de espera. |
+| `valor_cota_centavos` | `integer` | Sim | `2500` | Valor individual da vaquinha em centavos (ex: `2500` = R$ 25,00). |
+| `meta_arrecadacao_centavos` | `integer` | Sim | `30000` | Meta de arbitragem/custos em centavos (ex: `30000` = R$ 300,00). |
+| `chave_pix_cobranca` | `string` | Não | `null` | Chave PIX do Tesoureiro do Dia. |
+| `status` | `string(20)` | Sim | `'agendada'` | `agendada`, `em_andamento`, `encerrada`, `cancelada`. |
+
+### 2.6 Entidades Operacionais da Partida
+
+| Tabela / Model | Campos e Chaves |
+|---|---|
+| `confirmacoes_presenca` (`ConfirmacaoPresenca`) | `id` (UUID PK), `partida_id` (FK), `atleta_id` (FK), `status` (`confirmado`, `ausente`, `duvida`, `lista_espera`), `ordem_fila_espera` (`int?`), `chegou_vestiario_em` (`datetime?`), `atrasado_prelecao_t35` (`bool`), `respondido_em` (`datetime`). |
+| `posicoes_campo` (`PosicaoCampo`) | `id` (int PK, 1..11), `codigo` (`GOL`, `LD`, `ZAG_D`, `ZAG_E`, `LE`, `VOL`, `MC_D`, `MC_E`, `PD`, `PE`, `CA`), `nome`, `ordem_exibicao`. |
+| `partida_titulares` (`PartidaTitular`) | `id` (UUID PK), `partida_id` (FK), `atleta_id` (FK), `posicao_campo_id` (FK), `escalado_em` (`datetime`). |
+| `vaquinha_lancamentos` (`VaquinhaLancamento`) | `id` (UUID PK), `partida_id` (FK), `atleta_id` (FK), `tesoureiro_id` (FK `users.id`), `valor_devido_centavos` (`int`), `status` (`pendente`, `pago`), `metodo_pagamento` (`pix`, `dinheiro`), `pago_em` (`datetime?`). |
+| `caixa_movimentacoes` (`CaixaMovimentacao`) | `id` (UUID PK), `time_id` (FK), `partida_id` (FK nullable), `responsavel_id` (FK `users.id`), `tipo` (`entrada`, `saida`, `credito_excedente_partida`), `valor_centavos` (`int`), `descricao`, `data_movimentacao`. |
+| `itens_almoxarifado` (`ItemAlmoxarifado`) | `id` (UUID PK), `time_id` (FK), `nome`, `categoria`, `tipo_uniforme` (`camisa`, `calcao`, `meiao`, null), `quantidade_total` (`int`), `tamanho` (`P`, `M`, `G`, `GG`, `XG`, `Único`), `cor`, `numero`, `estado_conservacao` (`novo`, `bom`, `regular`, `desgastado`), `observacoes`, `ativo` (`bool`). |
+| `conferencias_malas` (`ConferenciaMala`) | `id` (UUID PK), `partida_id` (FK unique), `custodiante_id` (FK `atletas.id`), `camisas_recolhidas` (`int`), `todas_camisas_desviradas` (`bool`), `bolas_recolhidas` (`int`), `kit_cones_recolhido` (`bool`), `mala_trancada_no_carro` (`bool`), `resenha_liberada` (`bool`), `liberada_em` (`datetime?`). |
+| `scouts_partida` (`ScoutPartida`) | `id` (UUID PK), `partida_id` (FK), `atleta_id` (FK), `gols` (`int`), `assistencias` (`int`), `cartoes_amarelos` (`int`), `cartoes_vermelhos` (`int`), `gols_sofridos_goleiro` (`int`), `minutos_jogados` (`int`), `foi_mvp` (`bool`). |
+
+### 2.7 Entidades SaaS Whitelabel, Billing e Comercial
+
+| Tabela / Model | Campos e Chaves |
+|---|---|
+| `planos` (`Plano`) | `id` (bigint PK), `slug` (`amador`, `campeao`, `liga`), `nome`, `descricao`, `preco_mensal_centavos`, `preco_anual_centavos`, `max_elencos`, `max_atletas`, `recursos` (`json`), `ativo` (`bool`). |
+| `assinaturas` (`Assinatura`) | `id` (UUID PK), `time_id` (FK), `plano_id` (FK), `ciclo` (`mensal`, `anual`), `status` (`ativa`, `carencia`, `suspensa`, `cancelada`), `valor_centavos`, `forma_pagamento_preferida`, `data_inicio`, `data_proxima_cobranca`, `data_cancelamento`. |
+| `faturas_cobranca` (`FaturaCobranca`) | `id` (UUID PK), `time_id` (FK), `assinatura_id` (FK nullable), `valor_centavos`, `status` (`pendente`, `paga`, `vencida`, `cancelada`), `metodo_pagamento` (`pix`, `cartao_credito`), `pix_copia_cola`, `pix_qrcode`, `transacao_provedor_id`, `data_vencimento`, `data_pagamento`, `webhook_payload` (`json`). |
+| `webhook_events` (`WebhookEvent`) | `id` (bigint PK), `event_id` (`string` unique), `provedor`, `tipo_evento`, `processado` (`bool`), `payload` (`json`). |
+| `impersonation_logs` (`ImpersonationLog`) | `id` (bigint PK), `root_user_id` (FK `users.id`), `time_id` (FK `times.id`), `action` (`start`, `stop`), `ip_address`, `user_agent`, `created_at`. |
+| `investor_leads` (`InvestorLead`) | `id` (bigint PK), `nome`, `email`, `telefone`, `tipo_investidor` (`anjo`, `fundo_vc`, `arena_liga`, `outro`), `ticket_estimado`, `mensagem`, `origem` (`landing_page`), `ip_address`, `status` (`novo`, `em_contato`, `qualificado`, `arquivado`). |

@@ -1,67 +1,96 @@
 # Dependências do Sistema — Na Prancheta
 
-> Gerado pelo **Reversa Scout** em 18/09/2026  
-> Origem: `package.json`
+> Gerado pelo **Reversa Scout** em 05/11/2026  
+> Origem: `package.json` (Frontend) e `backend/composer.json` (Backend)
 
 ---
 
 ## 1. Visão Geral
 
-- **Gerenciador de Pacotes**: `npm`
-- **Ambiente de Execução**: Node.js + Navegador Web (SPA)
-- **Framework de Renderização**: React 19 (`react@^19.0.1`, `react-dom@^19.0.1`)
-- **Compilador & Bundler**: Vite 6 (`vite@^6.2.3`), TypeScript 5.8 (`typescript@~5.8.2`)
+- **Gerenciadores de Pacotes**: `npm` (Frontend) e `composer` (Backend PHP)
+- **Ambientes de Execução**:
+  - **Frontend**: Node.js 22+ (build) + Navegador Web Moderno / PWA (Service Worker Workbox)
+  - **Backend**: PHP `^8.2` + Laravel `^11.31` (API REST + SQLite/PostgreSQL)
+- **Containers & Orquestração**: Docker (`Dockerfile`, `backend/Dockerfile`, `docker-compose.yml`, `docker-compose.prod.yml`)
 
 ---
 
-## 2. Dependências de Produção (`dependencies`)
+## 2. Dependências do Frontend (`package.json`)
 
-| Pacote | Versão Declarada | Finalidade / Papel no Sistema | Risco / Observação |
-|---|---|---|---|
-| `react` | `^19.0.1` | Biblioteca base de componentes e ciclo de vida de UI. | Versão 19 recente; novos hooks e renderizador assíncrono. |
-| `react-dom` | `^19.0.1` | Renderizador web do React no nó `#root`. | Alinhado com `react@19.0.1`. |
-| `vite` | `^6.2.3` | Servidor de desenvolvimento e empacotador de produção. | Declarado em `dependencies` e `devDependencies`. |
-| `@tailwindcss/vite` | `^4.1.14` | Integração oficial de compilação do Tailwind CSS v4 para Vite. | Tailwind v4 dispensa `tailwind.config.js` via `@import "tailwindcss";`. |
-| `@vitejs/plugin-react` | `^5.0.4` | Suporte a JSX/TSX e Fast Refresh no Vite. | Essencial para o pipeline React. |
-| `lucide-react` | `^0.546.0` | Biblioteca de ícones SVG moderna utilizada em todos os componentes. | Ícones limpos e responsivos para cards esportivos e timelines. |
-| `motion` | `^12.23.24` | Biblioteca moderna de animações e microinterações fluidas (Framer Motion). | Melhora a transição de status do vestiário e cards. |
-| `@google/genai` | `^2.4.0` | SDK oficial da Google para integração com a API Gemini. | Utilizado para recursos generativos / inteligência artificial. |
-| `express` | `^4.21.2` | Servidor HTTP Node.js para eventuais rotas de API ou entrega estática em container. | Presente nas dependências, pronto para arquiteturas com backend integrado. |
-| `dotenv` | `^17.2.3` | Carregamento de variáveis de ambiente a partir do arquivo `.env`. | Suporte a credenciais em runtime local e servidores. |
+### 2.1 Produção (`dependencies`)
 
----
+| Pacote | Versão Declarada | Finalidade / Papel no Sistema |
+|---|---|---|
+| `react` | `^19.0.1` | Biblioteca principal de interface reativa e gerenciamento de componentes. |
+| `react-dom` | `^19.0.1` | Renderizador DOM do React 19 montado em `#root`. |
+| `vite` | `^6.2.3` | Bundler ESM e servidor de desenvolvimento com proxy `/api` para o backend Laravel (`:8000`). |
+| `@tailwindcss/vite` | `^4.1.14` | Plugin oficial de compilação nativa do Tailwind CSS v4 no Vite. |
+| `@vitejs/plugin-react` | `^5.0.4` | Suporte a JSX/TSX e Fast Refresh para React 19. |
+| `lucide-react` | `^0.546.0` | Biblioteca de ícones vetoriais utilizada em todas as telas, modais e barras de navegação. |
+| `motion` | `^12.23.24` | Animações fluidas e transições de estado (Bottom Sheets, modais, banners e timelines). |
+| `@google/genai` | `^2.4.0` | SDK oficial do Google Gemini para recursos generativos de apoio tático. |
+| `express` | `^4.21.2` | Servidor HTTP Node utilitário disponível para empacotamento standalone. |
+| `dotenv` | `^17.2.3` | Leitura de variáveis de ambiente `.env`. |
 
-## 3. Dependências de Desenvolvimento (`devDependencies`)
+### 2.2 Desenvolvimento e PWA (`devDependencies`)
 
 | Pacote | Versão Declarada | Finalidade |
 |---|---|---|
-| `typescript` | `~5.8.2` | Compilador TypeScript e verificação de tipos estáticos (`tsc --noEmit`). |
-| `@types/node` | `^22.14.0` | Tipagens para APIs nativas do Node.js (`path`, `process`, etc.). |
-| `@types/express` | `^4.17.21` | Tipagens estáticas do Express para TypeScript. |
-| `tailwindcss` | `^4.1.14` | Engine de utilitários CSS do Tailwind CSS v4. |
-| `autoprefixer` | `^10.4.21` | Adição de vendor prefixes em regras CSS para compatibilidade de navegadores. |
-| `esbuild` | `^0.25.0` | Empacotador e transformador JS/TS ultrarrápido utilizado pelo Vite. |
-| `tsx` | `^4.21.0` | Executor TypeScript para scripts Node.js em desenvolvimento. |
+| `typescript` | `~5.8.2` | Compilador e verificador estático de tipos (`tsc --noEmit`). |
+| `vite-plugin-pwa` | `^1.3.0` | Geração automática de Web App Manifest e Service Worker Workbox para funcionamento PWA instalável. |
+| `workbox-window` | `^7.4.1` | Comunicação cliente-Service Worker para detecção de modo offline e atualização do app (`usePwa.ts`). |
+| `tailwindcss` | `^4.1.14` | Motor CSS utilitário Tailwind v4. |
+| `autoprefixer` | `^10.4.21` | Prefixos de compatibilidade CSS entre navegadores. |
+| `esbuild` | `^0.25.0` | Transpilador e minificador de alta performance usado pelo Vite. |
+| `tsx` | `^4.21.0` | Executor de arquivos TypeScript em Node.js. |
+| `@types/node` | `^22.14.0` | Definições de tipos do Node.js. |
+| `@types/express` | `^4.17.21` | Definições de tipos do Express. |
 
 ---
 
-## 4. Scripts Definidos em `package.json`
+## 3. Dependências do Backend (`backend/composer.json`)
+
+### 3.1 Produção (`require`)
+
+| Pacote | Versão Declarada | Finalidade / Papel no Sistema |
+|---|---|---|
+| `php` | `^8.2` | Runtime da API backend com tipagem forte, enums e atributos. |
+| `laravel/framework` | `^11.31` | Framework backend principal (Eloquent ORM, Routing, Migrations, Middleware, Validation, Throttle). |
+| `laravel/sanctum` | `^4.0` | Autenticação via Bearer Tokens (`personal_access_tokens`) com suporte a abilities e personificação ROOT. |
+| `dedoc/scramble` | `^0.13.46` | Geração automática de especificação OpenAPI 3.1.0 e documentação interativa em `/docs/api` e `/docs/api.json`. |
+| `laravel/tinker` | `^2.9` | REPL interativo para inspeção do domínio e banco de dados. |
+
+### 3.2 Desenvolvimento e Testes (`require-dev`)
+
+| Pacote | Versão Declarada | Finalidade |
+|---|---|---|
+| `phpunit/phpunit` | `^11.0.1` | Executor da suíte de 82 testes automatizados de integração e unidade (`php artisan test`). |
+| `fakerphp/faker` | `^1.23` | Geração de dados sintéticos para factories e testes. |
+| `laravel/pint` | `^1.13` | Formatador de código PHP segundo PSR-12 / preset Laravel. |
+| `laravel/pail` | `^1.1` | Visualizador de logs em tempo real via CLI. |
+| `laravel/sail` | `^1.26` | Ambiente Docker de desenvolvimento para Laravel. |
+| `mockery/mockery` | `^1.6` | Biblioteca de dublês de teste e mocks. |
+| `nunomaduro/collision` | `^8.1` | Relatórios detalhados de erros no console e em execuções do PHPUnit. |
+
+---
+
+## 4. Scripts de Automação
+
+### 4.1 Scripts Frontend (`package.json`)
 
 | Comando | Script Executado | Descrição |
 |---|---|---|
-| `npm run dev` | `vite --port=3000 --host=0.0.0.0` | Inicia o servidor local de desenvolvimento na porta 3000 escutando todas as interfaces. |
-| `npm run build` | `vite build` | Compila os arquivos TypeScript e bundles otimizados para produção na pasta `dist/`. |
-| `npm run preview` | `vite preview` | Executa servidor local para inspecionar o bundle de produção gerado em `dist/`. |
-| `npm run clean` | `rm -rf dist server.js` | Remove artefatos de compilações anteriores. |
-| `npm run lint` | `tsc --noEmit` | Valida a integridade dos tipos em todo o código sem emitir arquivos `.js`. |
+| `npm start` / `npm run dev:all` | `./start.sh` | Inicializa simultaneamente o servidor Laravel (`:8000`) e o Vite (`:3000`). |
+| `npm run dev` | `vite --port=3000 --host=0.0.0.0` | Inicia o servidor de desenvolvimento do frontend React + proxy `/api`. |
+| `npm run build` | `vite build` | Gera o bundle otimizado de produção e Service Worker PWA em `dist/`. |
+| `npm run preview` | `vite preview` | Serve localmente o bundle compilado em `dist/`. |
+| `npm run lint` | `tsc --noEmit` | Executa checagem estática de tipos TypeScript em todo o projeto. |
 
----
+### 4.2 Scripts Backend (`backend/composer.json` & `artisan`)
 
-## 5. Análise de Dependências Críticas e Segurança
-
-1. **Persistência Externa / Banco de Dados**:
-   - Nenhuma biblioteca de conexão a banco de dados relacional (PostgreSQL, MySQL, SQLite) ou ORM (Prisma, TypeORM, Drizzle) está instalada no momento. Toda a persistência é baseada em `localStorage` e dados em memória.
-2. **Framework de Testes**:
-   - Nenhuma ferramenta de teste unitário ou de integração está instalada (Jest, Vitest, Testing Library). Recomenda-se adicionar `vitest` e `@testing-library/react` em fases posteriores.
-3. **Versão do Tailwind**:
-   - Projeto utiliza a versão 4.x do Tailwind CSS (`@tailwindcss/vite`), dispensando arquivos legados de configuração como `tailwind.config.js`.
+| Comando | Descrição |
+|---|---|
+| `php artisan serve` | Inicia o servidor HTTP da API REST na porta `8000`. |
+| `php artisan migrate --seed` | Executa as 23 migrações e popula o banco com `DatabaseSeeder` / `PlanosSeeder`. |
+| `php artisan test` | Executa a suíte completa do PHPUnit (82 testes / 425 asserções). |
+| `php artisan scramble:export` | Exporta a especificação OpenAPI 3.1.0 para `backend/api.json`. |

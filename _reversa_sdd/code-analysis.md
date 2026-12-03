@@ -1,6 +1,6 @@
 # Análise Técnica Consolidada de Código — Na Prancheta
 
-> Gerado pelo **Reversa Arqueólogo** em 18/09/2026  
+> Gerado pelo **Reversa Arqueólogo** em 05/11/2026  
 > Nível de Documentação: **Detalhado**  
 > Escala de Confiança: 🟢 CONFIRMADO | 🟡 INFERIDO | 🔴 LACUNA
 
@@ -8,123 +8,110 @@
 
 ## 1. Arquitetura Geral do Sistema
 
-O **Na Prancheta** é uma Single Page Application (SPA) construída com **React 19**, **TypeScript** e empacotada com **Vite 6**, estilizada através do utilitário **Tailwind CSS v4** e ícones **Lucide React**.
+O **Na Prancheta** evoluiu de uma SPA puramente local para uma plataforma **SaaS Full-Stack Multi-Tenant (Whitelabel)** composta por:
+- **Frontend SPA / PWA Mobile-First**: **React 19** + **TypeScript 5.8** + **Vite 6** + **Tailwind CSS v4** + **Workbox (`vite-plugin-pwa`)**, com suporte offline e fallback resiliente em `localStorage`.
+- **Backend REST API Multi-Tenant**: **Laravel 11** + **PHP 8.2+** + **Laravel Sanctum 4** + **Eloquent ORM** (SQLite em dev/testes, PostgreSQL/MySQL em produção) + **Dedoc Scramble** (especificação OpenAPI 3.1.0 automática).
 
-### 1.1 Modelo de Execução e Estado Central
-O componente raiz [`src/App.tsx`](file:///home/adomoraes/projects/na-prancheta/src/App.tsx) opera como o coordenador de estado central da aplicação:
-- **Camada de Dados**: Não há dependência de API HTTP externa ativa nem banco de dados relacional remoto no runtime client-side. A persistência é viabilizada pelo `window.localStorage` com sementes e fallbacks em memória definidos em [`src/data/initialData.ts`](file:///home/adomoraes/projects/na-prancheta/src/data/initialData.ts).
-- **Sincronização Reativa**: Modificações nos estados de `atletas`, `evento`, `presencas`, `coletas` e `scoutList` disparam `useEffect` hooks que serializam e armazenam o estado atualizado no `localStorage`.
-- **Roteamento Interno por Abas**: Controle por estado local `activeTab` entre `'jogo'`, `'tatica'`, `'financeiro'`, `'scout'` e `'almoxarifado'`.
-- **Matriz de Perfis/Visão**: O cabeçalho [`src/components/Header.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/Header.tsx) permite alternar o `nivelAcesso` entre `'atleta'`, `'tecnico'`, `'financeiro'` e `'almoxarifado'`, direcionando automaticamente para a aba relevante.
+### 1.1 Modelo de Execução, Hidratação e Resiliência Híbrida
+- O componente raiz [`src/App.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/App.tsx) coordena a alternância entre a **Vitrine Comercial (`viewMode === 'landing'`)** e a **Aplicação Operacional (`viewMode === 'app'`)**, bem como entre a visão de partida (`currentView === 'match'`) e o Backoffice (`currentView === 'admin'`).
+- Ao carregar, `App.tsx` consulta paralelamente a API Laravel (`api.getAtletas()`, `api.getPartida()`, `whitelabelService.getTenantBranding()`). Caso a API esteja acessível (`apiConnected = true`), todas as mutações são persistidas transacionalmente no banco relacional via REST e espelhadas no `localStorage`. Caso o dispositivo esteja sem sinal no vestiário/campo, a aplicação degrada graciosamente para modo offline local-first.
 
 ---
 
-## 2. Análise Detalhada dos Módulos
+## 2. Análise Detalhada dos 11 Módulos
 
 ### 2.1 Módulo: `protocolo-vestiario`
-- **Arquivo Primário**: [`src/components/VestiarioTimeline.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/VestiarioTimeline.tsx)
-- **Propósito**: Gestão cronológica dos marcos preparatórios anteriores ao apito inicial de uma partida de futebol amador, garantindo pontualidade, preleção tática e aquecimento neuromuscular.
-- **Estrutura de Controle e Algoritmo**:
-  - Estado `countdownMinutes` com simulação dinâmica a cada 15 segundos decrementando minutos até a partida (`T-0`).
-  - Avaliação de marcos:
-    - **T-70 min**: Comissão técnica e responsáveis pelas malas abrem o vestiário e organizam os fardamentos.
-    - **T-50 min**: Horário limite de apresentação obrigatória de todo o elenco para início da troca de roupas e chuteiras.
-    - **T-35 min**: Fechamento da porta para preleção técnica e revelação dos 11 titulares.
-    - **T-25 min**: Saída para o campo e execução da sequência fisiológica em 4 fases: Ativação (5-8 min), Mobilidade (5 min), Dinâmica/Rondo (8 min) e Técnica (8 min).
-  - **Regra Fundamental do Atraso (T-35)** 🟢 CONFIRMADO: Atleta que não estiver pronto no vestiário até T-35 é cortado da titularidade e direcionado compulsoriamente ao banco de reservas.
+- **Arquivos Primários**: [`src/components/VestiarioTimeline.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/VestiarioTimeline.tsx), [`backend/app/Http/Controllers/Api/PartidaController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/PartidaController.php)
+- **Propósito**: Governança cronológica pré-jogo ($T-70$, $T-50$, $T-35$, $T-25$) e protocolo de aquecimento neuromuscular em 4 fases.
+- **Algoritmos e Regras (`PartidaController::protocoloVestiario`)** 🟢 CONFIRMADO:
+  - Calcula `minutosRestantes = referenciaTime->diffInMinutes(inicioDateTime, false)`.
+  - Classifica o marco ativo:
+    - `> 50 min`: **Abertura do Vestiário ($T-70$)** — recepção e separação de fardamento.
+    - `36..50 min`: **Fardamento e Uniforme ($T-50$)** — troca obrigatória de todo o elenco.
+    - `26..35 min`: **Preleção Técnica e Trava Disciplinar ($T-35$)** — portas fechadas (`prelecao_em_andamento = true`), definição dos 11 titulares e corte disciplinar de atrasados.
+    - `0..25 min`: **Aquecimento em Campo ($T-25$)** — sequência fisiológica de 25 min dividida em 4 etapas (Ativação 5m, Mobilidade 7m, Deslocamentos/Saltos 6m, Ações Técnicas com Bola 7m).
+    - `< 0 min`: **Partida em Andamento**.
 
 ### 2.2 Módulo: `confirmacao-presenca`
-- **Arquivo Primário**: [`src/components/MatchCardConfirmacao.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/MatchCardConfirmacao.tsx)
-- **Propósito**: Confirmação expressa de presença e consulta de dados logísticos do jogo (adversário, horário, link GPS para rota, kit de uniforme e tesoureiro).
-- **Estrutura de Controle e Algoritmo**:
-  - Confirmação de 1 toque: Handlers acionados por botões otimizados para toque mobile (52px de altura mínima) alternam o status da presença entre `'confirmado'`, `'recusado'` e `'duvida'`.
-  - Agregação em tempo real dos totais de confirmados, dúvidas e ausências.
-  - Verificação de atraso: Compara `atleta.chegou_em` com padrão de texto indicativo de atraso para sinalizar no card do atleta.
+- **Arquivos Primários**: [`src/components/MatchCardConfirmacao.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/MatchCardConfirmacao.tsx), [`backend/app/Http/Controllers/Api/PresencaController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/PresencaController.php)
+- **Propósito**: Ficha logística da partida (local, link GPS, adversário, uniforme) e confirmação expressa de presença em 1 toque (`touch-target` $\ge 48\times 48\text{px}$).
+- **Algoritmos e Regras (`PresencaController::updatePresenca` e `registrarChegada`)** 🟢 CONFIRMADO:
+  - **Idempotência**: Se o atleta envia o mesmo `status` já salvo sem alteração de pontualidade, retorna HTTP 200 sem duplicar efeitos colaterais.
+  - **Transbordo para Fila de Espera**: Quando `status === 'confirmado'` e `confirmadosCount >= partida->limite_confirmados`, o status é convertido automaticamente para `'lista_espera'` com `ordem_fila_espera = max(ordem_fila_espera) + 1`.
+  - **Provisionamento Automático na Vaquinha**: Confirmar presença cria automaticamente (via `VaquinhaLancamento::firstOrCreate`) o lançamento de cota individual (`valor_cota_centavos`, status `'pendente'`).
+  - **Registro de Chegada (`registrarChegada`)**: Grava `atrasado_prelecao_t35` e carimbo `chegou_vestiario_em = now()`.
 
 ### 2.3 Módulo: `prancheta-tatica`
-- **Arquivo Primário**: [`src/components/PranchetaTecnica.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/PranchetaTecnica.tsx)
-- **Propósito**: Definição da escalação oficial da equipe, esquema tático no campo visual sintético e gestão de substituições/reservas.
-- **Estrutura de Controle e Algoritmo**:
-  - Filtro de elegibilidade: Somente atletas com status `'confirmado'` em `EventoPresenca` são exibidos na prancheta.
-  - **Validação Algorítmica da Trava T-35** 🟢 CONFIRMADO:
-    ```typescript
-    if (atleta.chegou_em?.includes('Atrasado')) {
-      alert(`Regra do Vestiário (T-35): ${atleta.apelido || atleta.nome} chegou após o horário obrigatório...`);
-      return;
-    }
-    ```
-  - Trava de limite de titulares: Máximo de 11 atletas na lista `titularesIds`. Qualquer tentativa de adicionar um 12º atleta é bloqueada.
-  - Divulgação oficial: Simulação de envio da escalação para o vestiário com feedback de 3 segundos no botão de liberação.
+- **Arquivos Primários**: [`src/components/PranchetaTecnica.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/PranchetaTecnica.tsx), [`backend/app/Http/Controllers/Api/EscalacaoController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/EscalacaoController.php)
+- **Propósito**: Escalação visual na formação 4-3-3 (adaptada sem scroll horizontal para viewports de 360px–430px) e imposição da trava disciplinar $T-35$.
+- **Algoritmos e Regras (`EscalacaoController::salvarEscalacao`)** 🟢 CONFIRMADO:
+  - **Teto Estrito de 11 Titulares**: Rejeita com HTTP 422 qualquer payload com `count($titularesInput) > 11`.
+  - **Elegibilidade por Presença**: Rejeita com HTTP 422 se o atleta não estiver com `status === 'confirmado'` na partida.
+  - **Trava Disciplinar de Atraso ($T-35$)**: Rejeita com HTTP 422 se `$presenca->atrasado_prelecao_t35 === true` (e no frontend bloqueia a seleção em `toggleTitular`).
+  - Persistência atômica em `DB::transaction`: limpa titulares anteriores da partida e insere os novos vínculos `(partida_id, atleta_id, posicao_campo_id)`.
 
 ### 2.4 Módulo: `tesoureiro-vaquinha`
-- **Arquivo Primário**: [`src/components/TesoureiroColeta.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/TesoureiroColeta.tsx)
-- **Propósito**: Rateio financeiro dos custos da partida (arbitragem, campo ou materiais), controle de cobrança individual e transparência via WhatsApp.
-- **Estrutura de Controle e Algoritmo**:
-  - Rateio restrito: Apenas atletas com presença confirmada são incluídos na vaquinha do dia.
-  - Fórmulas de cálculo financeiro 🟢 CONFIRMADO:
-    - $\text{Total Esperado} = \text{Qtd Confirmados} \times \text{Taxa Individual}$
-    - $\text{Total Arrecadado} = \sum (\text{valor\_pago} \mid \text{pago} = \text{true})$
-    - $\text{Total Pendente} = \text{Total Esperado} - \text{Total Arrecadado}$
-    - $\text{Percentual Coberto} = (\text{Total Arrecadado} / \text{Meta Arbitragem}) \times 100$
-  - Alternância de 1 toque: Toggle `onTogglePago` atualiza o estado booleano e registra timestamp `pago_em`.
-  - Gerador de resumo WhatsApp: Concatena string formatada com emojis e lista separada de atletas inadimplentes e pagantes, copiando para a área de transferência.
+- **Arquivos Primários**: [`src/components/TesoureiroColeta.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/TesoureiroColeta.tsx), [`backend/app/Http/Controllers/Api/VaquinhaController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/VaquinhaController.php)
+- **Propósito**: Arrecadação da cota individual da partida, baixa de PIX em 1 toque, fechamento contábil com transferência de excedente para o Caixa Geral e exportação de boletim para WhatsApp.
+- **Algoritmos e Regras (`VaquinhaController`)** 🟢 CONFIRMADO:
+  - Todos os valores monetários no backend são processados em **centavos inteiros** (`valor_devido_centavos`, `meta_arrecadacao_centavos`), eliminando erros de ponto flutuante.
+  - `registrarBaixa`: Idempotente; marca `status = 'pago'`, `pago_em = now()` e vincula `tesoureiro_id`.
+  - `encerrarVaquinha`: Calcula `excedente = max(0, totalArrecadado - metaArbitragem)`. Quando `excedente > 0`, cria automaticamente um registro em `caixa_movimentacoes` com `tipo = 'credito_excedente_partida'`.
 
 ### 2.5 Módulo: `scout-pos-jogo`
-- **Arquivo Primário**: [`src/components/ScoutPosJogo.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/ScoutPosJogo.tsx)
-- **Propósito**: Coleta simplificada e ultrarrápida (< 2 min) de dados quantitativos individuais de desempenho após o término da partida.
-- **Estrutura de Controle e Algoritmo**:
-  - Controles incrementais/decrementais rápidos: Funções `updateField(campo, delta)` com validação contra valores negativos (`val < 0`).
-  - Minutagem ajustada em degraus de $\pm 5$ minutos para facilidade operacional.
-  - Regra de Eleição de MVP: Alternância do status `foi_mvp` com indicação de destaque visual no topo do módulo.
-  - Métricas agregadas: Redutores somando gols do time e assistências totais no confronto.
+- **Arquivos Primários**: [`src/components/ScoutPosJogo.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/ScoutPosJogo.tsx), [`backend/app/Http/Controllers/Api/ScoutController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/ScoutController.php)
+- **Propósito**: Súmula estatística pós-jogo rápida (gols, assistências, cartões, gols sofridos de goleiro, minutagem) e eleição do Craque do Jogo (MVP).
+- **Algoritmos e Regras (`ScoutController::salvarScout`)** 🟢 CONFIRMADO:
+  - **Não-negatividade**: Validação `integer|min:0` em todos os indicadores estatísticos.
+  - **Unicidade Estrita de MVP**: Dentro de `DB::transaction`, se `foi_mvp === true`, executa `ScoutPartida::where('partida_id', $partida->id)->where('atleta_id', '!=', $atletaId)->update(['foi_mvp' => false])` antes de salvar o novo MVP.
 
 ### 2.6 Módulo: `almoxarifado-patrimonio`
-- **Arquivo Primário**: [`src/components/AlmoxarifadoView.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/AlmoxarifadoView.tsx)
-- **Propósito**: Custódia física das malas de uniforme, bolas e equipamentos de treino, além de governança do ritual de encerramento do vestiário.
-- **Estrutura de Controle e Algoritmo**:
-  - **Algoritmo da Trava da Resenha Social** 🟢 CONFIRMADO:
-    ```typescript
-    const tudoConferido = malaConferida && uniformesLadoCorreto && bolasRecolhidas;
-    ```
-    Se `tudoConferido === false`, o status da resenha social permanece `"BLOQUEADA (Aguardando malas) ⏳"`. Apenas quando todas as 3 condicionais são satisfeitas o status muda para `"LIBERADA ✅"`.
-  - Controle de integridade das camisas: Exigência explícita de desvirar os uniformes do avesso antes do depósito na mala para lavagem correta.
+- **Arquivos Primários**: [`src/components/AlmoxarifadoView.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/AlmoxarifadoView.tsx), [`backend/app/Http/Controllers/Api/AlmoxarifadoController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/AlmoxarifadoController.php)
+- **Propósito**: Custódia de malas de fardamento (camisas, calções, meiões com cor, tamanho e numeração), bolas e materiais de treino, e governança da trava pós-jogo da resenha social.
+- **Algoritmos e Regras (`AlmoxarifadoController::fecharMalas`)** 🟢 CONFIRMADO:
+  - Quádrupla validação bloqueante (retorna HTTP 422 com `resenha_liberada: false` se qualquer condição falhar):
+    1. `camisas_recolhidas >= 22`
+    2. `todas_camisas_desviradas === true`
+    3. `bolas_recolhidas >= 6`
+    4. `mala_trancada_no_carro === true`
+  - Apenas quando todas são satisfeitas grava `ConferenciaMala` com `resenha_liberada = true` e `liberada_em = now()`.
 
 ### 2.7 Módulo: `onboarding-elenco`
-- **Arquivo Primário**: [`src/components/SelfOnboardingModal.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/SelfOnboardingModal.tsx)
-- **Propósito**: Auto-cadastro simplificado de novos integrantes (mensalistas fixos ou convidados esporádicos) no banco de atletas do time.
-- **Estrutura de Controle e Algoritmo**:
-  - Validação de entrada: Exige nome completo preenchido (`nome.trim()`).
-  - Geração de ID único client-side: `atl-${Date.now()}`.
-  - Mapeamento de vestuário: Seletores específicos para tamanhos de camisa e calção (P, M, G, GG).
-  - Inclusão em cascata: Ao submeter, cria o `Atleta`, adiciona presença padrão confirmada em `EventoPresenca` e cria registro em aberto em `EventoColetaDia`.
+- **Arquivos Primários**: [`src/components/SelfOnboardingModal.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/SelfOnboardingModal.tsx), [`backend/app/Http/Controllers/Api/AtletaController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/AtletaController.php)
+- **Propósito**: Auto-cadastro de atletas no elenco com validação de numeração única de camisa por clube, tamanhos de uniforme e numeração de calçado/chuteira.
+- **Algoritmos e Regras (`AtletaController::store`)** 🟢 CONFIRMADO:
+  - Unicidade de `numero_camisa` (1..99) escopada por `time_id`.
+  - Validação opcional de `numero_calcado` (`integer|min:25|max:50` no controller, 34..48 na UI/Admin).
 
----
+### 2.8 Módulo: `autenticacao-rbac`
+- **Arquivos Primários**: [`src/contexts/AuthContext.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/contexts/AuthContext.tsx), [`src/components/auth/LoginModal.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/auth/LoginModal.tsx), [`src/components/AcessoRestrito.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/AcessoRestrito.tsx), [`backend/app/Http/Controllers/Api/AuthController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/AuthController.php), [`backend/app/Http/Middleware/CheckRole.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Middleware/CheckRole.php)
+- **Propósito**: Autenticação multi-provedor (E-mail/Telefone + Senha, Google OAuth GIS `id_token` e Dev Profile Switcher) e controle de acesso baseado em papéis (`root`, `gestor`, `geral`, `tecnico`, `financeiro`, `almoxarifado`, `atleta`).
+- **Algoritmos e Regras** 🟢 CONFIRMADO:
+  - **Normalização Canônica (`User::getRoleAttribute`)**: Converte aliases legados `'admin' -> 'geral'` e `'tesoureiro' -> 'financeiro'`.
+  - **Hierarquia (`User::hasRole`)**: `root` tem acesso irrestrito a tudo; `geral` tem acesso a todas as operações da agremiação, exceto rotas exclusivas `role:root`.
+  - **Interceptor de Sessão Expirada (`src/services/api.ts`)**: Respostas HTTP 401 disparam evento customizado `auth:session-expired`, limpando o token e abrindo `LoginModal` com toast explicativo.
 
-## 3. Matriz de Dependências Internas entre Componentes
+### 2.9 Módulo: `painel-admin-backoffice`
+- **Arquivos Primários**: [`src/components/admin/AdminDashboard.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/admin/AdminDashboard.tsx), [`backend/app/Http/Controllers/Api/AdminController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/AdminController.php), [`backend/app/Http/Controllers/Api/LocalController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/LocalController.php), [`backend/app/Http/Controllers/Api/AdversarioController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/AdversarioController.php)
+- **Propósito**: Painel administrativo mestre exclusivo para `role:root` com 9 abas operacionais.
+- **Algoritmos e Regras (`AdminController`)** 🟢 CONFIRMADO:
+  - **Proteção contra Auto-exclusão ROOT**: `deleteUser` impede que o usuário `root` autenticado exclua a própria conta (`auth()->id() === $user->id` → HTTP 422).
+  - **Revogação de Sessão em Reset de Senha**: `resetUserPassword` executa `$user->tokens()->delete()`.
+  - **Sincronização de Partidas com Locais e Adversários**: Ao selecionar `local_id` ou `adversario_id`, o controller preenche automaticamente os campos desnormalizados (`local_nome`, `local_endereco`, `local_maps_url`, `adversario`) para compatibilidade com a ficha pública.
+  - **Leaderboard de Scouts (`leaderboardScouts`)**: Agrega por atleta o total de jogos, gols, assistências, `participacoes_gols (gols + assistencias)`, cartões, MVPs, minutos e gols sofridos, ordenando por gols, assistências e MVPs.
 
-```mermaid
-graph TD
-    App --> Header
-    App --> VestiarioTimeline
-    App --> MatchCardConfirmacao
-    App --> PranchetaTecnica
-    App --> TesoureiroColeta
-    App --> ScoutPosJogo
-    App --> AlmoxarifadoView
-    App --> SelfOnboardingModal
+### 2.10 Módulo: `whitelabel-assinaturas`
+- **Arquivos Primários**: [`backend/app/Http/Controllers/Api/OnboardingController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/OnboardingController.php), [`backend/app/Http/Controllers/Api/TenantBrandingController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/TenantBrandingController.php), [`backend/app/Http/Controllers/Api/BillingController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/BillingController.php), [`backend/app/Http/Controllers/Api/WebhookController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/WebhookController.php), [`backend/app/Http/Middleware/EnsureTenantContext.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Middleware/EnsureTenantContext.php), [`src/services/whitelabelService.ts`](file:///home/eduardo-moraes/Projects/na-prancheta/src/services/whitelabelService.ts), `src/components/whitelabel/*.tsx`
+- **Propósito**: Arquitetura Multi-Tenant por agremiação, auto-cadastro com trial de 14 dias, personalização dinâmica de marca, contratação de planos (Amador, Campeão, Liga) via PIX/Cartão, conciliação por webhook idempotente e personificação de suporte ROOT.
+- **Algoritmos e Regras** 🟢 CONFIRMADO:
+  - **Auto-cadastro com Geração de Slug Único (`OnboardingController::store`)**: Gera slug incremental (`uniao-fc`, `uniao-fc-1`), define `status = 'trial'`, `trial_ends_at = now()->addDays(14)`, associa ao plano `campeao` e cria usuário com `role = 'gestor'`.
+  - **Bloqueio de Mutações em Clubes Suspensos (`EnsureTenantContext`)**: Se `$time->isSuspenso()` for verdadeiro (status `suspenso`/`cancelado` ou `trial` com `trial_ends_at` vencido), qualquer requisição `POST`, `PUT`, `PATCH` ou `DELETE` fora das rotas de faturamento/auth retorna **HTTP 402 Payment Required** com `requires_payment: true`.
+  - **Idempotência de Webhook (`WebhookController::handle`)**: Registra `event_id` único em `webhook_events`; se já existir, retorna HTTP 200 `already_processed`. Caso contrário, quita a `FaturaCobranca`, ativa/renova a `Assinatura` (+30 ou +365 dias) e comuta `Time.status` para `'ativo'`.
+  - **Personificação Auditada (`AdminController::impersonate`)**: Restrito a `isRoot()`, grava log em `impersonation_logs` (`start`/`stop`, IP e User-Agent) e emite token Sanctum dedicado.
 
-    MatchCardConfirmacao -.->|Consome Atletas e Evento| App
-    PranchetaTecnica -.->|Lê Presenças e Aplica Regra T-35| App
-    TesoureiroColeta -.->|Lê Confirmados para Rateio| App
-    ScoutPosJogo -.->|Lança dados em| App
-    AlmoxarifadoView -.->|Valida Fechamento da Mala| App
-    SelfOnboardingModal -.->|Injeta Novo Atleta em Cascata| App
-```
-
----
-
-## 4. Avaliação de Lacunas e Débitos Técnicos (🔴 LACUNAS)
-
-1. **Persistência Volátil no Navegador**: Os dados residem estritamente no `localStorage` de quem estiver operando a tela. Não há sincronização em tempo real (WebSockets / SSE) nem persistência em banco relacional multi-usuário compartilhado.
-2. **Autenticação e Permissões**: A troca de perfis (`atleta`, `tecnico`, `financeiro`, `almoxarifado`) é apenas cosmética e ilustrativa (troca de visão no cliente). Não há controle real de acesso por sessão/token JWT.
-3. **Simulação do Tempo**: O cronômetro de vestiário utiliza um estado estático decrementado artificialmente por `setInterval` em vez de calcular a diferença estrita em milissegundos contra `evento.data_hora` do relógio do sistema.
+### 2.11 Módulo: `landing-investidores-pwa`
+- **Arquivos Primários**: [`src/components/landing/LandingPage.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/landing/LandingPage.tsx), [`src/components/navigation/MobileNavigation.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/navigation/MobileNavigation.tsx), [`src/components/ui/BottomSheet.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/ui/BottomSheet.tsx), [`src/hooks/usePwa.ts`](file:///home/eduardo-moraes/Projects/na-prancheta/src/hooks/usePwa.ts), [`backend/app/Http/Controllers/Api/InvestorLeadController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/InvestorLeadController.php)
+- **Propósito**: Vitrine comercial para captação de clubes e investidores (com simulador interativo de ROI/ARR), infraestrutura PWA offline-first e ergonomia 100% Mobile-First.
+- **Algoritmos e Regras** 🟢 CONFIRMADO:
+  - **Captação de Leads Protegida (`InvestorLeadController::store`)**: Endpoint público com rate limiting `throttle:10,1`, classificando `tipo_investidor` (`anjo`, `fundo_vc`, `arena_liga`, `outro`) e `ticket_estimado`.
+  - **Navegação Mobile-First & Teclado Virtual**: Em viewports `< 768px`, exibe `MobileNavigation` fixa de 5 abas (`Vestiário`, `Presença`, `Tática`, `Caixa`, `Mais`) e `BottomSheet` deslizável; monitora `window.visualViewport` aplicando `.keyboard-open` quando o teclado reduz a altura em mais de 120px.

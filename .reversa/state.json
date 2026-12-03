@@ -8,23 +8,24 @@
   "doc_level": "detalhado",
   "output_folder": "_reversa_sdd",
   "forward_folder": "_reversa_forward",
-  "phase": "concluido",
+  "phase": "geracao",
   "completed": [
     "reconhecimento",
     "escavacao",
-    "interpretacao",
+    "interpretacao"
+  ],
+  "pending": [
     "geracao",
     "revisao"
   ],
-  "pending": [],
   "redator_progress": {
-    "last_completed": "_reversa_sdd/traceability/code-spec-matrix.md",
-    "total_completed": 23,
-    "total_files": 23
+    "last_completed": "_reversa_sdd/almoxarifado-patrimonio/contracts.md",
+    "total_completed": 11,
+    "total_files": 37
   },
   "checkpoints": {
     "scout": {
-      "completed_at": "2026-09-18T12:23:00-03:00",
+      "completed_at": "2026-11-05T16:20:00-03:00",
       "files": [
         "_reversa_sdd/inventory.md",
         "_reversa_sdd/dependencies.md",
@@ -32,7 +33,7 @@
       ]
     },
     "archaeologist": {
-      "completed_at": "2026-09-18T12:31:00-03:00",
+      "completed_at": "2026-11-05T16:25:00-03:00",
       "modules_analyzed": [
         "protocolo-vestiario",
         "confirmacao-presenca",
@@ -40,7 +41,11 @@
         "tesoureiro-vaquinha",
         "scout-pos-jogo",
         "almoxarifado-patrimonio",
-        "onboarding-elenco"
+        "onboarding-elenco",
+        "autenticacao-rbac",
+        "painel-admin-backoffice",
+        "whitelabel-assinaturas",
+        "landing-investidores-pwa"
       ],
       "modules_pending": [],
       "files": [
@@ -57,11 +62,18 @@
         "_reversa_sdd/flowcharts/scout-pos-jogo.md",
         "_reversa_sdd/flowcharts/almoxarifado-patrimonio.md",
         "_reversa_sdd/flowcharts/almoxarifado-trava-resenha.md",
-        "_reversa_sdd/flowcharts/onboarding-elenco.md"
+        "_reversa_sdd/flowcharts/onboarding-elenco.md",
+        "_reversa_sdd/flowcharts/autenticacao-rbac.md",
+        "_reversa_sdd/flowcharts/autenticacao-rbac-check-role.md",
+        "_reversa_sdd/flowcharts/painel-admin-backoffice.md",
+        "_reversa_sdd/flowcharts/painel-admin-backoffice-impersonate.md",
+        "_reversa_sdd/flowcharts/whitelabel-assinaturas.md",
+        "_reversa_sdd/flowcharts/whitelabel-assinaturas-webhook.md",
+        "_reversa_sdd/flowcharts/landing-investidores-pwa.md"
       ]
     },
     "detective": {
-      "completed_at": "2026-09-18T13:22:00-03:00",
+      "completed_at": "2026-11-05T16:38:30-03:00",
       "files": [
         "_reversa_sdd/domain.md",
         "_reversa_sdd/state-machines.md",
@@ -70,11 +82,15 @@
         "_reversa_sdd/adrs/002-protocolo-vestiario-regra-atraso.md",
         "_reversa_sdd/adrs/003-rateio-vaquinha-tesoureiro-dia.md",
         "_reversa_sdd/adrs/004-trava-resenha-fechamento-malas.md",
-        "_reversa_sdd/adrs/005-scout-expresso-eleicao-mvp.md"
+        "_reversa_sdd/adrs/005-scout-expresso-eleicao-mvp.md",
+        "_reversa_sdd/adrs/006-migracao-backend-laravel-sanctum-rbac.md",
+        "_reversa_sdd/adrs/007-arquitetura-pwa-mobile-first-thumb-zone.md",
+        "_reversa_sdd/adrs/008-multi-tenancy-whitelabel-billing-pix-idempotente.md",
+        "_reversa_sdd/adrs/009-blindagem-deploy-coolify-docker.md"
       ]
     },
     "architect": {
-      "completed_at": "2026-09-18T13:25:00-03:00",
+      "completed_at": "2026-11-05T16:41:00-03:00",
       "files": [
         "_reversa_sdd/architecture.md",
         "_reversa_sdd/c4-context.md",
