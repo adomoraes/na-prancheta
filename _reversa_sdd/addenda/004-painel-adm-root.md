@@ -61,3 +61,7 @@ Detalhes completos em: [`_reversa_forward/004-painel-adm-root/regression-watch.m
 - `_reversa_forward/004-painel-adm-root/regression-watch.md`
 - `_reversa_forward/004-painel-adm-root/interfaces/admin-api.md`
 - `_reversa_forward/004-painel-adm-root/onboarding.md`
+
+## Vigência
+
+Superado pela re-extração de 2026-12-03.

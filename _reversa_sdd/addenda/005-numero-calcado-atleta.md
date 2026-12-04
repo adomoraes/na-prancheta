@@ -60,3 +60,7 @@ Detalhes completos em: [`_reversa_forward/005-numero-calcado-atleta/regression-w
 - `_reversa_forward/005-numero-calcado-atleta/regression-watch.md`
 - `_reversa_forward/005-numero-calcado-atleta/interfaces/atleta-calcado-api.md`
 - `_reversa_forward/005-numero-calcado-atleta/onboarding.md`
+
+## Vigência
+
+Superado pela re-extração de 2026-12-03.

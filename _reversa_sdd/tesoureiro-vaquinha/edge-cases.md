@@ -13,7 +13,7 @@
 | EC-TV-05 | Baixa para atleta em `lista_espera` ou sem confirmação | `POST /vaquinha/{atletaId}/baixa` para atleta sem lançamento na partida | `firstOrFail()` retorna `404 Not Found` (lançamentos só são criados para `status_final = 'confirmado'`) | `VaquinhaController.php:43-45`, `PresencaController.php:83` | 🟢 CONFIRMADO |
 | EC-TV-06 | Meta de arrecadação divergente entre UI e API | Partida com `meta_arrecadacao_centavos ≠ 30000` | UI usa constante `custoArbitragem = 300.0` para exibição, enquanto o encerramento no backend abate `partida.meta_arrecadacao_centavos`; o excedente mostrado antes do encerramento pode diferir do creditado | `TesoureiroColeta.tsx:68`, `VaquinhaController.php:77-79` | 🟢 CONFIRMADO |
 | EC-TV-07 | Arrecadação abaixo da meta | `total_arrecadado < meta_arrecadacao_centavos` no encerramento | `excedente = max(0, ...) = 0`; nenhuma movimentação é criada e o déficit **não** é lançado como débito no Caixa Geral | `VaquinhaController.php:79-98` | 🟢 CONFIRMADO |
-| EC-TV-08 | Fallback de responsável no encerramento | `$request->user()` nulo e `responsavel_id` ausente | Busca `users.role IN ('admin','tesoureiro')`, papéis inexistentes na matriz RBAC atual (`root`, `geral`, `tecnico`, `financeiro`, `almoxarifado`, `atleta`); ramo é inalcançável sob `auth:sanctum`, mas se acionado resultaria em `responsavel_id = null` e violação de `NOT NULL` | `VaquinhaController.php:83-86`, `2026_09_18_000009_create_caixa_movimentacoes_table.php:18` | 🟡 INFERIDO |
+| EC-TV-08 | Fallback de responsável no encerramento | `$request->user()` nulo e `responsavel_id` ausente | Busca `users.role IN ('admin','tesoureiro')`, papéis inexistentes na matriz RBAC atual (`root`, `geral`, `tecnico`, `financeiro`, `almoxarifado`, `atleta`); ramo é inalcançável sob `auth:sanctum`, mas se acionado resultaria em `responsavel_id = null` e violação de `NOT NULL` | `VaquinhaController.php:83-86`, `2026_09_18_000009_create_caixa_movimentacoes_table.php:18` | 🟢 CONFIRMADO |
 | EC-TV-09 | Clipboard indisponível (HTTP sem TLS / permissão negada) | `navigator.clipboard` indefinido ou `writeText` rejeitado | Chamada sem `await`/`try-catch`; o feedback visual "Copiado" é exibido mesmo se a cópia falhar | `TesoureiroColeta.tsx:73-77, 100-102` | 🟢 CONFIRMADO |
 
 ---
@@ -29,5 +29,5 @@
 - A API Laravel é a autoridade canônica dos lançamentos (`vaquinha_lancamentos` com `uk_vaquinha_partida_atleta`), mas o estado React é otimista e persistido em `localStorage['naprancheta_coletas']`, podendo divergir até nova chamada a `api.fetchFullMatchData()` 🟢 CONFIRMADO (`App.tsx:186-189, 265-267`).
 
 ### EC-TV-07: Tratamento de Déficit
-- O sistema não registra prejuízo quando a vaquinha não cobre a arbitragem. A diferença fica implícita e sem rastreabilidade contábil 🔴 LACUNA (requer decisão de negócio: lançar débito automático ou não).
+- O sistema não registra prejuízo quando a vaquinha não cobre a arbitragem (`excedente = 0`). 🟢 CONFIRMADO (validação humana em 2026-12-03: quando houver déficit, o sistema **deve lançar um débito automático no caixa do clube**).
 

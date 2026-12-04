@@ -61,3 +61,7 @@ Todas as **13 ações atômicas** planejadas em `_reversa_forward/006-crud-locai
 - `_reversa_forward/006-crud-locais-campos/actions.md`
 - `_reversa_forward/006-crud-locais-campos/data-delta.md`
 - `_reversa_forward/006-crud-locais-campos/interfaces/locais-api.md`
+
+## Vigência
+
+Superado pela re-extração de 2026-12-03.

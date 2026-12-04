@@ -75,3 +75,39 @@
 
 ✅ **Respondida**  
 **Resposta:** numeração exclusiva por atleta.
+
+---
+
+## Pergunta 7: Débito Automático por Déficit na Vaquinha
+
+**Contexto:** Módulo `tesoureiro-vaquinha` — método `encerrarVaquinha()` em `backend/app/Http/Controllers/Api/VaquinhaController.php:79-98`  
+**Spec afetada:** [`_reversa_sdd/tesoureiro-vaquinha/edge-cases.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/tesoureiro-vaquinha/edge-cases.md)  
+**Pergunta:** Ao encerrar a vaquinha com arrecadação menor que a meta de arbitragem (`excedente = 0`), o comportamento deve permanecer sem lançamento contábil ou o sistema deveria lançar um débito automático no caixa do clube?  
+**Impacto:** Define se `encerrarVaquinha()` deve criar uma `CaixaMovimentacao` de débito quando `totalArrecadado < metaArbitragem`.
+
+✅ **Respondida**  
+**Resposta:** lançar um débito automático no caixa do clube (validado em 2026-12-03).
+
+---
+
+## Pergunta 8: Elegibilidade de Atletas Confirmados no Scout via API
+
+**Contexto:** Módulo `scout-pos-jogo` — `ScoutController::salvarScout()` em `backend/app/Http/Controllers/Api/ScoutController.php:29-74`  
+**Spec afetada:** [`_reversa_sdd/scout-pos-jogo/edge-cases.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/scout-pos-jogo/edge-cases.md)  
+**Pergunta:** A regra *"apenas quem estava confirmado participa do scout"* (aplicada hoje só no frontend `ScoutPosJogo.tsx:23`) deve ser imposta também no backend rejeitando com `422` atletas não confirmados?  
+**Impacto:** Exige validação no `ScoutController::salvarScout()` verificando `ConfirmacaoPresenca` com `status = 'confirmado'` para `(partida_id, atleta_id)`.
+
+✅ **Respondida**  
+**Resposta:** rejeitar com 422 atletas não confirmado (validado em 2026-12-03).
+
+---
+
+## Pergunta 9: Restrição de `dev-login` e `demo-google-token:` em Produção
+
+**Contexto:** Módulo `autenticacao-rbac` — `AuthController::devLogin()` e `AuthController::googleLogin()` em `backend/app/Http/Controllers/Api/AuthController.php`  
+**Spec afetada:** [`_reversa_sdd/autenticacao-rbac/edge-cases.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/autenticacao-rbac/edge-cases.md)  
+**Pergunta:** Os fluxos `dev-login` e `demo-google-token:` devem ser bloqueados fora de `local`/`testing` em produção pública ou mantidos abertos para vitrine/sandbox?  
+**Impacto:** Exige guarda `app()->environment('local', 'testing')` nos endpoints/fluxos de demonstração para deploy em produção.
+
+✅ **Respondida**  
+**Resposta:** bloquear fora de local/testing (validado em 2026-12-03).

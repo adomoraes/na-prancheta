@@ -12,6 +12,7 @@ Vigente desde 2026-09-21.
 
 ---
 
+Superado pela re-extração de 2026-12-03.
 ## Resumo da entrega
 
 Implementação da **Landing Page Comercial e Vitrine para Investidores** na rota raiz (`/`) da SPA React 19, apresentando a tese de mercado de SportsTech amadora (+100k times, R$ 15,2 bilhões anuais no Brasil), o modelo de negócios baseado em 4 motores de receita, showcase interativo dos 5 pilares culturais do produto (Régua T-35, Presença 1 Toque, Prancheta 4-3-3, Vaquinha PIX de R$ 300,00 e a Trava da Resenha), calculadora de ROI e formulário híbrido de captação de leads com persistência no PostgreSQL Laravel (`investor_leads`) e abertura de WhatsApp. Foram concluídas **13 de 13 ações** com 70 testes de integração passando 100%.

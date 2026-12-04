@@ -54,3 +54,7 @@ Detalhes completos em: [`_reversa_forward/001-implementar-pwa/regression-watch.m
 - `_reversa_forward/001-implementar-pwa/progress.jsonl`
 - `_reversa_forward/001-implementar-pwa/legacy-impact.md`
 - `_reversa_forward/001-implementar-pwa/regression-watch.md`
+
+## Vigência
+
+Superado pela re-extração de 2026-12-03.

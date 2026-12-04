@@ -1,0 +1,408 @@
+openapi: 3.1.0
+info:
+  title: Na Prancheta API
+  version: 1.0.0
+  description: >
+    Especificação OpenAPI consolidada a partir de backend/routes/api.php e dos
+    contratos extraídos nas units do _reversa_sdd/ (Laravel 11 + Sanctum + RBAC).
+servers:
+  - url: http://127.0.0.1:8000/api
+    description: Servidor local de desenvolvimento
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum
+paths:
+  /onboarding:
+    post:
+      tags: [Whitelabel]
+      summary: Auto-cadastro de nova agremiação e gestor (trial 14 dias)
+      responses:
+        "200": { description: Agremiação criada com token Sanctum }
+        "422": { description: Erro de validação }
+  /planos:
+    get:
+      tags: [Whitelabel]
+      summary: Lista planos ativos
+      responses:
+        "200": { description: Lista de planos }
+  /webhooks/pagamentos:
+    post:
+      tags: [Whitelabel]
+      summary: Receptor idempotente de webhooks de pagamento
+      responses:
+        "200": { description: Evento processado ou already_processed }
+  /auth/login:
+    post:
+      tags: [Autenticação]
+      summary: Login clássico (e-mail ou telefone + senha)
+      responses:
+        "200": { description: Token Sanctum e dados do usuário }
+        "401": { description: Credenciais inválidas }
+        "422": { description: E-mail/telefone ausente }
+  /auth/google:
+    post:
+      tags: [Autenticação]
+      summary: Login via Google Identity Services (GIS)
+      responses:
+        "200": { description: Token Sanctum e dados do usuário }
+        "401": { description: Token Google inválido }
+  /auth/dev-login:
+    post:
+      tags: [Autenticação]
+      summary: Login rápido por papel para desenvolvimento
+      responses:
+        "200": { description: Token Sanctum e dados do usuário }
+  /auth/me:
+    get:
+      tags: [Autenticação]
+      security: [{ bearerAuth: [] }]
+      summary: Dados do usuário autenticado
+      responses:
+        "200": { description: Perfil e vínculo de atleta }
+        "401": { description: Não autenticado }
+  /auth/logout:
+    post:
+      tags: [Autenticação]
+      security: [{ bearerAuth: [] }]
+      summary: Revoga o token Sanctum atual
+      responses:
+        "200": { description: Sessão encerrada }
+  /tenant/branding:
+    get:
+      tags: [Whitelabel]
+      security: [{ bearerAuth: [] }]
+      summary: Retorna branding da agremiação
+      responses:
+        "200": { description: Identidade visual e status de trial }
+    put:
+      tags: [Whitelabel]
+      security: [{ bearerAuth: [] }]
+      summary: Atualiza identidade visual (gestor, geral ou root)
+      responses:
+        "200": { description: Branding atualizado }
+        "403": { description: Papel insuficiente }
+  /assinaturas/checkout:
+    post:
+      tags: [Whitelabel]
+      security: [{ bearerAuth: [] }]
+      summary: Gera fatura e payload PIX para assinatura
+      responses:
+        "200": { description: Fatura e QR Code PIX gerados }
+  /assinaturas/minha:
+    get:
+      tags: [Whitelabel]
+      security: [{ bearerAuth: [] }]
+      summary: Consulta assinatura ativa e histórico do clube
+      responses:
+        "200": { description: Dados da assinatura }
+  /atletas:
+    get:
+      tags: [Elenco]
+      summary: Lista atletas ativos do time
+      responses:
+        "200": { description: Lista de atletas }
+    post:
+      tags: [Elenco]
+      security: [{ bearerAuth: [] }]
+      summary: Cadastra novo atleta no elenco
+      responses:
+        "201": { description: Atleta criado }
+        "422": { description: Erro de validação ou camisa duplicada }
+  /locais:
+    get:
+      tags: [Cadastros]
+      summary: Lista locais/campos ativos
+      responses:
+        "200": { description: Lista de locais }
+  /adversarios:
+    get:
+      tags: [Cadastros]
+      summary: Lista adversários ativos
+      responses:
+        "200": { description: Lista de adversários }
+  /partidas/{id}:
+    get:
+      tags: [Partidas]
+      summary: Detalhes completos da partida (público)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Dados da partida }
+  /partidas/{id}/protocolo-vestiario:
+    get:
+      tags: [Vestiário]
+      summary: Régua T-50/T-35/T-25 e status de chegada
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Protocolo do vestiário }
+  /partidas/{id}/presencas:
+    post:
+      tags: [Presença]
+      security: [{ bearerAuth: [] }]
+      summary: Confirma ou altera presença (teto de 14 + lista de espera)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Presença atualizada }
+  /partidas/{id}/presencas/{atletaId}/chegada:
+    post:
+      tags: [Vestiário]
+      security: [{ bearerAuth: [] }]
+      summary: Registra chegada ao vestiário e aplica corte T-35
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: atletaId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Chegada registrada }
+  /partidas/{id}/escalacao:
+    get:
+      tags: [Prancheta Tática]
+      summary: Consulta escalação tática da partida
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Escalação 4-3-3 }
+    post:
+      tags: [Prancheta Tática]
+      security: [{ bearerAuth: [] }]
+      summary: Salva escalação (role:tecnico,geral; bloqueia atrasados T-35)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Escalação salva }
+        "422": { description: Atleta atrasado ou acima de 11 titulares }
+  /partidas/{id}/vaquinha:
+    get:
+      tags: [Vaquinha]
+      summary: Status de arrecadação e pagamentos da partida
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Resumo da vaquinha }
+  /partidas/{id}/vaquinha/{atletaId}/baixa:
+    post:
+      tags: [Vaquinha]
+      security: [{ bearerAuth: [] }]
+      summary: Registra baixa de pagamento (role:financeiro,geral)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: atletaId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Baixa registrada }
+  /partidas/{id}/vaquinha/encerrar:
+    post:
+      tags: [Vaquinha]
+      security: [{ bearerAuth: [] }]
+      summary: Encerra vaquinha e credita saldo no Caixa Geral (role:financeiro,geral)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Vaquinha encerrada }
+  /partidas/{id}/almoxarifado:
+    get:
+      tags: [Almoxarifado]
+      summary: Status das malas e inventário ativo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Conferência e itens }
+  /partidas/{id}/almoxarifado/fechar-malas:
+    post:
+      tags: [Almoxarifado]
+      security: [{ bearerAuth: [] }]
+      summary: Tríplice conferência e Trava da Resenha (role:almoxarifado,geral)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Resenha liberada }
+        "422": { description: Conferência reprovada }
+  /partidas/{id}/scouts:
+    get:
+      tags: [Scout]
+      summary: Lista scouts e MVP da partida
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Scouts da partida }
+  /partidas/{id}/scouts/{atletaId}:
+    post:
+      tags: [Scout]
+      security: [{ bearerAuth: [] }]
+      summary: Salva/atualiza scout e MVP único (role:tecnico,geral)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: atletaId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Scout salvo }
+  /leads/investor:
+    post:
+      tags: [Landing]
+      summary: Registra lead de investidor (throttle:10,1)
+      responses:
+        "201": { description: Lead registrado }
+        "429": { description: Rate limit excedido }
+  /admin/users:
+    get:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Lista usuários (role:root)
+      responses: { "200": { description: OK } }
+    post:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Cria usuário (role:root)
+      responses: { "201": { description: Criado } }
+  /admin/atletas:
+    get:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Lista todos os atletas (role:root)
+      responses: { "200": { description: OK } }
+    post:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Cria atleta (role:root)
+      responses: { "201": { description: Criado } }
+  /admin/partidas:
+    get:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Lista partidas (role:root)
+      responses: { "200": { description: OK } }
+    post:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Cria partida calculando T-70 e T-35 (role:root)
+      responses: { "201": { description: Criado } }
+  /admin/caixa:
+    get:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Extrato e saldo do Caixa Geral (role:root)
+      responses: { "200": { description: OK } }
+    post:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Lança movimentação no Caixa Geral (role:root)
+      responses: { "201": { description: Criado } }
+  /admin/patrimonio:
+    get:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Lista patrimônio esportivo (role:root)
+      responses: { "200": { description: OK } }
+    post:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Cadastra item de patrimônio (role:root)
+      responses: { "201": { description: Criado } }
+  /admin/locais:
+    get:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Lista locais/campos (role:root)
+      responses: { "200": { description: OK } }
+    post:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Cadastra local/campo (role:root)
+      responses: { "201": { description: Criado } }
+  /admin/adversarios:
+    get:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Lista adversários (role:root)
+      responses: { "200": { description: OK } }
+    post:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Cadastra adversário (role:root)
+      responses: { "201": { description: Criado } }
+  /admin/scouts:
+    get:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Lista scouts (role:root)
+      responses: { "200": { description: OK } }
+    post:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Cria/sobrescreve scout (role:root)
+      responses: { "201": { description: Salvo } }
+  /admin/leads/investor:
+    get:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Lista leads de investidores paginados (role:root)
+      responses: { "200": { description: OK } }
+  /admin/times:
+    get:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Lista agremiações whitelabel (role:root)
+      responses: { "200": { description: OK } }
+  /admin/impersonate:
+    post:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Inicia sessão auditada de suporte para um time_id (role:root)
+      responses: { "200": { description: Token e dados do tenant } }
+  /admin/stop-impersonate:
+    post:
+      tags: [Admin ROOT]
+      security: [{ bearerAuth: [] }]
+      summary: Encerra sessão de impersonation (role:root)
+      responses: { "200": { description: Sessão encerrada } }
+

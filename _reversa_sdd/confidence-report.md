@@ -1,73 +1,66 @@
-# Relatório Final de Confiança da Engenharia Reversa — na-prancheta
+# Relatório de Confiança — na-prancheta
 
-> Gerado pelo Revisor do Reversa em 2026-09-18  
-> Nível de Análise: **Detalhado**  
-> Status: 🟢 **AUDITORIA COMPLETA — 100% DAS LACUNAS CRÍTICAS RESOLVIDAS**
-
----
-
-## 1. Resumo Geral Pós-Validação Humana
-
-| Nível de Certeza | Quantidade | Percentual | Descrição |
-|---|---|---|---|
-| 🟢 **CONFIRMADO** | 172 | 95.0% | Extraído do código e validado formalmente com o usuário |
-| 🟡 **INFERIDO**   | 9   | 5.0%   | Débitos técnicos secundários e oportunidades de polimento |
-| 🔴 **LACUNA**     | 0   | 0.0%   | **Zero lacunas críticas em aberto** |
-| **Total Analisado** | **181** | **100%** | **Inventário exaustivo de regras, contratos e arquitetura** |
-
-### **Índice de Confiança Final:** **97.5%**
-$$\text{Confiança} = \frac{\text{Total 🟢} + (\text{Total 🟡} \times 0.5)}{\text{Total}} \times 100 = \frac{172 + (9 \times 0.5)}{181} \times 100 = 97.5\%$$
+> Gerado pelo Revisor em 2026-12-03  
+> Nível de Documentação: **Detalhado**  
+> Escopo: 11 módulos (55 arquivos de spec SDD)
 
 ---
 
-## 2. Cobertura Final por Unidade de Especificação (Spec)
+## Resumo Geral
 
-| Unidade / Spec | 🟢 Confirmado | 🟡 Inferido | 🔴 Lacuna | Índice de Confiança |
-|---|:---:|:---:|:---:|:---:|
-| [`protocolo-vestiario`](file:///home/adomoraes/projects/na-prancheta/_reversa_sdd/protocolo-vestiario/requirements.md) | 14 | 1 | 0 | **96.7%** |
-| [`confirmacao-presenca`](file:///home/adomoraes/projects/na-prancheta/_reversa_sdd/confirmacao-presenca/requirements.md) | 15 | 1 | 0 | **96.9%** |
-| [`prancheta-tatica`](file:///home/adomoraes/projects/na-prancheta/_reversa_sdd/prancheta-tatica/requirements.md) | 16 | 2 | 0 | **94.4%** |
-| [`tesoureiro-vaquinha`](file:///home/adomoraes/projects/na-prancheta/_reversa_sdd/tesoureiro-vaquinha/requirements.md) | 18 | 1 | 0 | **97.4%** |
-| [`scout-pos-jogo`](file:///home/adomoraes/projects/na-prancheta/_reversa_sdd/scout-pos-jogo/requirements.md) | 17 | 2 | 0 | **94.7%** |
-| [`almoxarifado-patrimonio`](file:///home/adomoraes/projects/na-prancheta/_reversa_sdd/almoxarifado-patrimonio/requirements.md) | 14 | 1 | 0 | **96.7%** |
-| [`onboarding-elenco`](file:///home/adomoraes/projects/na-prancheta/_reversa_sdd/onboarding-elenco/requirements.md) | 16 | 1 | 0 | **97.1%** |
-| **Artefatos Globais de Arquitetura & Domínio** | 62 | 0 | 0 | **100.0%** |
-| **Total Consolidado** | **172** | **9** | **0** | **97.5%** |
+| Nível | Quantidade | Percentual |
+|-------|-----------|------------|
+| 🟢 CONFIRMADO | 629 | 96.2% |
+| 🟡 INFERIDO   | 12 | 1.8% |
+| 🔴 LACUNA     | 13 | 2.0% |
+| **Total**     | **654** | **100%** |
+
+**Confiança geral:** **97.1%** (`(629 + 12 * 0.5) / 654 * 100 = 97.09%`)
 
 ---
 
-## 3. Resumo das Decisões Validadas com o Usuário
+## Por Módulo (Unit)
 
-1. **Persistência da Escalação Tática** (`questions.md#pergunta-1`):  
-   Classificada oficialmente como requisito da camada de **backend real** no plano de migração (`_reversa_migrate`). A SPA legado permanece local-first em memória.
-2. **Parametrização da Chave PIX** (`questions.md#pergunta-2`):  
-   Classificada como entidade gerenciada via **backend real com banco de dados** na migração.
-3. **Persistência do Checklist de Malas** (`questions.md#pergunta-3`):  
-   Auditoria e persistência multi-usuário destinadas à **camada de backend** na migração.
-4. **Exclusividade Estrita de MVP** (`questions.md#pergunta-4`):  
-   Regra confirmada (**RN-SPJ-04**): Apenas 1 atleta pode ser MVP por partida. Ao selecionar um novo, o anterior é desmarcado.
-5. **Teto de Presenças e Lista de Espera** (`questions.md#pergunta-5`):  
-   Regra confirmada (**RN-CP-05**): Confirmados além do limite máximo transbordam compulsoriamente para fila de espera.
-6. **Camisa Única no Elenco** (`questions.md#pergunta-6`):  
-   Regra confirmada (**RN-OE-05**): Cada camisa é exclusiva por atleta no elenco ativo; duplicidades devem ser barradas no cadastro.
-
----
-
-## 4. Histórico de Reclassificações
-
-| De | Para | Afirmação / Regra | Evidência / Validação |
-|:---:|:---:|---|---|
-| 🔴 | 🟢 | Persistência da Prancheta Tática | Validado pelo usuário Ado como escopo de backend real (`questions.md:16`) |
-| 🔴 | 🟢 | Chave PIX Dinâmica | Validado pelo usuário Ado como escopo de backend real (`questions.md:27`) |
-| 🔴 | 🟢 | Persistência Checklist Almoxarifado | Validado pelo usuário Ado como escopo de backend real (`questions.md:38`) |
-| 🔴 | 🟢 | Exclusividade Estrita de MVP | Validado pelo usuário Ado como regra estrita (`questions.md:49`) |
-| 🔴 | 🟢 | Teto de Presenças e Lista de Espera | Validado pelo usuário Ado como regra mandatória (`questions.md:60`) |
-| 🔴 | 🟢 | Unicidade de Camisa por Atleta | Validado pelo usuário Ado como numeração exclusiva (`questions.md:71`) |
+| Unit (5 arquivos cada) | 🟢 | 🟡 | 🔴 | Total | Confiança |
+|------------------------|----|----|-----|-------|-----------|
+| `protocolo-vestiario` | 62 | 2 | 2 | 66 | 95.5% |
+| `confirmacao-presenca` | 57 | 1 | 1 | 59 | 97.5% |
+| `prancheta-tatica` | 55 | 2 | 2 | 59 | 94.9% |
+| `tesoureiro-vaquinha` | 74 | 2 | 2 | 78 | 96.2% |
+| `scout-pos-jogo` | 72 | 2 | 2 | 76 | 96.1% |
+| `almoxarifado-patrimonio` | 69 | 1 | 2 | 72 | 96.5% |
+| `onboarding-elenco` | 51 | 2 | 2 | 55 | 94.5% |
+| `autenticacao-rbac` | 53 | 0 | 0 | 53 | 100.0% |
+| `painel-admin-backoffice` | 48 | 0 | 0 | 48 | 100.0% |
+| `whitelabel-assinaturas` | 51 | 0 | 0 | 51 | 100.0% |
+| `landing-investidores-pwa` | 37 | 0 | 0 | 37 | 100.0% |
 
 ---
 
-## 5. Próximos Passos Disponíveis
+## Lacunas Pendentes 🔴
 
-- `/reversa-docs`: Gerar o mini-site estático em `_reversa_docs/` com visualização 3D, diagramas C4 e navegação por feature.
-- `/reversa-forward`: Implementar as melhorias validadas (exclusividade de MVP, camisa única e lista de espera) no código.
-- `/reversa-migrate`: Iniciar o planejamento detalhado da migração para backend real (Node.js/Go/Python/Laravel) e banco relacional.
+As 3 lacunas operacionais novas da re-extração (Perguntas 7–9 em [`questions.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/questions.md)) foram respondidas pelo usuário. Os 13 marcadores 🔴 restantes correspondem a evoluções pendentes já catalogadas em `design.md` e `tasks.md` dos 7 módulos originais (detalhadas por severidade em [`gaps.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/gaps.md)).
+
+---
+
+## Recomendações
+
+- [ ] Atualizar [`traceability/code-spec-matrix.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/traceability/code-spec-matrix.md) para incluir os 4 módulos novos (`autenticacao-rbac`, `painel-admin-backoffice`, `whitelabel-assinaturas`, `landing-investidores-pwa`) e os arquivos do `backend/`.
+- [ ] Aplicar no backend Laravel as 3 decisões validadas pelo usuário em [`questions.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/questions.md#L79-L116): débito automático por déficit na vaquinha, rejeição `422` para scout de atleta não confirmado e guarda `local`/`testing` em `dev-login`/`demo-google-token:`.
+- [ ] Limpar referências residuais a `localStorage` nos `tasks.md` de `prancheta-tatica` e `almoxarifado-patrimonio`, já que a persistência oficial é via backend.
+
+---
+
+## Histórico de Reclassificações (Sessão 2026-12-03)
+
+| De | Para | Afirmação | Evidência |
+|----|------|-----------|-----------|
+| 🟡 | 🟢 | `mock_time` inválido retorna `500` sem `Request::validate()` | `PartidaController.php:50-52` |
+| 🟡 | 🟢 | `POST /presencas/{atletaId}/chegada` exige apenas `auth:sanctum` sem `role:tecnico,geral` | `backend/routes/api.php:69-73` |
+| 🟡 | 🟢 | `count()` em `PresencaController` sem `lockForUpdate()` dentro de `DB::transaction` | `PresencaController.php:29-59` |
+| 🟡 | 🟢 | Fallback `where('role', 'admin')->orWhere('role', 'tesoureiro')` em `encerrarVaquinha` | `VaquinhaController.php:83-86` |
+| 🟡 | 🟢 | `POST /scouts/{atletaId}` sem validação `exists:atletas,id` | `ScoutController.php:29-74` |
+| 🟡 | 🟢 | Índice `idx_scout_partida_mvp` é `index` não-único | `2026_09_18_000012_create_scouts_partida_table.php:25` |
+| 🔴 | 🟢 | Déficit da vaquinha abaixo da meta deve lançar débito automático no caixa | Confirmação do usuário (`questions.md#pergunta-7`) |
+| 🔴 | 🟢 | Backend deve rejeitar com `422` scout para atleta não confirmado | Confirmação do usuário (`questions.md#pergunta-8`) |
+| 🔴 | 🟢 | `dev-login` e `demo-google-token:` devem ser bloqueados fora de `local`/`testing` | Confirmação do usuário (`questions.md#pergunta-9`) |

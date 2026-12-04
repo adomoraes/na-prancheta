@@ -61,3 +61,7 @@ Todas as **13 ações atômicas** planejadas em `_reversa_forward/007-crud-adver
 - `_reversa_forward/007-crud-adversarios/investigation.md`
 - `_reversa_forward/007-crud-adversarios/legacy-impact.md`
 - `_reversa_forward/007-crud-adversarios/regression-watch.md`
+
+## Vigência
+
+Superado pela re-extração de 2026-12-03.

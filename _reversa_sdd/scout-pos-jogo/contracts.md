@@ -127,7 +127,7 @@ Mensagem customizada para violação de `min`: `"Valores estatísticos de súmul
 | `403 Forbidden` | Papel diferente de `tecnico`, `geral` ou `root` | 🟢 CONFIRMADO |
 | `404 Not Found` | `partidaId` inexistente | 🟢 CONFIRMADO |
 | `422 Unprocessable Entity` | Valor negativo ou tipo inválido em qualquer campo | 🟢 CONFIRMADO (`ParityTest.php:260-264`) |
-| `500 Internal Server Error` | `atletaId` inexistente em `atletas` (sem validação `exists`; viola FK `scouts_partida.atleta_id`) | 🟡 INFERIDO |
+| `500 Internal Server Error` | `atletaId` inexistente em `atletas` (sem validação `exists`; viola FK `scouts_partida.atleta_id`) | 🟢 CONFIRMADO (`ScoutController.php:29-74`) |
 
 ---
 

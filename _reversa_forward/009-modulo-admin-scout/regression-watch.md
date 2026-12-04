@@ -11,3 +11,17 @@
    - Apenas usuários com papel `root` podem acessar os endpoints `/api/admin/scouts*`. Usuários anônimos recebem 401 e usuários com outro papel recebem 403.
 5. **Integração Frontend:**
    - Build do Vite deve compilar sem erros de tipos em `AdminDashboard.tsx`, `types.ts` e `api.ts`.
+
+---
+
+## Histórico de re-extrações
+
+### Re-extração 2026-12-03 17:06
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| PT-006 | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| UK-Scout | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| Min-0 | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| RBAC-Root | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| Vite-Build | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
