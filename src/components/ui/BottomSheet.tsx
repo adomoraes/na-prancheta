@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 
 interface BottomSheetProps {
@@ -7,7 +8,6 @@ interface BottomSheetProps {
   title?: string;
   subtitle?: string;
   children: React.ReactNode;
-  maxHeight?: string;
 }
 
 export const BottomSheet: React.FC<BottomSheetProps> = ({
@@ -16,84 +16,90 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
   title,
   subtitle,
   children,
-  maxHeight = 'max-h-[88vh]',
 }) => {
-  const sheetRef = useRef<HTMLDivElement>(null);
-
-  // Fecha no ESC e bloqueia scroll do body
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
-    };
-
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
     }
-
     return () => {
       document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
+  }, [isOpen]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center">
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
-        onClick={onClose}
-        aria-hidden="true"
-      />
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={onClose}
+            style={{ backgroundColor: 'color-mix(in srgb, var(--md-sys-color-scrim) 48%, transparent)' }}
+            className="fixed inset-0 backdrop-blur-[2px]"
+          />
 
-      {/* Sheet Content Container */}
-      <div
-        ref={sheetRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={title ? 'bottom-sheet-title' : undefined}
-        className={`relative z-10 w-full md:max-w-lg bg-zinc-900 border-t md:border border-zinc-800 rounded-t-3xl md:rounded-2xl shadow-2xl flex flex-col ${maxHeight} pb-safe animate-in slide-in-from-bottom duration-250`}
-      >
-        {/* Drag handle visual indicador no mobile */}
-        <div className="w-full flex items-center justify-center pt-3 pb-1 md:hidden">
-          <div className="w-12 h-1.5 rounded-full bg-zinc-700/80 active:bg-zinc-500 transition-colors" />
-        </div>
-
-        {/* Header com título e botão fechar com touch target de 48px */}
-        {(title || subtitle) && (
-          <div className="flex items-center justify-between px-5 py-3 border-b border-zinc-800/80">
-            <div>
-              {title && (
-                <h3 id="bottom-sheet-title" className="text-lg font-bold text-zinc-100 leading-tight">
-                  {title}
-                </h3>
-              )}
-              {subtitle && (
-                <p className="text-xs text-zinc-400 mt-0.5">{subtitle}</p>
-              )}
+          <motion.div
+            initial={{ y: '100%' }}
+            animate={{ y: 0 }}
+            exit={{ y: '100%' }}
+            transition={{ type: 'spring', damping: 32, stiffness: 360 }}
+            style={{
+              backgroundColor: 'var(--md-sys-color-surface-container-low)',
+              color: 'var(--md-sys-color-on-surface)',
+              boxShadow: 'var(--md-sys-elevation-3)',
+            }}
+            className="relative w-full sm:max-w-lg rounded-t-[28px] sm:rounded-[28px] overflow-hidden flex flex-col max-h-[85vh] z-10 pb-safe"
+          >
+            {/* M3 Drag Handle (32x4dp) */}
+            <div className="flex justify-center pt-4 pb-2 sm:hidden" onClick={onClose}>
+              <div
+                className="w-8 h-1 rounded-full opacity-40"
+                style={{ backgroundColor: 'var(--md-sys-color-on-surface-variant)' }}
+              />
             </div>
-            <button
-              onClick={onClose}
-              aria-label="Fechar gaveta"
-              className="touch-target p-2 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60 rounded-full transition-colors active:scale-95 flex items-center justify-center -mr-2"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-        )}
 
-        {/* Scrollable Children Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-4 overscroll-contain">
-          {children}
+            {(title || subtitle) && (
+              <div
+                className="flex items-start justify-between px-6 py-4 border-b"
+                style={{ borderColor: 'var(--md-sys-color-outline-variant)' }}
+              >
+                <div>
+                  {title && (
+                    <h3 className="text-lg font-semibold font-m3-display tracking-tight">
+                      {title}
+                    </h3>
+                  )}
+                  {subtitle && (
+                    <p
+                      className="text-xs mt-0.5"
+                      style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+                    >
+                      {subtitle}
+                    </p>
+                  )}
+                </div>
+                <button
+                  onClick={onClose}
+                  aria-label="Fechar"
+                  style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+                  className="m3-state-layer p-2 rounded-full transition cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            )}
+
+            <div className="p-6 overflow-y-auto overscroll-contain flex-1">
+              {children}
+            </div>
+          </motion.div>
         </div>
-      </div>
-    </div>
+      )}
+    </AnimatePresence>
   );
 };
 

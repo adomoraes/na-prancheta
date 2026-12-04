@@ -1,10 +1,10 @@
 import React from 'react';
-import { 
-  Shirt, 
-  Users, 
-  ClipboardList, 
-  DollarSign, 
-  MoreHorizontal 
+import {
+  Shirt,
+  Users,
+  ClipboardList,
+  DollarSign,
+  MoreHorizontal,
 } from 'lucide-react';
 import { MobileTab } from '../../types';
 
@@ -20,7 +20,6 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
   activeTab,
   onTabChange,
   confirmadosCount,
-  totalConvocados,
   caixaPendente,
 }) => {
   const tabs = [
@@ -56,9 +55,13 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
   return (
     <nav
       aria-label="Navegação Principal Mobile"
-      className="mobile-bottom-nav fixed bottom-0 inset-x-0 z-40 bg-zinc-950/95 backdrop-blur-xl border-t border-zinc-800/80 pb-safe md:hidden select-none"
+      style={{
+        backgroundColor: 'var(--md-sys-color-surface-container)',
+        borderColor: 'var(--md-sys-color-outline-variant)',
+      }}
+      className="mobile-bottom-nav fixed bottom-0 inset-x-0 z-40 border-t pb-safe md:hidden select-none"
     >
-      <div className="grid grid-cols-5 h-16 max-w-md mx-auto items-stretch">
+      <div className="grid grid-cols-5 h-[76px] max-w-md mx-auto items-center px-1">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -66,37 +69,58 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
           return (
             <button
               key={tab.id}
+              type="button"
               onClick={() => onTabChange(tab.id)}
-              className={`touch-target flex flex-col items-center justify-center relative py-1 px-0.5 transition-all duration-150 active:scale-95 ${
-                isActive
-                  ? 'text-emerald-400 font-semibold'
-                  : 'text-zinc-400 hover:text-zinc-200 font-medium'
-              }`}
+              aria-current={isActive ? 'page' : undefined}
+              className="touch-target flex flex-col items-center justify-center gap-1 py-1.5 cursor-pointer focus:outline-none"
             >
-              {/* Indicador de barra ativa no topo do item */}
-              {isActive && (
-                <span className="absolute top-0 w-8 h-0.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50" />
-              )}
+              {/* M3 Navigation Bar Active Indicator Pill (64x32dp) */}
+              <div
+                style={{
+                  backgroundColor: isActive
+                    ? 'var(--md-sys-color-secondary-container)'
+                    : 'transparent',
+                  color: isActive
+                    ? 'var(--md-sys-color-on-secondary-container)'
+                    : 'var(--md-sys-color-on-surface-variant)',
+                }}
+                className="m3-state-layer relative w-16 h-8 rounded-full flex items-center justify-center transition-colors duration-150"
+              >
+                <Icon className="w-5 h-5" />
 
-              {/* Ícone com badges */}
-              <div className="relative flex items-center justify-center w-7 h-7">
-                <Icon className={`w-5 h-5 transition-transform ${isActive ? 'scale-110' : ''}`} />
-
-                {/* Badge numérico de contagem */}
                 {tab.badge && (
-                  <span className="absolute -top-1 -right-2 px-1.5 py-0.2 min-w-4 text-[10px] font-bold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+                  <span
+                    style={{
+                      backgroundColor: 'var(--md-sys-color-primary)',
+                      color: 'var(--md-sys-color-on-primary)',
+                    }}
+                    className="absolute -top-0.5 right-1 px-1.5 min-w-4 h-4 text-[10px] font-bold rounded-full flex items-center justify-center"
+                  >
                     {tab.badge}
                   </span>
                 )}
 
-                {/* Badge ponto indicador */}
                 {tab.dotBadge && (
-                  <span className="absolute top-0 -right-0.5 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-zinc-950" />
+                  <span
+                    style={{
+                      backgroundColor: 'var(--md-sys-color-tertiary)',
+                      boxShadow: '0 0 0 2px var(--md-sys-color-surface-container)',
+                    }}
+                    className="absolute top-1 right-3 w-2 h-2 rounded-full"
+                  />
                 )}
               </div>
 
-              {/* Legenda curta */}
-              <span className={`text-[11px] tracking-tight mt-0.5 ${isActive ? 'text-emerald-400' : 'text-zinc-400'}`}>
+              <span
+                style={{
+                  color: isActive
+                    ? 'var(--md-sys-color-on-surface)'
+                    : 'var(--md-sys-color-on-surface-variant)',
+                }}
+                className={`text-[12px] leading-4 tracking-[0.01em] ${
+                  isActive ? 'font-semibold' : 'font-medium'
+                }`}
+              >
                 {tab.label}
               </span>
             </button>

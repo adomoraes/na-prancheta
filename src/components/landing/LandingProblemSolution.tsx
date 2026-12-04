@@ -54,7 +54,7 @@ export const LandingProblemSolution: React.FC = () => {
   ];
 
   return (
-    <section id="produto" className="py-24 bg-zinc-950 relative border-t border-zinc-900 overflow-hidden">
+    <section id="produto" className="py-24 bg-[var(--md-sys-color-surface)] relative border-t border-zinc-900 overflow-hidden">
       {/* Background glow */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute top-1/2 right-0 w-96 h-96 bg-rose-500/5 blur-[120px] rounded-full pointer-events-none" />
@@ -63,13 +63,13 @@ export const LandingProblemSolution: React.FC = () => {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-400">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] text-xs font-semibold text-[var(--md-sys-color-on-surface-variant)]">
             <span>Problema Real vs. Solução Escalável</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-['Cabinet_Grotesk']">
             Por que o futebol amador nunca funcionou em planilhas ou apps de torneio?
           </h2>
-          <p className="text-base sm:text-lg text-zinc-400 font-['Plus_Jakarta_Sans']">
+          <p className="text-base sm:text-lg text-[var(--md-sys-color-on-surface-variant)] font-['Plus_Jakarta_Sans']">
             Softwares tradicionais cuidam apenas da tabela do campeonato. O <strong className="text-emerald-400 font-semibold">Na Prancheta</strong> resolve a fricção humana e financeira do dia a dia do vestiário.
           </p>
         </div>
@@ -83,11 +83,11 @@ export const LandingProblemSolution: React.FC = () => {
             return (
               <div 
                 key={item.topic}
-                className="rounded-2xl bg-zinc-900/40 border border-zinc-800/90 overflow-hidden shadow-xl hover:border-zinc-700 transition-colors"
+                className="rounded-2xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] overflow-hidden shadow-xl hover:border-[var(--md-sys-color-outline)] transition-colors"
               >
                 {/* Topic Bar */}
-                <div className="px-6 py-2.5 bg-zinc-900/90 border-b border-zinc-800/80 flex items-center justify-between text-xs font-mono font-bold text-zinc-400">
-                  <span className="text-zinc-200">#0{index + 1} — {item.topic.toUpperCase()}</span>
+                <div className="px-6 py-2.5 bg-[var(--md-sys-color-surface-container)] border-b border-[var(--md-sys-color-outline-variant)] flex items-center justify-between text-xs font-mono font-bold text-[var(--md-sys-color-on-surface-variant)]">
+                  <span className="text-[var(--md-sys-color-on-surface)]">#0{index + 1} — {item.topic.toUpperCase()}</span>
                   <span className="text-emerald-400 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                     Governança Cultural
@@ -95,10 +95,10 @@ export const LandingProblemSolution: React.FC = () => {
                 </div>
 
                 {/* Columns: Problem vs Solution */}
-                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-zinc-800/80">
+                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--md-sys-color-outline-variant)]">
                   
                   {/* Left: The Chaos */}
-                  <div className="p-6 sm:p-7 bg-zinc-950/40 flex flex-col justify-between">
+                  <div className="p-6 sm:p-7 bg-[var(--md-sys-color-surface)] flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="flex items-center gap-3">
                         <div className="p-2 rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/20">
@@ -108,10 +108,10 @@ export const LandingProblemSolution: React.FC = () => {
                           <span className="text-[11px] font-mono uppercase tracking-wider text-rose-400 font-bold block">
                             Como é hoje (O Caos)
                           </span>
-                          <h4 className="text-base font-bold text-zinc-200">{item.problemTitle}</h4>
+                          <h4 className="text-base font-bold text-[var(--md-sys-color-on-surface)]">{item.problemTitle}</h4>
                         </div>
                       </div>
-                      <p className="text-sm text-zinc-400 leading-relaxed pl-1">
+                      <p className="text-sm text-[var(--md-sys-color-on-surface-variant)] leading-relaxed pl-1">
                         {item.problemDesc}
                       </p>
                     </div>
@@ -138,7 +138,7 @@ export const LandingProblemSolution: React.FC = () => {
                           <h4 className="text-base font-bold text-white">{item.solutionTitle}</h4>
                         </div>
                       </div>
-                      <p className="text-sm text-zinc-300 leading-relaxed pl-1">
+                      <p className="text-sm text-[var(--md-sys-color-on-surface-variant)] leading-relaxed pl-1">
                         {item.solutionDesc}
                       </p>
                     </div>

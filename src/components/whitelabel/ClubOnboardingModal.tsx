@@ -114,14 +114,14 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-xl bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-xl bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-3xl shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
         
         {/* Glow Header */}
-        <div className="relative p-6 sm:p-8 bg-gradient-to-br from-emerald-950/60 via-zinc-900 to-zinc-950 border-b border-zinc-800/80">
+        <div className="relative p-6 sm:p-8 bg-gradient-to-br from-emerald-950/60 via-zinc-900 to-zinc-950 border-b border-[var(--md-sys-color-outline-variant)]">
           <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white rounded-full bg-zinc-900/80 border border-zinc-800 hover:bg-zinc-800 transition"
+            className="absolute top-4 right-4 p-2 text-[var(--md-sys-color-on-surface-variant)] hover:text-white rounded-full bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] hover:bg-[var(--md-sys-color-surface-container-high)] transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -140,7 +140,7 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-zinc-400">
+          <p className="text-xs sm:text-sm text-[var(--md-sys-color-on-surface-variant)]">
             Cadastre seu clube em menos de 1 minuto e ganhe 14 dias grátis de acesso total.
           </p>
 
@@ -148,17 +148,17 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
           <div className="mt-5 flex items-center gap-2">
             <div
               className={`h-1.5 flex-1 rounded-full transition-colors ${
-                step >= 1 ? 'bg-emerald-500' : 'bg-zinc-800'
+                step >= 1 ? 'bg-emerald-500' : 'bg-[var(--md-sys-color-surface-container-high)]'
               }`}
             />
             <div
               className={`h-1.5 flex-1 rounded-full transition-colors ${
-                step >= 2 ? 'bg-emerald-500' : 'bg-zinc-800'
+                step >= 2 ? 'bg-emerald-500' : 'bg-[var(--md-sys-color-surface-container-high)]'
               }`}
             />
             <div
               className={`h-1.5 flex-1 rounded-full transition-colors ${
-                step >= 3 ? 'bg-emerald-500' : 'bg-zinc-800'
+                step >= 3 ? 'bg-emerald-500' : 'bg-[var(--md-sys-color-surface-container-high)]'
               }`}
             />
           </div>
@@ -176,7 +176,7 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
         {step === 1 && (
           <form onSubmit={handleNextStep1} className="p-6 sm:p-8 space-y-4">
             <div>
-              <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                 Nome da Agremiação *
               </label>
               <input
@@ -185,13 +185,13 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
                 placeholder="Ex: Real Matismo FC, EC Vila Nova"
                 value={nomeClube}
                 onChange={(e) => setNomeClube(e.target.value)}
-                className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
+                className="w-full px-4 py-3 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                   Sigla do Clube
                 </label>
                 <input
@@ -200,18 +200,18 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
                   placeholder="Ex: RMT, VIL"
                   value={sigla}
                   onChange={(e) => setSigla(e.target.value)}
-                  className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 uppercase transition outline-none"
+                  className="w-full px-4 py-3 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 uppercase transition outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                   Modalidade Principal
                 </label>
                 <select
                   value={modalidade}
                   onChange={(e) => setModalidade(e.target.value)}
-                  className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm transition outline-none"
+                  className="w-full px-4 py-3 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm transition outline-none"
                 >
                   <option value="Futebol de Campo">Futebol de Campo (11x11)</option>
                   <option value="Futebol Society">Futebol Society (Fut 7)</option>
@@ -224,7 +224,7 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
             <div className="pt-4 flex justify-end">
               <button
                 type="submit"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm rounded-xl transition shadow-lg shadow-emerald-500/20 active:scale-95 cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm rounded-xl transition shadow-lg shadow-emerald-500/20 m3-state-layer cursor-pointer"
               >
                 Próximo: Dados do Gestor
                 <ArrowRight className="w-4 h-4" />
@@ -237,52 +237,52 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
         {step === 2 && (
           <form onSubmit={handleNextStep2} className="p-6 sm:p-8 space-y-4">
             <div>
-              <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                 Nome do Gestor / Presidente *
               </label>
               <div className="relative">
-                <User className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-500" />
+                <User className="absolute left-3.5 top-3.5 w-4 h-4 text-[var(--md-sys-color-outline)]" />
                 <input
                   type="text"
                   required
                   placeholder="Seu nome completo"
                   value={nomeGestor}
                   onChange={(e) => setNomeGestor(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 bg-zinc-900 border border-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
+                  className="w-full pl-10 pr-4 py-3 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                   E-mail Oficial *
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-500" />
+                  <Mail className="absolute left-3.5 top-3.5 w-4 h-4 text-[var(--md-sys-color-outline)]" />
                   <input
                     type="email"
                     required
                     placeholder="gestor@clube.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-zinc-900 border border-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
+                    className="w-full pl-10 pr-4 py-3 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                   WhatsApp / Celular
                 </label>
                 <div className="relative">
-                  <Phone className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-500" />
+                  <Phone className="absolute left-3.5 top-3.5 w-4 h-4 text-[var(--md-sys-color-outline)]" />
                   <input
                     type="tel"
                     placeholder="(11) 99999-9999"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-zinc-900 border border-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
+                    className="w-full pl-10 pr-4 py-3 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
                   />
                 </div>
               </div>
@@ -290,35 +290,35 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                   Senha de Acesso *
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-500" />
+                  <Lock className="absolute left-3.5 top-3.5 w-4 h-4 text-[var(--md-sys-color-outline)]" />
                   <input
                     type="password"
                     required
                     placeholder="Mínimo 6 dígitos"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-zinc-900 border border-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
+                    className="w-full pl-10 pr-4 py-3 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                   Confirmar Senha *
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-3.5 w-4 h-4 text-zinc-500" />
+                  <Lock className="absolute left-3.5 top-3.5 w-4 h-4 text-[var(--md-sys-color-outline)]" />
                   <input
                     type="password"
                     required
                     placeholder="Repita a senha"
                     value={passwordConfirmation}
                     onChange={(e) => setPasswordConfirmation(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-zinc-900 border border-zinc-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
+                    className="w-full pl-10 pr-4 py-3 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl text-white text-sm placeholder-zinc-500 transition outline-none"
                   />
                 </div>
               </div>
@@ -328,7 +328,7 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="inline-flex items-center gap-1.5 px-4 py-3 text-zinc-400 hover:text-white text-sm font-semibold transition"
+                className="inline-flex items-center gap-1.5 px-4 py-3 text-[var(--md-sys-color-on-surface-variant)] hover:text-white text-sm font-semibold transition"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Voltar
@@ -336,7 +336,7 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm rounded-xl transition shadow-lg shadow-emerald-500/20 active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm rounded-xl transition shadow-lg shadow-emerald-500/20 m3-state-layer cursor-pointer"
               >
                 Revisar e Ativar Trial
                 <ArrowRight className="w-4 h-4" />
@@ -363,7 +363,7 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-2 mt-4 text-xs text-zinc-300">
+              <div className="space-y-2 mt-4 text-xs text-[var(--md-sys-color-on-surface-variant)]">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>Escalações, Prancheta Tática e Cronômetro T-50</span>
@@ -383,8 +383,8 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 text-xs text-zinc-400 space-y-1">
-              <p className="font-semibold text-zinc-200">Resumo do cadastro:</p>
+            <div className="p-4 rounded-xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] text-xs text-[var(--md-sys-color-on-surface-variant)] space-y-1">
+              <p className="font-semibold text-[var(--md-sys-color-on-surface)]">Resumo do cadastro:</p>
               <p>• Clube: <span className="text-white font-medium">{nomeClube} ({sigla || 'Sem sigla'})</span></p>
               <p>• Gestor: <span className="text-white font-medium">{nomeGestor}</span> ({email})</p>
               <p>• Modalidade: <span className="text-white font-medium">{modalidade}</span></p>
@@ -395,7 +395,7 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
                 type="button"
                 onClick={() => setStep(2)}
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 px-4 py-3 text-zinc-400 hover:text-white text-sm font-semibold transition disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-3 text-[var(--md-sys-color-on-surface-variant)] hover:text-white text-sm font-semibold transition disabled:opacity-50"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Voltar
@@ -405,7 +405,7 @@ export const ClubOnboardingModal: React.FC<ClubOnboardingModalProps> = ({
                 type="button"
                 onClick={handleFinalSubmit}
                 disabled={loading}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-black text-sm rounded-xl transition shadow-xl shadow-emerald-500/25 active:scale-95 cursor-pointer disabled:opacity-60"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-black text-sm rounded-xl transition shadow-xl shadow-emerald-500/25 m3-state-layer cursor-pointer disabled:opacity-60"
               >
                 {loading ? (
                   <>

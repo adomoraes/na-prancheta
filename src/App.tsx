@@ -36,6 +36,7 @@ import { usePwa } from './hooks/usePwa';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { LandingPage } from './components/landing/LandingPage';
 import { MobileNavigation } from './components/navigation/MobileNavigation';
+import { NavigationRail } from './components/navigation/NavigationRail';
 import { BottomSheet } from './components/ui/BottomSheet';
 import { ClubOnboardingModal } from './components/whitelabel/ClubOnboardingModal';
 import { TenantBrandingModal } from './components/whitelabel/TenantBrandingModal';
@@ -544,7 +545,7 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col font-sans selection:bg-emerald-500/20 selection:text-emerald-300">
+    <div className="min-h-screen flex flex-col m3-surface">
       {/* PWA Manager */}
       <PwaPrompt pwaState={pwaState} />
 
@@ -555,9 +556,15 @@ function AppContent() {
 
       {/* Banner de Aviso de Assinatura Suspensa */}
       {tenant?.is_suspenso && (
-        <div className="bg-rose-950 border-b border-rose-500/40 text-rose-200 px-4 py-2.5 text-xs flex items-center justify-between gap-3 shadow-md">
+        <div
+          style={{
+            backgroundColor: 'var(--md-sys-color-error-container)',
+            color: 'var(--md-sys-color-on-error-container)',
+          }}
+          className="px-4 py-2.5 text-xs flex items-center justify-between gap-3"
+        >
           <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 animate-pulse" />
+            <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>
               <strong>Atenção:</strong> A assinatura da agremiação está suspensa. Regularize o plano via PIX para reativar todas as funcionalidades.
             </span>
@@ -565,7 +572,11 @@ function AppContent() {
           <button
             type="button"
             onClick={() => setIsPlansModalOpen(true)}
-            className="px-3 py-1 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-lg transition text-xs shrink-0 cursor-pointer"
+            style={{
+              backgroundColor: 'var(--md-sys-color-error)',
+              color: 'var(--md-sys-color-on-error)',
+            }}
+            className="m3-state-layer px-3.5 py-1.5 font-medium rounded-full text-xs shrink-0 cursor-pointer"
           >
             Ver Planos
           </button>
@@ -593,77 +604,21 @@ function AppContent() {
         onOpenClubOnboarding={() => setIsClubOnboardingOpen(true)}
       />
 
-      {/* Conteúdo Principal com padding inferior responsivo para acomodar a Bottom Navigation */}
-      <main className="flex-1 max-w-5xl w-full mx-auto p-3 sm:p-6 pb-safe-nav md:pb-16">
-        {/* Protocolo Oficial de Vestiário (T-50, T-35, T-25) */}
-        <VestiarioTimeline evento={evento} />
+      {/* Shell Desktop (M3 Navigation Rail + Conteúdo) e Mobile */}
+      <div className="flex-1 flex w-full">
+        <NavigationRail
+          activeTab={activeTab}
+          onSelectTab={handleTabSelect}
+          canAccessTab={canAccessTab}
+          onOpenOnboarding={() => setIsOnboardingOpen(true)}
+          confirmadosCount={presencas.filter((p) => p.status === 'confirmado').length}
+          caixaPendente={coletas.some((c) => !c.pago)}
+        />
 
-        {/* Abas Superiores Desktop (ocultas no mobile, onde vigora a Bottom Navigation Bar com 5 destinos e gaveta inferior) */}
-        <div className="hidden md:flex items-center gap-1.5 overflow-x-auto pb-2 mb-4 scrollbar-none border-b border-zinc-800/80">
-          <button
-            onClick={() => handleTabSelect('jogo')}
-            className={`min-h-[42px] px-3.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap active:scale-[0.98] ${
-              activeTab === 'jogo'
-                ? 'bg-zinc-800 text-emerald-400 border border-emerald-500/30 shadow-sm'
-                : 'bg-zinc-900/60 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50 border border-zinc-800/60'
-            }`}
-          >
-            <Calendar className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Ficha & Presença</span>
-          </button>
-
-          <button
-            onClick={() => handleTabSelect('tatica')}
-            className={`min-h-[42px] px-3.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap active:scale-[0.98] ${
-              activeTab === 'tatica'
-                ? 'bg-zinc-800 text-blue-400 border border-blue-500/30 shadow-sm'
-                : 'bg-zinc-900/60 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50 border border-zinc-800/60'
-            }`}
-          >
-            <Shield className="w-3.5 h-3.5 text-blue-400" />
-            <span>Prancheta Tática (T-35)</span>
-            {!canAccessTab('tatica') && <Lock className="w-3 h-3 text-zinc-500" />}
-          </button>
-
-          <button
-            onClick={() => handleTabSelect('financeiro')}
-            className={`min-h-[42px] px-3.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap active:scale-[0.98] ${
-              activeTab === 'financeiro'
-                ? 'bg-zinc-800 text-amber-400 border border-amber-500/30 shadow-sm'
-                : 'bg-zinc-900/60 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50 border border-zinc-800/60'
-            }`}
-          >
-            <DollarSign className="w-3.5 h-3.5 text-amber-400" />
-            <span>Tesoureiro do Dia</span>
-            {!canAccessTab('financeiro') && <Lock className="w-3 h-3 text-zinc-500" />}
-          </button>
-
-          <button
-            onClick={() => handleTabSelect('scout')}
-            className={`min-h-[42px] px-3.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap active:scale-[0.98] ${
-              activeTab === 'scout'
-                ? 'bg-zinc-800 text-purple-400 border border-purple-500/30 shadow-sm'
-                : 'bg-zinc-900/60 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50 border border-zinc-800/60'
-            }`}
-          >
-            <Trophy className="w-3.5 h-3.5 text-purple-400" />
-            <span>Scout Pós-Jogo</span>
-            {!canAccessTab('scout') && <Lock className="w-3 h-3 text-zinc-500" />}
-          </button>
-
-          <button
-            onClick={() => handleTabSelect('almoxarifado')}
-            className={`min-h-[42px] px-3.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 whitespace-nowrap active:scale-[0.98] ${
-              activeTab === 'almoxarifado'
-                ? 'bg-zinc-800 text-pink-400 border border-pink-500/30 shadow-sm'
-                : 'bg-zinc-900/60 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50 border border-zinc-800/60'
-            }`}
-          >
-            <Package className="w-3.5 h-3.5 text-pink-400" />
-            <span>Almoxarifado & Malas</span>
-            {!canAccessTab('almoxarifado') && <Lock className="w-3 h-3 text-zinc-500" />}
-          </button>
-        </div>
+        {/* Conteúdo Principal com padding inferior responsivo para acomodar a Bottom Navigation */}
+        <main className="flex-1 max-w-5xl w-full mx-auto p-3 sm:p-6 pb-safe-nav md:pb-16 min-w-0">
+          {/* Protocolo Oficial de Vestiário (T-50, T-35, T-25) */}
+          <VestiarioTimeline evento={evento} />
 
         {/* Renderização Condicional com Proteção RBAC */}
         {activeTab === 'jogo' && (
@@ -735,7 +690,8 @@ function AppContent() {
               onGoBack={() => setActiveTab('jogo')}
             />
           ))}
-      </main>
+        </main>
+      </div>
 
       {/* Barra de Navegação Inferior Fixa Mobile-First (D-01, D-02, D-03) */}
       <MobileNavigation

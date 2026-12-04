@@ -1,17 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { Evento } from '../types';
-import { Clock, AlertTriangle, CheckCircle2, ChevronRight, Activity, Flame, ShieldAlert, Sparkles, ChevronDown } from 'lucide-react';
+import {
+  Clock,
+  CheckCircle2,
+  Activity,
+  Flame,
+  ShieldAlert,
+  ChevronDown,
+} from 'lucide-react';
+import { M3Card } from './ui/M3Card';
 
 interface VestiarioTimelineProps {
   evento: Evento;
 }
 
-export const VestiarioTimeline: React.FC<VestiarioTimelineProps> = ({ evento }) => {
+export const VestiarioTimeline: React.FC<VestiarioTimelineProps> = () => {
   const [selectedProtocolPhase, setSelectedProtocolPhase] = useState<number | null>(null);
-  const [countdownMinutes, setCountdownMinutes] = useState(38); // Simulado em T-38 min (perto do marco crítico T-35)
-  const [isLiveSimulating, setIsLiveSimulating] = useState(true);
+  const [countdownMinutes, setCountdownMinutes] = useState(38);
 
-  // Estado do Toggle de expansão/recolhimento do protocolo com persistência
   const [isExpanded, setIsExpanded] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem('naprancheta_protocolo_expanded');
@@ -26,231 +32,292 @@ export const VestiarioTimeline: React.FC<VestiarioTimelineProps> = ({ evento }) 
       const next = !prev;
       try {
         localStorage.setItem('naprancheta_protocolo_expanded', String(next));
-      } catch {}
+      } catch {
+        // ignore
+      }
       return next;
     });
   };
 
-  // Efeito para contagem regressiva viva
   useEffect(() => {
-    if (!isLiveSimulating) return;
     const interval = setInterval(() => {
       setCountdownMinutes((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 15000); // atualiza a cada 15s para efeito visual
+    }, 15000);
     return () => clearInterval(interval);
-  }, [isLiveSimulating]);
+  }, []);
 
-  // Status atual de acordo com o countdown
   let currentMilestone = 'T-50';
-  let badgeColor = 'bg-amber-500 text-white';
+  let badgeStyle: React.CSSProperties = {
+    backgroundColor: 'var(--md-sys-color-tertiary-container)',
+    color: 'var(--md-sys-color-on-tertiary-container)',
+  };
+
   if (countdownMinutes <= 25) {
     currentMilestone = 'T-25: Aquecimento em Campo';
-    badgeColor = 'bg-emerald-600 text-white animate-pulse';
+    badgeStyle = {
+      backgroundColor: 'var(--md-sys-color-primary-container)',
+      color: 'var(--md-sys-color-on-primary-container)',
+    };
   } else if (countdownMinutes <= 35) {
     currentMilestone = 'T-35: Preleção & Escalação';
-    badgeColor = 'bg-red-600 text-white animate-pulse';
+    badgeStyle = {
+      backgroundColor: 'var(--md-sys-color-error-container)',
+      color: 'var(--md-sys-color-on-error-container)',
+    };
   } else if (countdownMinutes <= 50) {
     currentMilestone = 'T-50: Vestiário Obrigatório';
-    badgeColor = 'bg-amber-600 text-white';
   }
 
   return (
-    <div className="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-4 sm:p-5 shadow-sm text-zinc-100 mb-6 transition-all">
+    <M3Card variant="filled" className="p-4 sm:p-5 mb-6 rounded-[24px]">
       {/* Header do Cronômetro com Toggle */}
       <div
         className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-          isExpanded ? 'pb-4 border-b border-zinc-800/80' : ''
+          isExpanded ? 'pb-4 border-b' : ''
         }`}
+        style={{ borderColor: 'var(--md-sys-color-outline-variant)' }}
       >
         <div
           onClick={toggleExpanded}
-          className="cursor-pointer select-none group"
+          className="cursor-pointer select-none flex items-start gap-3"
           title={isExpanded ? 'Clique para recolher o protocolo' : 'Clique para expandir o protocolo'}
         >
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 group-hover:bg-emerald-500/20 transition">
-              <Clock className="w-4 h-4" />
-            </span>
-            <h2 className="text-sm sm:text-base font-bold text-zinc-100 uppercase tracking-wider group-hover:text-emerald-300 transition">
-              Protocolo Oficial de Vestiário (v2.0)
+          <span
+            style={{
+              backgroundColor: 'var(--md-sys-color-primary-container)',
+              color: 'var(--md-sys-color-on-primary-container)',
+            }}
+            className="inline-flex items-center justify-center w-10 h-10 rounded-xl shrink-0"
+          >
+            <Clock className="w-5 h-5" />
+          </span>
+          <div>
+            <h2 className="text-sm sm:text-base font-bold font-m3-display tracking-tight">
+              Protocolo Oficial de Vestiário
             </h2>
+            <p
+              className="text-xs mt-0.5"
+              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+            >
+              Cronograma estrito de preparação física, tática e disciplina do elenco
+            </p>
           </div>
-          <p className="text-xs text-zinc-400 mt-0.5">
-            Cronograma estrito de preparação física, tática e disciplina do elenco
-          </p>
         </div>
 
-        {/* Controles: Live Countdown Badge & Botão Toggle */}
-        <div className="flex items-center gap-2">
-          {/* Live Countdown Badge */}
-          <div className="flex items-center gap-2.5 bg-zinc-950/80 px-3 py-2 rounded-xl border border-zinc-800">
+        <div className="flex items-center gap-2 self-end sm:self-auto">
+          <div
+            style={{
+              backgroundColor: 'var(--md-sys-color-surface-container-high)',
+              borderColor: 'var(--md-sys-color-outline-variant)',
+            }}
+            className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl border"
+          >
             <div className="text-right">
-              <div className="text-[10px] uppercase font-bold text-zinc-400">Faltam para o jogo:</div>
-              <div className="text-sm font-extrabold text-zinc-100 font-mono">
+              <div
+                className="text-[10px] uppercase font-medium tracking-wider"
+                style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+              >
+                Faltam para o jogo
+              </div>
+              <div className="text-sm font-bold font-mono tabular-nums">
                 T - {countdownMinutes} min
               </div>
             </div>
-            <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg ${badgeColor}`}>
+            <span
+              style={badgeStyle}
+              className="text-xs font-medium px-2.5 py-1 rounded-full whitespace-nowrap"
+            >
               {currentMilestone}
             </span>
           </div>
 
-          {/* Botão de Alternância (Toggle) */}
           <button
             type="button"
             onClick={toggleExpanded}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 border border-zinc-700 transition active:scale-95 shrink-0"
+            style={{
+              backgroundColor: 'var(--md-sys-color-surface-container-high)',
+              color: 'var(--md-sys-color-on-surface)',
+            }}
+            className="m3-state-layer flex items-center gap-1.5 h-10 px-3.5 rounded-full text-xs font-medium shrink-0 cursor-pointer"
             title={isExpanded ? 'Recolher detalhes do protocolo' : 'Expandir detalhes do protocolo'}
             aria-expanded={isExpanded}
           >
-            <span className="hidden sm:inline">{isExpanded ? 'Recolher' : 'Ver Detalhes'}</span>
+            <span className="hidden sm:inline">{isExpanded ? 'Recolher' : 'Detalhes'}</span>
             <ChevronDown
               className={`w-4 h-4 transition-transform duration-200 ${
-                isExpanded ? 'rotate-180 text-emerald-400' : 'text-zinc-400'
+                isExpanded ? 'rotate-180' : ''
               }`}
             />
           </button>
         </div>
       </div>
 
-      {/* Conteúdo Detalhado (Exibido apenas quando expandido) */}
       {isExpanded && (
-        <div className="animate-in fade-in slide-in-from-top-1 duration-200">
+        <div className="mt-4 space-y-4">
+          {/* Regra Fundamental do Atraso */}
+          <div
+            style={{
+              backgroundColor: 'var(--md-sys-color-error-container)',
+              color: 'var(--md-sys-color-on-error-container)',
+            }}
+            className="rounded-2xl p-3.5 flex items-start gap-3"
+          >
+            <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" />
+            <div className="text-xs leading-relaxed">
+              <strong className="uppercase tracking-wide mr-1.5">
+                Regra Fundamental do Atraso:
+              </strong>
+              Atleta que não estiver no vestiário com uniforme e calçado trocados até{' '}
+              <strong className="underline">T-35 min</strong> (início da preleção) iniciará a
+              partida <strong>compulsoriamente no banco de reservas</strong>, independentemente de
+              ser titular habitual.
+            </div>
+          </div>
 
-      {/* Regra do Atraso Banner */}
-      <div className="mt-4 bg-red-500/10 border border-red-500/25 rounded-xl p-3.5 flex items-start gap-3 text-red-200">
-        <ShieldAlert className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-        <div className="text-xs leading-relaxed">
-          <span className="font-bold text-red-300 uppercase tracking-wide mr-1.5">
-            Regra Fundamental do Atraso:
-          </span>
-          Atleta que não estiver no vestiário com uniforme e calçado trocados até o marco de{' '}
-          <strong className="underline text-zinc-100">T-35 min</strong> (início da preleção) iniciará
-          a partida <strong className="text-zinc-100">compulsoriamente no banco de reservas</strong>,
-          independentemente de ser titular habitual.
-        </div>
-      </div>
+          {/* Linha do Tempo dos Marcos */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+            {[
+              {
+                id: 1,
+                tag: 'T - 1h 10m',
+                title: 'Comissão & Malas',
+                desc: 'Chegada da comissão técnica e malas oficiais do time no vestiário.',
+                active: countdownMinutes <= 70,
+                icon: CheckCircle2,
+                tone: 'secondary',
+              },
+              {
+                id: 2,
+                tag: 'T - 50 min',
+                title: 'Chegada de Todos',
+                desc: 'Todos os atletas presentes para troca de roupa, caneleira e calçados.',
+                active: countdownMinutes <= 50,
+                icon: Clock,
+                tone: 'tertiary',
+                badge: 'OBRIGATÓRIO',
+              },
+              {
+                id: 3,
+                tag: 'T - 35 min',
+                title: 'Preleção & Escalação',
+                desc: 'Revelação dos 11 titulares, orientações de bola parada e grito de guerra.',
+                active: countdownMinutes <= 35,
+                icon: Flame,
+                tone: 'error',
+              },
+              {
+                id: 4,
+                tag: 'T - 25 min',
+                title: 'Aquecimento Fisiológico',
+                desc: 'Saída a campo com titulares e reservas em 4 etapas contra lesões.',
+                active: countdownMinutes <= 25,
+                icon: Activity,
+                tone: 'primary',
+              },
+            ].map((phase) => {
+              const Icon = phase.icon;
+              const isSelected = selectedProtocolPhase === phase.id;
+              const containerBg = phase.active
+                ? `var(--md-sys-color-${phase.tone}-container)`
+                : 'var(--md-sys-color-surface-container-low)';
+              const containerFg = phase.active
+                ? `var(--md-sys-color-on-${phase.tone}-container)`
+                : 'var(--md-sys-color-on-surface)';
 
-      {/* Linha do Tempo dos Marcos */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mt-4">
-        {/* T-1h10 */}
-        <div
-          onClick={() => setSelectedProtocolPhase(selectedProtocolPhase === 1 ? null : 1)}
-          className={`cursor-pointer rounded-xl p-3.5 border transition-all ${
-            countdownMinutes <= 70
-              ? 'bg-zinc-800/80 border-zinc-700'
-              : 'bg-zinc-950/50 border-zinc-800/80'
-          } hover:border-zinc-700`}
-        >
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700/60">
-              T - 1h 10m
-            </span>
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+              return (
+                <div
+                  key={phase.id}
+                  onClick={() => setSelectedProtocolPhase(isSelected ? null : phase.id)}
+                  style={{
+                    backgroundColor: containerBg,
+                    color: containerFg,
+                    borderColor: isSelected
+                      ? 'var(--md-sys-color-primary)'
+                      : 'var(--md-sys-color-outline-variant)',
+                  }}
+                  className="m3-state-layer cursor-pointer rounded-2xl p-3.5 border transition-colors"
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span
+                      style={{
+                        backgroundColor: 'var(--md-sys-color-surface-container-highest)',
+                        color: 'var(--md-sys-color-on-surface)',
+                      }}
+                      className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
+                    >
+                      {phase.tag}
+                    </span>
+                    {phase.badge ? (
+                      <span className="text-[10px] font-bold tracking-wider">{phase.badge}</span>
+                    ) : (
+                      <Icon className="w-4 h-4" />
+                    )}
+                  </div>
+                  <div className="text-xs font-bold">{phase.title}</div>
+                  <p className="text-[11px] opacity-85 mt-1 leading-snug">{phase.desc}</p>
+                </div>
+              );
+            })}
           </div>
-          <div className="text-xs font-bold text-zinc-100">Comissão & Malas</div>
-          <p className="text-[11px] text-zinc-400 mt-1 leading-snug">
-            Chegada da comissão técnica e malas oficiais do time no vestiário.
-          </p>
-        </div>
 
-        {/* T-50 */}
-        <div
-          onClick={() => setSelectedProtocolPhase(selectedProtocolPhase === 2 ? null : 2)}
-          className={`cursor-pointer rounded-xl p-3.5 border transition-all ${
-            countdownMinutes <= 50
-              ? 'bg-amber-500/10 border-amber-500/30'
-              : 'bg-zinc-950/50 border-zinc-800/80'
-          } hover:border-amber-500/50`}
-        >
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/25">
-              T - 50 min
-            </span>
-            <span className="text-[10px] text-amber-400 font-bold">OBRIGATÓRIO</span>
-          </div>
-          <div className="text-xs font-bold text-zinc-100">Chegada de Todos</div>
-          <p className="text-[11px] text-zinc-300 mt-1 leading-snug">
-            Todos os atletas presentes para troca de roupa, caneleira e calçados.
-          </p>
-        </div>
+          {/* Sequência Fisiológica Detalhada do Aquecimento (T-25) */}
+          <div
+            style={{
+              backgroundColor: 'var(--md-sys-color-surface-container-low)',
+              borderColor: 'var(--md-sys-color-outline-variant)',
+            }}
+            className="border rounded-2xl p-3.5"
+          >
+            <div className="flex items-center justify-between mb-2.5">
+              <div className="flex items-center gap-2">
+                <Activity className="w-4 h-4" style={{ color: 'var(--md-sys-color-primary)' }} />
+                <span
+                  className="text-xs font-bold uppercase tracking-wide"
+                  style={{ color: 'var(--md-sys-color-primary)' }}
+                >
+                  Sequência Fisiológica de Campo (T-25 ao T-0)
+                </span>
+              </div>
+              <span
+                className="text-[11px]"
+                style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+              >
+                Prevenção de estiramento
+              </span>
+            </div>
 
-        {/* T-35 */}
-        <div
-          onClick={() => setSelectedProtocolPhase(selectedProtocolPhase === 3 ? null : 3)}
-          className={`cursor-pointer rounded-xl p-3.5 border transition-all ${
-            countdownMinutes <= 35
-              ? 'bg-red-500/10 border-red-500/40 ring-1 ring-red-500/20'
-              : 'bg-zinc-950/50 border-zinc-800/80'
-          } hover:border-red-500/50`}
-        >
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-red-500/15 text-red-300 border border-red-500/30">
-              T - 35 min
-            </span>
-            <Flame className="w-3.5 h-3.5 text-red-400" />
-          </div>
-          <div className="text-xs font-bold text-zinc-100">Preleção & Escalação</div>
-          <p className="text-[11px] text-red-200 mt-1 leading-snug">
-            Revelação dos 11 titulares, orientações de bola parada e grito de guerra.
-          </p>
-        </div>
-
-        {/* T-25 */}
-        <div
-          onClick={() => setSelectedProtocolPhase(selectedProtocolPhase === 4 ? null : 4)}
-          className={`cursor-pointer rounded-xl p-3.5 border transition-all ${
-            countdownMinutes <= 25
-              ? 'bg-emerald-500/10 border-emerald-500/40 ring-1 ring-emerald-500/20'
-              : 'bg-zinc-950/50 border-zinc-800/80'
-          } hover:border-emerald-500/50`}
-        >
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
-              T - 25 min
-            </span>
-            <Activity className="w-3.5 h-3.5 text-emerald-400" />
-          </div>
-          <div className="text-xs font-bold text-zinc-100">Aquecimento Fisiológico</div>
-          <p className="text-[11px] text-zinc-300 mt-1 leading-snug">
-            Saída a campo com titulares e reservas em 4 etapas contra lesões.
-          </p>
-        </div>
-      </div>
-
-      {/* Sequência Fisiológica Detalhada do Aquecimento (T-25) */}
-      <div className="mt-4 bg-zinc-950/60 border border-zinc-800/80 rounded-xl p-3.5">
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-2">
-            <Activity className="w-4 h-4 text-emerald-400" />
-            <span className="text-xs font-bold text-emerald-400 uppercase tracking-wide">
-              Sequência Fisiológica de Campo (T-25 ao T-0)
-            </span>
-          </div>
-          <span className="text-[11px] text-zinc-400">Prevenção de estiramento</span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-xs">
-          <div className="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
-            <div className="text-emerald-400 font-bold text-[11px] mb-0.5">1. Ativação (5-8 min)</div>
-            <div className="text-zinc-300 text-[11px]">Cones, escadinha e posse curta para elevação térmica.</div>
-          </div>
-          <div className="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
-            <div className="text-blue-400 font-bold text-[11px] mb-0.5">2. Mobilidade (5 min)</div>
-            <div className="text-zinc-300 text-[11px]">Soltura de quadril, joelhos e tornozelos aquecidos.</div>
-          </div>
-          <div className="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
-            <div className="text-purple-400 font-bold text-[11px] mb-0.5">3. Dinâmica (8 min)</div>
-            <div className="text-zinc-300 text-[11px]">Rondo / bobinho em espaço reduzido (limite 2 toques).</div>
-          </div>
-          <div className="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
-            <div className="text-amber-400 font-bold text-[11px] mb-0.5">4. Técnica (8 min)</div>
-            <div className="text-zinc-300 text-[11px]">Finalizações e cruzamentos focados nos 11 titulares.</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
+              {[
+                { step: '1. Ativação (5-8 min)', desc: 'Cones, escadinha e posse curta para elevação térmica.' },
+                { step: '2. Mobilidade (5 min)', desc: 'Soltura de quadril, joelhos e tornozelos aquecidos.' },
+                { step: '3. Dinâmica (8 min)', desc: 'Rondo / bobinho em espaço reduzido (limite 2 toques).' },
+                { step: '4. Técnica (8 min)', desc: 'Finalizações e cruzamentos focados nos 11 titulares.' },
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  style={{
+                    backgroundColor: 'var(--md-sys-color-surface-container-high)',
+                  }}
+                  className="p-3 rounded-xl"
+                >
+                  <div
+                    className="font-semibold text-[11px] mb-0.5"
+                    style={{ color: 'var(--md-sys-color-primary)' }}
+                  >
+                    {item.step}
+                  </div>
+                  <div
+                    className="text-[11px] leading-snug"
+                    style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+                  >
+                    {item.desc}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  )}
-    </div>
+      )}
+    </M3Card>
   );
 };

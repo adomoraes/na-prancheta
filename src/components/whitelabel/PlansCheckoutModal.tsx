@@ -98,13 +98,13 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-4xl bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-3xl shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="relative p-6 sm:p-8 bg-gradient-to-r from-zinc-900 via-zinc-900/90 to-zinc-950 border-b border-zinc-800/80">
+        <div className="relative p-6 sm:p-8 bg-gradient-to-r from-zinc-900 via-zinc-900/90 to-zinc-950 border-b border-[var(--md-sys-color-outline-variant)]">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white rounded-full bg-zinc-800/80 hover:bg-zinc-800 transition"
+            className="absolute top-4 right-4 p-2 text-[var(--md-sys-color-on-surface-variant)] hover:text-white rounded-full bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-high)] transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -131,20 +131,20 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
               <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
                 Evolua a Gestão do seu Clube
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-400">
+              <p className="text-xs sm:text-sm text-[var(--md-sys-color-on-surface-variant)]">
                 Escolha o plano ideal para a sua agremiação. Liberação instantânea via PIX.
               </p>
             </div>
 
             {/* Ciclo Mensal / Anual Toggle */}
-            <div className="flex items-center bg-zinc-900 p-1 rounded-2xl border border-zinc-800 self-start sm:self-auto">
+            <div className="flex items-center bg-[var(--md-sys-color-surface-container)] p-1 rounded-2xl border border-[var(--md-sys-color-outline-variant)] self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setCiclo('mensal')}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
                   ciclo === 'mensal'
-                    ? 'bg-zinc-800 text-white shadow-sm'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    ? 'bg-[var(--md-sys-color-surface-container-high)] text-white shadow-sm'
+                    : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]'
                 }`}
               >
                 Mensal
@@ -155,7 +155,7 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                   ciclo === 'anual'
                     ? 'bg-emerald-500 text-black shadow-md'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]'
                 }`}
               >
                 Anual
@@ -178,7 +178,7 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
         {checkoutResult ? (
           /* PIX Checkout Details */
           <div className="p-6 sm:p-8 space-y-6">
-            <div className="p-5 rounded-2xl bg-zinc-900/80 border border-emerald-500/40 flex flex-col sm:flex-row items-center gap-6">
+            <div className="p-5 rounded-2xl bg-[var(--md-sys-color-surface-container)] border border-emerald-500/40 flex flex-col sm:flex-row items-center gap-6">
               <div className="w-44 h-44 rounded-2xl bg-white p-3 flex flex-col items-center justify-center shadow-xl shrink-0">
                 <QrCode className="w-36 h-36 text-zinc-950" />
                 <span className="text-[9px] font-bold text-zinc-600 mt-1 uppercase">PIX Banco Central</span>
@@ -193,21 +193,21 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
                 <h3 className="text-xl font-black text-white">
                   Valor: {checkoutResult.valor_formatado}
                 </h3>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
                   Abra o app do seu banco, selecione a opção <strong>PIX Copia e Cola</strong> ou aponte a câmera para o QR Code acima.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center gap-2 pt-1">
-                  <div className="w-full sm:max-w-md px-3 py-2 bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-300 text-xs font-mono truncate select-all">
+                  <div className="w-full sm:max-w-md px-3 py-2 bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl text-[var(--md-sys-color-on-surface-variant)] text-xs font-mono truncate select-all">
                     {checkoutResult.pix_copia_cola}
                   </div>
                   <button
                     type="button"
                     onClick={handleCopyPix}
-                    className={`w-full sm:w-auto px-4 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer shrink-0 ${
+                    className={`w-full sm:w-auto px-4 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition m3-state-layer cursor-pointer shrink-0 ${
                       copiedPix
                         ? 'bg-emerald-500 text-black shadow-lg shadow-emerald-500/20'
-                        : 'bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700'
+                        : 'bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-white border border-[var(--md-sys-color-outline)]'
                     }`}
                   >
                     {copiedPix ? (
@@ -226,11 +226,11 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-800">
+            <div className="flex items-center justify-between gap-3 pt-2 border-t border-[var(--md-sys-color-outline-variant)]">
               <button
                 type="button"
                 onClick={() => setCheckoutResult(null)}
-                className="px-4 py-2 text-zinc-400 hover:text-white text-xs font-semibold transition"
+                className="px-4 py-2 text-[var(--md-sys-color-on-surface-variant)] hover:text-white text-xs font-semibold transition"
               >
                 Voltar aos Planos
               </button>
@@ -238,7 +238,7 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={handleConfirmPaymentRefresh}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs rounded-xl transition shadow-lg shadow-emerald-500/20 active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs rounded-xl transition shadow-lg shadow-emerald-500/20 m3-state-layer cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 Já Paguei / Atualizar Assinatura
@@ -251,20 +251,20 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
               
               {/* Plano Amador */}
-              <div className="p-5 rounded-3xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition flex flex-col justify-between">
+              <div className="p-5 rounded-3xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] hover:border-[var(--md-sys-color-outline)] transition flex flex-col justify-between">
                 <div>
-                  <div className="w-9 h-9 rounded-xl bg-zinc-800 flex items-center justify-center text-zinc-300 mb-3">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--md-sys-color-surface-container-high)] flex items-center justify-center text-[var(--md-sys-color-on-surface-variant)] mb-3">
                     <Shield className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg font-bold text-white">Amador</h3>
-                  <p className="text-xs text-zinc-400 mt-1">Para times de amigos e peladas de final de semana.</p>
+                  <p className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1">Para times de amigos e peladas de final de semana.</p>
                   
                   <div className="mt-4 mb-4">
                     <span className="text-2xl font-black text-white">R$ 0</span>
-                    <span className="text-xs text-zinc-400"> /mês</span>
+                    <span className="text-xs text-[var(--md-sys-color-on-surface-variant)]"> /mês</span>
                   </div>
 
-                  <ul className="space-y-2 text-xs text-zinc-300 border-t border-zinc-800/80 pt-4">
+                  <ul className="space-y-2 text-xs text-[var(--md-sys-color-on-surface-variant)] border-t border-[var(--md-sys-color-outline-variant)] pt-4">
                     <li className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                       1 Elenco único
@@ -280,8 +280,8 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
                   </ul>
                 </div>
 
-                <div className="pt-5 mt-4 border-t border-zinc-800/80">
-                  <span className="block text-center text-xs text-zinc-500 font-bold py-2">
+                <div className="pt-5 mt-4 border-t border-[var(--md-sys-color-outline-variant)]">
+                  <span className="block text-center text-xs text-[var(--md-sys-color-outline)] font-bold py-2">
                     Plano Gratuito
                   </span>
                 </div>
@@ -298,16 +298,16 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
                     <Trophy className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg font-bold text-white">Campeão</h3>
-                  <p className="text-xs text-zinc-400 mt-1">Para clubes amadores estruturados e competitivos.</p>
+                  <p className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1">Para clubes amadores estruturados e competitivos.</p>
                   
                   <div className="mt-4 mb-4">
                     <span className="text-3xl font-black text-white">
                       {ciclo === 'anual' ? 'R$ 79' : 'R$ 99'}
                     </span>
-                    <span className="text-xs text-zinc-400"> /mês</span>
+                    <span className="text-xs text-[var(--md-sys-color-on-surface-variant)]"> /mês</span>
                   </div>
 
-                  <ul className="space-y-2.5 text-xs text-zinc-200 border-t border-zinc-800/80 pt-4">
+                  <ul className="space-y-2.5 text-xs text-[var(--md-sys-color-on-surface)] border-t border-[var(--md-sys-color-outline-variant)] pt-4">
                     <li className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                       Até 3 elencos simultâneos
@@ -331,12 +331,12 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
                   </ul>
                 </div>
 
-                <div className="pt-5 mt-4 border-t border-zinc-800/80">
+                <div className="pt-5 mt-4 border-t border-[var(--md-sys-color-outline-variant)]">
                   <button
                     type="button"
                     disabled={checkoutLoading}
                     onClick={() => handleStartCheckout('campeao')}
-                    className="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition shadow-lg shadow-emerald-500/20 active:scale-95 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition shadow-lg shadow-emerald-500/20 m3-state-layer cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {checkoutLoading ? (
                       <span className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
@@ -351,22 +351,22 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
               </div>
 
               {/* Plano Liga */}
-              <div className="p-5 rounded-3xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition flex flex-col justify-between">
+              <div className="p-5 rounded-3xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] hover:border-[var(--md-sys-color-outline)] transition flex flex-col justify-between">
                 <div>
                   <div className="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-3">
                     <Crown className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg font-bold text-white">Liga</h3>
-                  <p className="text-xs text-zinc-400 mt-1">Para ligas, federações e centros esportivos com múltiplas categorias.</p>
+                  <p className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1">Para ligas, federações e centros esportivos com múltiplas categorias.</p>
                   
                   <div className="mt-4 mb-4">
                     <span className="text-2xl font-black text-white">
                       {ciclo === 'anual' ? 'R$ 159' : 'R$ 199'}
                     </span>
-                    <span className="text-xs text-zinc-400"> /mês</span>
+                    <span className="text-xs text-[var(--md-sys-color-on-surface-variant)]"> /mês</span>
                   </div>
 
-                  <ul className="space-y-2 text-xs text-zinc-300 border-t border-zinc-800/80 pt-4">
+                  <ul className="space-y-2 text-xs text-[var(--md-sys-color-on-surface-variant)] border-t border-[var(--md-sys-color-outline-variant)] pt-4">
                     <li className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                       Elencos e categorias ilimitadas
@@ -386,12 +386,12 @@ export const PlansCheckoutModal: React.FC<PlansCheckoutModalProps> = ({
                   </ul>
                 </div>
 
-                <div className="pt-5 mt-4 border-t border-zinc-800/80">
+                <div className="pt-5 mt-4 border-t border-[var(--md-sys-color-outline-variant)]">
                   <button
                     type="button"
                     disabled={checkoutLoading}
                     onClick={() => handleStartCheckout('liga')}
-                    className="w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs transition border border-zinc-700 active:scale-95 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full py-3 rounded-xl bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-white font-bold text-xs transition border border-[var(--md-sys-color-outline)] m3-state-layer cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     Assinar Plano Liga
                   </button>

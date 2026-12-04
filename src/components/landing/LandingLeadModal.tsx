@@ -92,11 +92,11 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div 
-        className="relative w-full max-w-lg bg-zinc-950 rounded-2xl border border-zinc-800 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-lg bg-[var(--md-sys-color-surface)] rounded-2xl border border-[var(--md-sys-color-outline-variant)] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between p-6 border-b border-zinc-800/80 bg-zinc-900/60">
+        <div className="flex items-center justify-between p-6 border-b border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container)]">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               <Briefcase className="w-5 h-5" />
@@ -105,7 +105,7 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
               <h3 className="text-lg font-bold text-white font-['Cabinet_Grotesk'] leading-tight">
                 Pitch Deck & Relações com Investidores
               </h3>
-              <span className="text-xs text-zinc-400">
+              <span className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
                 Converse diretamente com os fundadores do Na Prancheta
               </span>
             </div>
@@ -113,7 +113,7 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
 
           <button
             onClick={handleReset}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+            className="p-1.5 rounded-lg text-[var(--md-sys-color-on-surface-variant)] hover:text-white hover:bg-[var(--md-sys-color-surface-container-high)] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -130,7 +130,7 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
                 <h4 className="text-xl font-bold text-white font-['Cabinet_Grotesk']">
                   Contato Enviado com Sucesso!
                 </h4>
-                <p className="text-xs sm:text-sm text-zinc-400 max-w-sm mx-auto">
+                <p className="text-xs sm:text-sm text-[var(--md-sys-color-on-surface-variant)] max-w-sm mx-auto">
                   Seus dados foram registrados com segurança em nossa base e uma conversa direta no WhatsApp foi iniciada com os fundadores.
                 </p>
               </div>
@@ -156,7 +156,7 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
 
               {/* Nome */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                <label className="block text-xs font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                   Nome Completo *
                 </label>
                 <input
@@ -165,14 +165,14 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
                   placeholder="Ex: Carlos Mendonça"
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-zinc-900 border border-zinc-700/80 rounded-lg text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3.5 py-2.5 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline)] rounded-lg text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               {/* Email & Telefone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                  <label className="block text-xs font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                     E-mail Corporativo/Pessoal *
                   </label>
                   <input
@@ -181,12 +181,12 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
                     placeholder="carlos@fundo.vc"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-zinc-900 border border-zinc-700/80 rounded-lg text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3.5 py-2.5 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline)] rounded-lg text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                  <label className="block text-xs font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                     WhatsApp com DDD *
                   </label>
                   <input
@@ -195,7 +195,7 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
                     placeholder="(11) 98888-7777"
                     value={telefone}
                     onChange={(e) => setTelefone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-zinc-900 border border-zinc-700/80 rounded-lg text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3.5 py-2.5 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline)] rounded-lg text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -203,13 +203,13 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
               {/* Perfil & Ticket */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                  <label className="block text-xs font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                     Tipo de Perfil *
                   </label>
                   <select
                     value={tipoInvestidor}
                     onChange={(e) => setTipoInvestidor(e.target.value as TipoInvestidor)}
-                    className="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-700/80 rounded-lg text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-2.5 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline)] rounded-lg text-xs text-white focus:outline-none focus:border-emerald-500"
                   >
                     <option value="fundo_vc">Fundo VC / Venture Capital</option>
                     <option value="anjo">Investidor Anjo</option>
@@ -219,13 +219,13 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                  <label className="block text-xs font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                     Ticket / Interesse Estimado
                   </label>
                   <select
                     value={ticketEstimado}
                     onChange={(e) => setTicketEstimado(e.target.value as TicketEstimado)}
-                    className="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-700/80 rounded-lg text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-2.5 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline)] rounded-lg text-xs text-white focus:outline-none focus:border-emerald-500"
                   >
                     <option value="ate_50k">Até R$ 50k</option>
                     <option value="50k_200k">R$ 50k a R$ 200k</option>
@@ -238,7 +238,7 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
 
               {/* Mensagem Opcional */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                <label className="block text-xs font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                   Mensagem Adicional (Opcional)
                 </label>
                 <textarea
@@ -246,12 +246,12 @@ export const LandingLeadModal: React.FC<LandingLeadModalProps> = ({ isOpen, onCl
                   placeholder="Gostaria de ver o cap table, detalhes do modelo de monetização..."
                   value={mensagem}
                   onChange={(e) => setMensagem(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-zinc-900 border border-zinc-700/80 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3.5 py-2 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline)] rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               {/* Notice */}
-              <div className="p-3 rounded-lg bg-zinc-900/80 border border-zinc-800 text-[11px] text-zinc-400 flex items-center gap-2">
+              <div className="p-3 rounded-lg bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] text-[11px] text-[var(--md-sys-color-on-surface-variant)] flex items-center gap-2">
                 <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Ao clicar, seus dados serão registrados e uma conversa oficial será aberta no WhatsApp dos fundadores.</span>
               </div>

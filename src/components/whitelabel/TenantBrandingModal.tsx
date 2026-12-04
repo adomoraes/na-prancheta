@@ -92,26 +92,26 @@ export const TenantBrandingModal: React.FC<TenantBrandingModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-lg bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-lg bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-3xl shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="relative p-6 bg-zinc-900/90 border-b border-zinc-800">
+        <div className="relative p-6 bg-[var(--md-sys-color-surface-container)] border-b border-[var(--md-sys-color-outline-variant)]">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white rounded-full bg-zinc-800/80 hover:bg-zinc-800 transition"
+            className="absolute top-4 right-4 p-2 text-[var(--md-sys-color-on-surface-variant)] hover:text-white rounded-full bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-high)] transition"
           >
             <X className="w-5 h-5" />
           </button>
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-emerald-400">
+            <div className="w-10 h-10 rounded-2xl bg-[var(--md-sys-color-surface-container-high)] border border-[var(--md-sys-color-outline)] flex items-center justify-center text-emerald-400">
               <Palette className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
                 Identidade Visual do Clube
               </h2>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
                 Personalize o escudo e as cores oficiais exibidas para todo o elenco.
               </p>
             </div>
@@ -119,12 +119,12 @@ export const TenantBrandingModal: React.FC<TenantBrandingModalProps> = ({
         </div>
 
         {/* Live Preview Box */}
-        <div className="p-4 bg-zinc-900/40 border-b border-zinc-800/60">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-2 block">
+        <div className="p-4 bg-[var(--md-sys-color-surface-container)] border-b border-[var(--md-sys-color-outline-variant)]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--md-sys-color-outline)] mb-2 block">
             Prévia em Tempo Real
           </span>
           <div
-            className="p-3.5 rounded-2xl border border-zinc-700/60 flex items-center justify-between gap-3 shadow-inner"
+            className="p-3.5 rounded-2xl border border-[var(--md-sys-color-outline)] flex items-center justify-between gap-3 shadow-inner"
             style={{ backgroundColor: '#09090b' }}
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -188,7 +188,7 @@ export const TenantBrandingModal: React.FC<TenantBrandingModalProps> = ({
         <form onSubmit={handleSave} className="p-6 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                 Sigla Oficial
               </label>
               <input
@@ -197,22 +197,22 @@ export const TenantBrandingModal: React.FC<TenantBrandingModalProps> = ({
                 value={sigla}
                 onChange={(e) => setSigla(e.target.value.toUpperCase())}
                 placeholder="Ex: RMT"
-                className="w-full px-3.5 py-2.5 bg-zinc-900 border border-zinc-800 focus:border-emerald-500 rounded-xl text-white text-sm outline-none transition"
+                className="w-full px-3.5 py-2.5 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] focus:border-emerald-500 rounded-xl text-white text-sm outline-none transition"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                 URL do Escudo Oficial
               </label>
               <div className="relative">
-                <ImageIcon className="absolute left-3 top-2.5 w-4 h-4 text-zinc-500" />
+                <ImageIcon className="absolute left-3 top-2.5 w-4 h-4 text-[var(--md-sys-color-outline)]" />
                 <input
                   type="url"
                   value={escudoUrl}
                   onChange={(e) => setEscudoUrl(e.target.value)}
                   placeholder="https://exemplo.com/escudo.png"
-                  className="w-full pl-9 pr-3.5 py-2.5 bg-zinc-900 border border-zinc-800 focus:border-emerald-500 rounded-xl text-white text-sm outline-none transition"
+                  className="w-full pl-9 pr-3.5 py-2.5 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] focus:border-emerald-500 rounded-xl text-white text-sm outline-none transition"
                 />
               </div>
             </div>
@@ -221,10 +221,10 @@ export const TenantBrandingModal: React.FC<TenantBrandingModalProps> = ({
           {/* Color Selectors */}
           <div className="grid grid-cols-2 gap-4 pt-2">
             <div>
-              <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                 Cor Primária
               </label>
-              <div className="flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl p-1.5">
+              <div className="flex items-center gap-2 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-xl p-1.5">
                 <input
                   type="color"
                   value={corPrimaria}
@@ -241,10 +241,10 @@ export const TenantBrandingModal: React.FC<TenantBrandingModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-1.5">
                 Cor Secundária
               </label>
-              <div className="flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl p-1.5">
+              <div className="flex items-center gap-2 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-xl p-1.5">
                 <input
                   type="color"
                   value={corSecundaria}
@@ -263,7 +263,7 @@ export const TenantBrandingModal: React.FC<TenantBrandingModalProps> = ({
 
           {/* Preset Palettes */}
           <div className="pt-2">
-            <span className="block text-[11px] font-bold text-zinc-400 uppercase tracking-wider mb-2">
+            <span className="block text-[11px] font-bold text-[var(--md-sys-color-on-surface-variant)] uppercase tracking-wider mb-2">
               Paletas Clássicas Sugeridas
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -272,7 +272,7 @@ export const TenantBrandingModal: React.FC<TenantBrandingModalProps> = ({
                   key={p.name}
                   type="button"
                   onClick={() => handleApplyPalette(p.primary, p.secondary)}
-                  className="flex items-center gap-2 p-2 rounded-xl bg-zinc-900/90 border border-zinc-800/80 hover:border-zinc-700 transition text-left group"
+                  className="flex items-center gap-2 p-2 rounded-xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] hover:border-[var(--md-sys-color-outline)] transition text-left group"
                 >
                   <div className="flex -space-x-1 shrink-0">
                     <span
@@ -284,7 +284,7 @@ export const TenantBrandingModal: React.FC<TenantBrandingModalProps> = ({
                       style={{ backgroundColor: p.secondary }}
                     />
                   </div>
-                  <span className="text-[11px] text-zinc-300 group-hover:text-white font-medium truncate">
+                  <span className="text-[11px] text-[var(--md-sys-color-on-surface-variant)] group-hover:text-white font-medium truncate">
                     {p.name}
                   </span>
                 </button>
@@ -292,19 +292,19 @@ export const TenantBrandingModal: React.FC<TenantBrandingModalProps> = ({
             </div>
           </div>
 
-          <div className="pt-4 flex items-center justify-end gap-3 border-t border-zinc-800/80">
+          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[var(--md-sys-color-outline-variant)]">
             <button
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="px-4 py-2.5 text-zinc-400 hover:text-white text-xs font-semibold transition"
+              className="px-4 py-2.5 text-[var(--md-sys-color-on-surface-variant)] hover:text-white text-xs font-semibold transition"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs rounded-xl transition shadow-lg shadow-emerald-500/20 active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs rounded-xl transition shadow-lg shadow-emerald-500/20 m3-state-layer disabled:opacity-50 cursor-pointer"
             >
               {loading ? (
                 <>

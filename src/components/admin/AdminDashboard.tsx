@@ -642,14 +642,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans pb-16">
+    <div className="min-h-screen bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] font-sans pb-16">
       {/* Top Bar Administrativa */}
-      <header className="sticky top-0 z-40 bg-zinc-900/95 backdrop-blur-md border-b border-zinc-800 px-4 py-3 shadow-md">
+      <header className="sticky top-0 z-40 bg-[var(--md-sys-color-surface-container)] backdrop-blur-md border-b border-[var(--md-sys-color-outline-variant)] px-4 py-3 shadow-md">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button
               onClick={onBackToMatch}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 border border-zinc-700 transition active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-xs font-semibold text-[var(--md-sys-color-on-surface)] border border-[var(--md-sys-color-outline)] transition m3-state-layer"
             >
               <ArrowLeft className="w-4 h-4 text-emerald-400" />
               <span>Voltar ao Jogo</span>
@@ -660,13 +660,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 <Shield className="w-4 h-4" />
               </div>
               <div>
-                <h1 className="font-extrabold text-sm sm:text-base text-zinc-100 tracking-tight flex items-center gap-2">
+                <h1 className="font-extrabold text-sm sm:text-base text-[var(--md-sys-color-on-surface)] tracking-tight flex items-center gap-2">
                   Painel ROOT
                   <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
                     Master Backoffice
                   </span>
                 </h1>
-                <p className="text-[11px] text-zinc-400">Gestão global de cadastros, acessos e finanças</p>
+                <p className="text-[11px] text-[var(--md-sys-color-on-surface-variant)]">Gestão global de cadastros, acessos e finanças</p>
               </div>
             </div>
           </div>
@@ -676,7 +676,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               href={api.getDocsUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/40 hover:bg-emerald-900/50 text-xs font-semibold text-emerald-300 border border-emerald-500/40 transition shadow-sm hover:border-emerald-400/80 active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/40 hover:bg-emerald-900/50 text-xs font-semibold text-emerald-300 border border-emerald-500/40 transition shadow-sm hover:border-emerald-400/80 m3-state-layer"
               title="Abrir documentação interativa da API REST (Swagger / Elements)"
             >
               <FileCode2 className="w-3.5 h-3.5 text-emerald-400" />
@@ -687,10 +687,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
             <button
               onClick={() => loadData()}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-300 border border-zinc-700 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-xs font-medium text-[var(--md-sys-color-on-surface-variant)] border border-[var(--md-sys-color-outline)] transition"
               title="Atualizar dados"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-emerald-400' : 'text-zinc-400'}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-emerald-400' : 'text-[var(--md-sys-color-on-surface-variant)]'}`} />
               <span>Sincronizar</span>
             </button>
           </div>
@@ -720,7 +720,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
       {/* Conteúdo Principal */}
       <main className="max-w-6xl mx-auto px-4 mt-6">
         {/* Barra de Abas */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-2 border-b border-zinc-800 text-xs font-semibold scrollbar-none">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-2 border-b border-[var(--md-sys-color-outline-variant)] text-xs font-semibold scrollbar-none">
           {[
             { id: 'users', label: 'Usuários & Perfis', icon: KeyRound, count: users.length },
             { id: 'times', label: 'Clubes & Whitelabel', icon: Shield, count: timesList.length },
@@ -740,16 +740,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 onClick={() => setActiveTab(tab.id as AdminTab)}
                 className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl transition whitespace-nowrap ${
                   isActive
-                    ? 'bg-zinc-800 text-emerald-400 border border-zinc-700 shadow-sm font-bold'
-                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900'
+                    ? 'bg-[var(--md-sys-color-surface-container-high)] text-emerald-400 border border-[var(--md-sys-color-outline)] shadow-sm font-bold'
+                    : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)] hover:bg-[var(--md-sys-color-surface-container)]'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-emerald-400' : 'text-zinc-500'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-emerald-400' : 'text-[var(--md-sys-color-outline)]'}`} />
                 <span>{tab.label}</span>
                 {tab.count !== undefined && (
                   <span
                     className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                      isActive ? 'bg-emerald-500/20 text-emerald-300' : 'bg-zinc-800 text-zinc-500'
+                      isActive ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-outline)]'
                     }`}
                   >
                     {tab.count}
@@ -765,15 +765,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
         {/* ========================================================= */}
         {activeTab === 'users' && (
           <div className="mt-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--md-sys-color-surface-container)] p-3.5 rounded-2xl border border-[var(--md-sys-color-outline-variant)]">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[var(--md-sys-color-outline)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Buscar por nome, e-mail ou perfil..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-3 py-2 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl pl-9 pr-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition"
                 />
               </div>
               <button
@@ -789,10 +789,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               </button>
             </div>
 
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
+            <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs text-zinc-300">
-                  <thead className="bg-zinc-950/80 text-zinc-400 font-semibold border-b border-zinc-800">
+                <table className="w-full text-left text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                  <thead className="bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface-variant)] font-semibold border-b border-[var(--md-sys-color-outline-variant)]">
                     <tr>
                       <th className="py-3 px-4">Usuário</th>
                       <th className="py-3 px-4">Contato</th>
@@ -801,7 +801,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       <th className="py-3 px-4 text-right">Ações</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-800/60">
+                  <tbody className="divide-y divide-[var(--md-sys-color-outline-variant)]">
                     {users
                       .filter(
                         (u) =>
@@ -810,14 +810,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           u.role.toLowerCase().includes(searchQuery.toLowerCase())
                       )
                       .map((u) => (
-                        <tr key={u.id} className="hover:bg-zinc-800/30 transition">
+                        <tr key={u.id} className="hover:bg-[var(--md-sys-color-surface-container-high)] transition">
                           <td className="py-3 px-4">
-                            <div className="font-bold text-zinc-100">{u.name}</div>
-                            <div className="text-[11px] text-zinc-500">ID: {u.id.substring(0, 8)}...</div>
+                            <div className="font-bold text-[var(--md-sys-color-on-surface)]">{u.name}</div>
+                            <div className="text-[11px] text-[var(--md-sys-color-outline)]">ID: {u.id.substring(0, 8)}...</div>
                           </td>
-                          <td className="py-3 px-4 text-zinc-400">
+                          <td className="py-3 px-4 text-[var(--md-sys-color-on-surface-variant)]">
                             <div>{u.email || '—'}</div>
-                            <div className="text-[11px] text-zinc-500">{u.phone || '—'}</div>
+                            <div className="text-[11px] text-[var(--md-sys-color-outline)]">{u.phone || '—'}</div>
                           </td>
                           <td className="py-3 px-4">
                             <span
@@ -838,7 +838,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                               {u.role.toUpperCase()}
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-zinc-400">
+                          <td className="py-3 px-4 text-[var(--md-sys-color-on-surface-variant)]">
                             {u.atleta ? (
                               <span className="text-emerald-400 font-medium">
                                 {u.atleta.nome} {u.atleta.apelido ? `(${u.atleta.apelido})` : ''}
@@ -855,7 +855,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                                   setNewPassword('');
                                   setModalPasswordOpen(true);
                                 }}
-                                className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-amber-400 transition"
+                                className="p-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-amber-400 transition"
                                 title="Redefinir Senha"
                               >
                                 <Lock className="w-3.5 h-3.5" />
@@ -872,7 +872,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                                   });
                                   setModalUserOpen(true);
                                 }}
-                                className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-emerald-400 transition"
+                                className="p-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-emerald-400 transition"
                                 title="Editar"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -880,7 +880,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                               {u.role !== 'root' && (
                                 <button
                                   onClick={() => handleDeleteUser(u)}
-                                  className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-red-400 transition"
+                                  className="p-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-red-400 transition"
                                   title="Excluir"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -902,15 +902,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
         {/* ========================================================= */}
         {activeTab === 'atletas' && (
           <div className="mt-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--md-sys-color-surface-container)] p-3.5 rounded-2xl border border-[var(--md-sys-color-outline-variant)]">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[var(--md-sys-color-outline)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Buscar atleta por nome, apelido, número ou posição..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-3 py-2 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl pl-9 pr-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition"
                 />
               </div>
               <button
@@ -934,10 +934,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               </button>
             </div>
 
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
+            <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs text-zinc-300">
-                  <thead className="bg-zinc-950/80 text-zinc-400 font-semibold border-b border-zinc-800">
+                <table className="w-full text-left text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                  <thead className="bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface-variant)] font-semibold border-b border-[var(--md-sys-color-outline-variant)]">
                     <tr>
                       <th className="py-3 px-4">Camisa</th>
                       <th className="py-3 px-4">Atleta</th>
@@ -948,7 +948,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       <th className="py-3 px-4 text-right">Ações</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-800/60">
+                  <tbody className="divide-y divide-[var(--md-sys-color-outline-variant)]">
                     {atletas
                       .filter(
                         (a) =>
@@ -959,35 +959,35 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       .map((a) => (
                         <tr
                           key={a.id}
-                          className={`hover:bg-zinc-800/30 transition ${!a.ativo ? 'opacity-60 bg-zinc-950/40' : ''}`}
+                          className={`hover:bg-[var(--md-sys-color-surface-container-high)] transition ${!a.ativo ? 'opacity-60 bg-[var(--md-sys-color-surface)]' : ''}`}
                         >
                           <td className="py-3 px-4">
-                            <span className="w-7 h-7 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center font-extrabold text-xs text-emerald-400">
+                            <span className="w-7 h-7 rounded-lg bg-[var(--md-sys-color-surface-container-high)] border border-[var(--md-sys-color-outline)] flex items-center justify-center font-extrabold text-xs text-emerald-400">
                               {a.numero_camisa !== null && a.numero_camisa !== undefined ? a.numero_camisa : '—'}
                             </span>
                           </td>
                           <td className="py-3 px-4">
-                            <div className="font-bold text-zinc-100">{a.nome}</div>
-                            {a.apelido && <div className="text-[11px] text-zinc-400 font-medium">"{a.apelido}"</div>}
+                            <div className="font-bold text-[var(--md-sys-color-on-surface)]">{a.nome}</div>
+                            {a.apelido && <div className="text-[11px] text-[var(--md-sys-color-on-surface-variant)] font-medium">"{a.apelido}"</div>}
                           </td>
                           <td className="py-3 px-4">
-                            <span className="text-zinc-200 font-semibold">{a.posicao_principal}</span>
+                            <span className="text-[var(--md-sys-color-on-surface)] font-semibold">{a.posicao_principal}</span>
                             {a.posicao_secundaria && (
-                              <span className="text-[10px] text-zinc-500 ml-1">({a.posicao_secundaria})</span>
+                              <span className="text-[10px] text-[var(--md-sys-color-outline)] ml-1">({a.posicao_secundaria})</span>
                             )}
                           </td>
                           <td className="py-3 px-4">
-                            <span className="px-2 py-1 rounded-lg bg-zinc-800/80 border border-zinc-700/60 font-semibold text-xs text-zinc-300">
+                            <span className="px-2 py-1 rounded-lg bg-[var(--md-sys-color-surface-container-high)] border border-[var(--md-sys-color-outline)] font-semibold text-xs text-[var(--md-sys-color-on-surface-variant)]">
                               {a.numero_calcado ? a.numero_calcado : '—'}
                             </span>
                           </td>
-                          <td className="py-3 px-4 capitalize text-zinc-400">{a.tipo_vinculo || 'mensalista'}</td>
+                          <td className="py-3 px-4 capitalize text-[var(--md-sys-color-on-surface-variant)]">{a.tipo_vinculo || 'mensalista'}</td>
                           <td className="py-3 px-4">
                             <span
                               className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                                 a.ativo
                                   ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                                  : 'bg-zinc-800 text-zinc-400 border-zinc-700'
+                                  : 'bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface-variant)] border-[var(--md-sys-color-outline)]'
                               }`}
                             >
                               {a.ativo ? 'ATIVO' : 'INATIVO'}
@@ -1009,7 +1009,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                                   });
                                   setModalAtletaOpen(true);
                                 }}
-                                className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-emerald-400 transition"
+                                className="p-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-emerald-400 transition"
                                 title="Editar Atleta"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -1018,7 +1018,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                                 onClick={() => handleToggleAtletaStatus(a)}
                                 className={`p-1.5 rounded-lg transition ${
                                   a.ativo
-                                    ? 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-red-400'
+                                    ? 'bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-red-400'
                                     : 'bg-emerald-950/60 text-emerald-400 hover:bg-emerald-900/60'
                                 }`}
                                 title={a.ativo ? 'Desativar Atleta (Soft Delete)' : 'Reativar Atleta'}
@@ -1041,8 +1041,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
         {/* ========================================================= */}
         {activeTab === 'partidas' && (
           <div className="mt-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-800">
-              <h2 className="text-xs font-bold text-zinc-300">Agenda Geral de Partidas Cadastradas</h2>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--md-sys-color-surface-container)] p-3.5 rounded-2xl border border-[var(--md-sys-color-outline-variant)]">
+              <h2 className="text-xs font-bold text-[var(--md-sys-color-on-surface-variant)]">Agenda Geral de Partidas Cadastradas</h2>
               <button
                 onClick={() => setModalPartidaOpen(true)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm"
@@ -1056,7 +1056,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               {partidas.map((p) => (
                 <div
                   key={p.id}
-                  className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between shadow-sm"
+                  className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl p-4 flex flex-col justify-between shadow-sm"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
@@ -1066,7 +1066,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       <select
                         value={p.status}
                         onChange={(e) => handleChangePartidaStatus(p.id, e.target.value)}
-                        className="bg-zinc-950 border border-zinc-800 text-[11px] font-bold rounded-lg px-2 py-1 text-zinc-300 focus:outline-none focus:border-emerald-500"
+                        className="bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] text-[11px] font-bold rounded-lg px-2 py-1 text-[var(--md-sys-color-on-surface-variant)] focus:outline-none focus:border-emerald-500"
                       >
                         <option value="agendada">Agendada</option>
                         <option value="em_andamento">Em Andamento</option>
@@ -1075,24 +1075,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       </select>
                     </div>
 
-                    <h3 className="font-extrabold text-base text-zinc-100">vs {p.adversario}</h3>
-                    <p className="text-xs text-zinc-400 mt-1">{p.local_nome}</p>
-                    {p.local_endereco && <p className="text-[11px] text-zinc-500 truncate">{p.local_endereco}</p>}
+                    <h3 className="font-extrabold text-base text-[var(--md-sys-color-on-surface)]">vs {p.adversario}</h3>
+                    <p className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1">{p.local_nome}</p>
+                    {p.local_endereco && <p className="text-[11px] text-[var(--md-sys-color-outline)] truncate">{p.local_endereco}</p>}
 
-                    <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[10px] bg-zinc-950/60 p-2 rounded-xl border border-zinc-800/80">
+                    <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[10px] bg-[var(--md-sys-color-surface)] p-2 rounded-xl border border-[var(--md-sys-color-outline-variant)]">
                       <div>
-                        <span className="text-zinc-500 block">Teto</span>
-                        <span className="font-bold text-zinc-300">{p.limite_confirmados || 14} atletas</span>
+                        <span className="text-[var(--md-sys-color-outline)] block">Teto</span>
+                        <span className="font-bold text-[var(--md-sys-color-on-surface-variant)]">{p.limite_confirmados || 14} atletas</span>
                       </div>
                       <div>
-                        <span className="text-zinc-500 block">Cota PIX</span>
-                        <span className="font-bold text-zinc-300">
+                        <span className="text-[var(--md-sys-color-outline)] block">Cota PIX</span>
+                        <span className="font-bold text-[var(--md-sys-color-on-surface-variant)]">
                           R$ {((p.valor_cota_centavos || 2500) / 100).toFixed(2)}
                         </span>
                       </div>
                       <div>
-                        <span className="text-zinc-500 block">Meta Campo</span>
-                        <span className="font-bold text-zinc-300">
+                        <span className="text-[var(--md-sys-color-outline)] block">Meta Campo</span>
+                        <span className="font-bold text-[var(--md-sys-color-on-surface-variant)]">
                           R$ {((p.meta_arrecadacao_centavos || 35000) / 100).toFixed(2)}
                         </span>
                       </div>
@@ -1109,16 +1109,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
         {/* ========================================================= */}
         {activeTab === 'locais' && (
           <div className="mt-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--md-sys-color-surface-container)] p-3.5 rounded-2xl border border-[var(--md-sys-color-outline-variant)]">
               <div className="flex items-center gap-2.5 flex-1 max-w-md">
                 <div className="relative w-full">
-                  <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[var(--md-sys-color-outline)] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Buscar local por nome, bairro ou endereço..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl pl-9 pr-3 py-1.5 text-xs text-[var(--md-sys-color-on-surface)] placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -1151,8 +1151,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 .map((loc) => (
                   <div
                     key={loc.id}
-                    className={`bg-zinc-900 border rounded-2xl p-4 flex flex-col justify-between shadow-sm transition ${
-                      loc.ativo ? 'border-zinc-800 hover:border-zinc-700' : 'border-red-900/30 opacity-70 bg-zinc-950'
+                    className={`bg-[var(--md-sys-color-surface-container)] border rounded-2xl p-4 flex flex-col justify-between shadow-sm transition ${
+                      loc.ativo ? 'border-[var(--md-sys-color-outline-variant)] hover:border-[var(--md-sys-color-outline)]' : 'border-red-900/30 opacity-70 bg-[var(--md-sys-color-surface)]'
                     }`}
                   >
                     <div>
@@ -1164,20 +1164,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                             loc.ativo
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                              : 'bg-zinc-800 text-zinc-400 border-zinc-700'
+                              : 'bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface-variant)] border-[var(--md-sys-color-outline)]'
                           }`}
                         >
                           {loc.ativo ? 'ATIVO' : 'DESATIVADO'}
                         </span>
                       </div>
 
-                      <h3 className="font-bold text-sm text-zinc-100 flex items-center gap-1.5">
+                      <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] flex items-center gap-1.5">
                         <MapPin className="w-4 h-4 text-emerald-400 shrink-0" />
                         <span>{loc.nome}</span>
                       </h3>
 
                       {loc.endereco && (
-                        <p className="text-xs text-zinc-400 mt-1 pl-5.5 leading-relaxed">
+                        <p className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1 pl-5.5 leading-relaxed">
                           {loc.endereco}
                         </p>
                       )}
@@ -1195,14 +1195,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       )}
 
                       {loc.observacoes && (
-                        <p className="text-[11px] text-zinc-500 mt-2 bg-zinc-950/60 p-2 rounded-lg border border-zinc-800/80 italic">
+                        <p className="text-[11px] text-[var(--md-sys-color-outline)] mt-2 bg-[var(--md-sys-color-surface)] p-2 rounded-lg border border-[var(--md-sys-color-outline-variant)] italic">
                           "{loc.observacoes}"
                         </p>
                       )}
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between">
-                      <span className="text-[11px] text-zinc-500">
+                    <div className="mt-4 pt-3 border-t border-[var(--md-sys-color-outline-variant)] flex items-center justify-between">
+                      <span className="text-[11px] text-[var(--md-sys-color-outline)]">
                         {loc.partidas_count !== undefined
                           ? `${loc.partidas_count} partida(s) vinculada(s)`
                           : 'Pronto para agendamento'}
@@ -1220,7 +1220,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                             });
                             setModalLocalOpen(true);
                           }}
-                          className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-emerald-400 transition"
+                          className="p-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-emerald-400 transition"
                           title="Editar Local"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -1229,7 +1229,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           onClick={() => handleToggleLocalStatus(loc)}
                           className={`p-1.5 rounded-lg transition ${
                             loc.ativo
-                              ? 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-red-400'
+                              ? 'bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-red-400'
                               : 'bg-emerald-950/60 text-emerald-400 hover:bg-emerald-900/60'
                           }`}
                           title={loc.ativo ? 'Desativar Local' : 'Reativar Local'}
@@ -1243,7 +1243,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
             </div>
 
             {locais.length === 0 && (
-              <div className="text-center py-12 bg-zinc-900/30 rounded-2xl border border-zinc-800 text-zinc-500">
+              <div className="text-center py-12 bg-[var(--md-sys-color-surface-container)] rounded-2xl border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-outline)]">
                 <MapPin className="w-8 h-8 mx-auto mb-2 text-zinc-600" />
                 <p className="text-xs font-semibold">Nenhum local ou campo cadastrado ainda.</p>
                 <p className="text-[11px] mt-1 text-zinc-600">
@@ -1259,16 +1259,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
         {/* ========================================================= */}
         {activeTab === 'adversarios' && (
           <div className="mt-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--md-sys-color-surface-container)] p-3.5 rounded-2xl border border-[var(--md-sys-color-outline-variant)]">
               <div className="flex items-center gap-2.5 flex-1 max-w-md">
                 <div className="relative w-full">
-                  <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[var(--md-sys-color-outline)] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Buscar por nome do adversário, responsável ou uniforme..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl pl-9 pr-3 py-1.5 text-xs text-[var(--md-sys-color-on-surface)] placeholder-zinc-500 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -1303,8 +1303,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 .map((adv) => (
                   <div
                     key={adv.id}
-                    className={`bg-zinc-900 border rounded-2xl p-4 flex flex-col justify-between shadow-sm transition ${
-                      adv.ativo ? 'border-zinc-800 hover:border-zinc-700' : 'border-red-900/30 opacity-70 bg-zinc-950'
+                    className={`bg-[var(--md-sys-color-surface-container)] border rounded-2xl p-4 flex flex-col justify-between shadow-sm transition ${
+                      adv.ativo ? 'border-[var(--md-sys-color-outline-variant)] hover:border-[var(--md-sys-color-outline)]' : 'border-red-900/30 opacity-70 bg-[var(--md-sys-color-surface)]'
                     }`}
                   >
                     <div>
@@ -1314,7 +1314,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                             Uniforme: {adv.cor_uniforme_principal}
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface-variant)] border border-[var(--md-sys-color-outline)]">
                             Uniforme não inf.
                           </span>
                         )}
@@ -1322,7 +1322,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                             adv.ativo
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                              : 'bg-zinc-800 text-zinc-400 border-zinc-700'
+                              : 'bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface-variant)] border-[var(--md-sys-color-outline)]'
                           }`}
                         >
                           {adv.ativo ? 'ATIVO' : 'DESATIVADO'}
@@ -1334,44 +1334,44 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           <img
                             src={adv.escudo_url}
                             alt={`Escudo ${adv.nome}`}
-                            className="w-10 h-10 rounded-full object-cover border border-zinc-700 bg-zinc-800 shrink-0"
+                            className="w-10 h-10 rounded-full object-cover border border-[var(--md-sys-color-outline)] bg-[var(--md-sys-color-surface-container-high)] shrink-0"
                             onError={(e) => {
                               (e.target as HTMLElement).style.display = 'none';
                             }}
                           />
                         ) : (
-                          <div className="w-10 h-10 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-400 shrink-0">
+                          <div className="w-10 h-10 rounded-full bg-[var(--md-sys-color-surface-container-high)] border border-[var(--md-sys-color-outline)] flex items-center justify-center text-[var(--md-sys-color-on-surface-variant)] shrink-0">
                             <Swords className="w-5 h-5 text-emerald-400" />
                           </div>
                         )}
                         <div>
-                          <h3 className="font-bold text-sm text-zinc-100 leading-tight">
+                          <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] leading-tight">
                             {adv.nome}
                           </h3>
                           {adv.responsavel_nome && (
-                            <p className="text-xs text-zinc-400 mt-0.5">
-                              Resp: <span className="text-zinc-300 font-medium">{adv.responsavel_nome}</span>
+                            <p className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-0.5">
+                              Resp: <span className="text-[var(--md-sys-color-on-surface-variant)] font-medium">{adv.responsavel_nome}</span>
                             </p>
                           )}
                         </div>
                       </div>
 
                       {adv.responsavel_telefone && (
-                        <div className="flex items-center gap-1.5 text-xs text-zinc-400 mt-2.5 pl-1">
-                          <Phone className="w-3.5 h-3.5 text-zinc-500" />
+                        <div className="flex items-center gap-1.5 text-xs text-[var(--md-sys-color-on-surface-variant)] mt-2.5 pl-1">
+                          <Phone className="w-3.5 h-3.5 text-[var(--md-sys-color-outline)]" />
                           <span>{adv.responsavel_telefone}</span>
                         </div>
                       )}
 
                       {adv.observacoes && (
-                        <p className="text-[11px] text-zinc-500 mt-2.5 bg-zinc-950/60 p-2 rounded-lg border border-zinc-800/80 italic">
+                        <p className="text-[11px] text-[var(--md-sys-color-outline)] mt-2.5 bg-[var(--md-sys-color-surface)] p-2 rounded-lg border border-[var(--md-sys-color-outline-variant)] italic">
                           "{adv.observacoes}"
                         </p>
                       )}
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between">
-                      <span className="text-[11px] text-zinc-500">
+                    <div className="mt-4 pt-3 border-t border-[var(--md-sys-color-outline-variant)] flex items-center justify-between">
+                      <span className="text-[11px] text-[var(--md-sys-color-outline)]">
                         {adv.partidas_count !== undefined
                           ? `${adv.partidas_count} partida(s) vinculada(s)`
                           : 'Pronto para agendamento'}
@@ -1390,7 +1390,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                             });
                             setModalAdversarioOpen(true);
                           }}
-                          className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-emerald-400 transition"
+                          className="p-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-emerald-400 transition"
                           title="Editar Adversário"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -1399,7 +1399,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           onClick={() => handleToggleAdversarioStatus(adv)}
                           className={`p-1.5 rounded-lg transition ${
                             adv.ativo
-                              ? 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-red-400'
+                              ? 'bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-red-400'
                               : 'bg-emerald-950/60 text-emerald-400 hover:bg-emerald-900/60'
                           }`}
                           title={adv.ativo ? 'Desativar Adversário' : 'Reativar Adversário'}
@@ -1413,7 +1413,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
             </div>
 
             {adversarios.length === 0 && (
-              <div className="text-center py-12 bg-zinc-900/30 rounded-2xl border border-zinc-800 text-zinc-500">
+              <div className="text-center py-12 bg-[var(--md-sys-color-surface-container)] rounded-2xl border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-outline)]">
                 <Swords className="w-8 h-8 mx-auto mb-2 text-zinc-600" />
                 <p className="text-xs font-semibold">Nenhum adversário cadastrado ainda.</p>
                 <p className="text-[11px] mt-1 text-zinc-600">
@@ -1431,35 +1431,35 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
           <div className="mt-6 space-y-4">
             {/* Cards de Métricas */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
-                <span className="text-[11px] font-semibold text-zinc-400">Saldo Atual Consolidado</span>
+              <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl p-4">
+                <span className="text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)]">Saldo Atual Consolidado</span>
                 <div className="text-2xl font-black text-emerald-400 mt-1">
                   R$ {caixaData?.saldo_formatado || '0,00'}
                 </div>
               </div>
-              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+              <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-zinc-400">Total de Entradas</span>
+                  <span className="text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)]">Total de Entradas</span>
                   <TrendingUp className="w-4 h-4 text-emerald-400" />
                 </div>
-                <div className="text-xl font-bold text-zinc-100 mt-1">
+                <div className="text-xl font-bold text-[var(--md-sys-color-on-surface)] mt-1">
                   R$ {(((caixaData?.total_entradas_centavos || 0) / 100)).toFixed(2)}
                 </div>
               </div>
-              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+              <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-zinc-400">Total de Saídas</span>
+                  <span className="text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)]">Total de Saídas</span>
                   <TrendingDown className="w-4 h-4 text-rose-400" />
                 </div>
-                <div className="text-xl font-bold text-zinc-100 mt-1">
+                <div className="text-xl font-bold text-[var(--md-sys-color-on-surface)] mt-1">
                   R$ {(((caixaData?.total_saidas_centavos || 0) / 100)).toFixed(2)}
                 </div>
               </div>
             </div>
 
             {/* Extrato & Ação */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-800">
-              <h3 className="text-xs font-bold text-zinc-300">Extrato de Movimentações do Clube</h3>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--md-sys-color-surface-container)] p-3.5 rounded-2xl border border-[var(--md-sys-color-outline-variant)]">
+              <h3 className="text-xs font-bold text-[var(--md-sys-color-on-surface-variant)]">Extrato de Movimentações do Clube</h3>
               <button
                 onClick={() => setModalCaixaOpen(true)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm"
@@ -1469,10 +1469,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               </button>
             </div>
 
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
+            <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs text-zinc-300">
-                  <thead className="bg-zinc-950/80 text-zinc-400 font-semibold border-b border-zinc-800">
+                <table className="w-full text-left text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                  <thead className="bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface-variant)] font-semibold border-b border-[var(--md-sys-color-outline-variant)]">
                     <tr>
                       <th className="py-3 px-4">Tipo</th>
                       <th className="py-3 px-4">Descrição</th>
@@ -1481,9 +1481,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       <th className="py-3 px-4 text-right">Valor</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-800/60">
+                  <tbody className="divide-y divide-[var(--md-sys-color-outline-variant)]">
                     {(caixaData?.movimentacoes || []).map((mov) => (
-                      <tr key={mov.id} className="hover:bg-zinc-800/30 transition">
+                      <tr key={mov.id} className="hover:bg-[var(--md-sys-color-surface-container-high)] transition">
                         <td className="py-3 px-4">
                           <span
                             className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
@@ -1495,11 +1495,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                             {mov.tipo.toUpperCase()}
                           </span>
                         </td>
-                        <td className="py-3 px-4 font-semibold text-zinc-200">{mov.descricao}</td>
-                        <td className="py-3 px-4 text-zinc-500">
+                        <td className="py-3 px-4 font-semibold text-[var(--md-sys-color-on-surface)]">{mov.descricao}</td>
+                        <td className="py-3 px-4 text-[var(--md-sys-color-outline)]">
                           {mov.data_movimentacao ? new Date(mov.data_movimentacao).toLocaleDateString('pt-BR') : '—'}
                         </td>
-                        <td className="py-3 px-4 text-zinc-400">{mov.responsavel || 'Sistema'}</td>
+                        <td className="py-3 px-4 text-[var(--md-sys-color-on-surface-variant)]">{mov.responsavel || 'Sistema'}</td>
                         <td
                           className={`py-3 px-4 text-right font-bold ${
                             mov.tipo === 'entrada' ? 'text-emerald-400' : 'text-rose-400'
@@ -1521,9 +1521,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
         {/* ========================================================= */}
         {activeTab === 'patrimonio' && (
           <div className="mt-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--md-sys-color-surface-container)] p-3.5 rounded-2xl border border-[var(--md-sys-color-outline-variant)]">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold text-zinc-300 mr-2">Filtrar por:</span>
+                <span className="text-xs font-bold text-[var(--md-sys-color-on-surface-variant)] mr-2">Filtrar por:</span>
                 {[
                   { id: 'todos', label: 'Todos', count: patrimonio.length },
                   {
@@ -1560,7 +1560,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                     className={`px-3 py-1 rounded-xl text-xs font-semibold transition border ${
                       patrimonioCategoriaFilter === f.id
                         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                        : 'bg-zinc-800 text-zinc-400 border-zinc-700/60 hover:text-zinc-200'
+                        : 'bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface-variant)] border-[var(--md-sys-color-outline)] hover:text-[var(--md-sys-color-on-surface)]'
                     }`}
                   >
                     {f.label} <span className="opacity-70 text-[10px]">({f.count})</span>
@@ -1621,12 +1621,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   return (
                     <div
                       key={item.id}
-                      className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:border-zinc-700 transition"
+                      className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:border-[var(--md-sys-color-outline)] transition"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-2">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-[10px] uppercase font-bold text-zinc-400 bg-zinc-800 px-2 py-0.5 rounded-md">
+                            <span className="text-[10px] uppercase font-bold text-[var(--md-sys-color-on-surface-variant)] bg-[var(--md-sys-color-surface-container-high)] px-2 py-0.5 rounded-md">
                               {item.categoria}
                             </span>
                             {isUniforme && item.tipo_uniforme && (
@@ -1649,7 +1649,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           </span>
                         </div>
 
-                        <h3 className="font-bold text-sm text-zinc-100 flex items-center justify-between">
+                        <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] flex items-center justify-between">
                           <span>{item.nome}</span>
                           {isUniforme && item.numero && (
                             <span className="text-xs font-black px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
@@ -1662,17 +1662,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                         {isUniforme && (
                           <div className="flex items-center gap-1.5 mt-2 flex-wrap">
                             {item.tamanho && (
-                              <span className="text-[10px] font-semibold bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-md border border-zinc-700">
+                              <span className="text-[10px] font-semibold bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface-variant)] px-2 py-0.5 rounded-md border border-[var(--md-sys-color-outline)]">
                                 Tam: {item.tamanho}
                               </span>
                             )}
                             {item.cor && (
-                              <span className="text-[10px] font-semibold bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-md border border-zinc-700">
+                              <span className="text-[10px] font-semibold bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface-variant)] px-2 py-0.5 rounded-md border border-[var(--md-sys-color-outline)]">
                                 Cor: {item.cor}
                               </span>
                             )}
                             {item.observacoes && (
-                              <span className="text-[10px] font-medium bg-zinc-950 text-zinc-400 px-2 py-0.5 rounded-md border border-zinc-800 italic">
+                              <span className="text-[10px] font-medium bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface-variant)] px-2 py-0.5 rounded-md border border-[var(--md-sys-color-outline-variant)] italic">
                                 {item.observacoes}
                               </span>
                             )}
@@ -1680,18 +1680,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                         )}
 
                         {!isUniforme && item.observacoes && (
-                          <p className="text-[11px] text-zinc-500 mt-2 italic bg-zinc-950/60 p-2 rounded-lg border border-zinc-800/80">
+                          <p className="text-[11px] text-[var(--md-sys-color-outline)] mt-2 italic bg-[var(--md-sys-color-surface)] p-2 rounded-lg border border-[var(--md-sys-color-outline-variant)]">
                             "{item.observacoes}"
                           </p>
                         )}
 
                         <p className="text-2xl font-black text-emerald-400 mt-3">
                           {item.quantidade_total}{' '}
-                          <span className="text-xs font-normal text-zinc-500">unidades no clube</span>
+                          <span className="text-xs font-normal text-[var(--md-sys-color-outline)]">unidades no clube</span>
                         </p>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-end gap-2">
+                      <div className="mt-4 pt-3 border-t border-[var(--md-sys-color-outline-variant)] flex items-center justify-end gap-2">
                         <button
                           onClick={() => {
                             setEditingPatrimonio(item);
@@ -1708,14 +1708,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                             });
                             setModalPatrimonioOpen(true);
                           }}
-                          className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-emerald-400 transition"
+                          className="p-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-emerald-400 transition"
                           title="Editar"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDeletePatrimonio(item)}
-                          className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-red-400 transition"
+                          className="p-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-red-400 transition"
                           title="Excluir"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1734,14 +1734,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
         {activeTab === 'scouts' && (
           <div className="mt-6 space-y-4">
             {/* Barra de Controle de Scout */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-900/60 p-3.5 rounded-2xl border border-zinc-800">
-              <div className="flex items-center gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--md-sys-color-surface-container)] p-3.5 rounded-2xl border border-[var(--md-sys-color-outline-variant)]">
+              <div className="flex items-center gap-1.5 bg-[var(--md-sys-color-surface)] p-1 rounded-xl border border-[var(--md-sys-color-outline-variant)]">
                 <button
                   onClick={() => setScoutViewMode('partida')}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                     scoutViewMode === 'partida'
                       ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                      : 'text-zinc-400 hover:text-zinc-200'
+                      : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]'
                   }`}
                 >
                   <Activity className="w-3.5 h-3.5" />
@@ -1752,7 +1752,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                     scoutViewMode === 'leaderboard'
                       ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                      : 'text-zinc-400 hover:text-zinc-200'
+                      : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]'
                   }`}
                 >
                   <Trophy className="w-3.5 h-3.5" />
@@ -1762,13 +1762,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
               <div className="flex items-center gap-2">
                 <div className="relative flex-1 sm:w-64">
-                  <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[var(--md-sys-color-outline)] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Filtrar atletas..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl pl-9 pr-3 py-1.5 text-xs text-[var(--md-sys-color-on-surface)] placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition"
                   />
                 </div>
                 <button
@@ -1799,15 +1799,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
             {scoutViewMode === 'partida' && (
               <div className="space-y-4">
                 {/* Seletor de Partida */}
-                <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex-1">
-                    <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                       Selecione a Partida para Lançar ou Auditar Súmula
                     </label>
                     <select
                       value={selectedScoutPartidaId}
                       onChange={(e) => setSelectedScoutPartidaId(e.target.value)}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500 font-medium"
+                      className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500 font-medium"
                     >
                       {partidas.map((p) => (
                         <option key={p.id} value={p.id}>
@@ -1828,16 +1828,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
                     return (
                       <div className="flex items-center gap-3 flex-wrap">
-                        <div className="px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-center">
-                          <p className="text-[10px] text-zinc-500 font-semibold">GOLS</p>
+                        <div className="px-3 py-1.5 rounded-xl bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] text-center">
+                          <p className="text-[10px] text-[var(--md-sys-color-outline)] font-semibold">GOLS</p>
                           <p className="text-sm font-black text-emerald-400">{totalGols}</p>
                         </div>
-                        <div className="px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-center">
-                          <p className="text-[10px] text-zinc-500 font-semibold">ASSISTS</p>
+                        <div className="px-3 py-1.5 rounded-xl bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] text-center">
+                          <p className="text-[10px] text-[var(--md-sys-color-outline)] font-semibold">ASSISTS</p>
                           <p className="text-sm font-black text-blue-400">{totalAssists}</p>
                         </div>
-                        <div className="px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-center">
-                          <p className="text-[10px] text-zinc-500 font-semibold">CARTÕES</p>
+                        <div className="px-3 py-1.5 rounded-xl bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] text-center">
+                          <p className="text-[10px] text-[var(--md-sys-color-outline)] font-semibold">CARTÕES</p>
                           <p className="text-sm font-black text-amber-400">
                             {totalAmarelos} <span className="text-red-400">/ {totalVermelhos}</span>
                           </p>
@@ -1870,10 +1870,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
                   if (scoutsDaPartida.length === 0) {
                     return (
-                      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 text-center">
+                      <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl p-8 text-center">
                         <Award className="w-8 h-8 text-zinc-600 mx-auto mb-2" />
-                        <h4 className="text-sm font-bold text-zinc-300">Nenhum scout lançado para esta partida</h4>
-                        <p className="text-xs text-zinc-500 mt-1 max-w-sm mx-auto">
+                        <h4 className="text-sm font-bold text-[var(--md-sys-color-on-surface-variant)]">Nenhum scout lançado para esta partida</h4>
+                        <p className="text-xs text-[var(--md-sys-color-outline)] mt-1 max-w-sm mx-auto">
                           Comece lançando os números individuais dos atletas que jogaram este confronto.
                         </p>
                         <button
@@ -1906,27 +1906,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       {scoutsDaPartida.map((s) => (
                         <div
                           key={s.id}
-                          className={`bg-zinc-900 border rounded-2xl p-4 transition shadow-sm flex flex-col justify-between ${
+                          className={`bg-[var(--md-sys-color-surface-container)] border rounded-2xl p-4 transition shadow-sm flex flex-col justify-between ${
                             s.foi_mvp
                               ? 'border-amber-500/50 bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950/20 ring-1 ring-amber-500/30'
-                              : 'border-zinc-800 hover:border-zinc-700'
+                              : 'border-[var(--md-sys-color-outline-variant)] hover:border-[var(--md-sys-color-outline)]'
                           }`}
                         >
                           <div>
                             {/* Topo do Card */}
                             <div className="flex items-center justify-between gap-2 mb-3">
                               <div className="flex items-center gap-2">
-                                <span className="w-7 h-7 rounded-lg bg-zinc-800 text-zinc-200 border border-zinc-700 flex items-center justify-center font-black text-xs">
+                                <span className="w-7 h-7 rounded-lg bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface)] border border-[var(--md-sys-color-outline)] flex items-center justify-center font-black text-xs">
                                   {s.atleta?.numero_camisa || '-'}
                                 </span>
                                 <div>
-                                  <h4 className="font-bold text-xs sm:text-sm text-zinc-100 flex items-center gap-1.5">
+                                  <h4 className="font-bold text-xs sm:text-sm text-[var(--md-sys-color-on-surface)] flex items-center gap-1.5">
                                     <span>{s.atleta?.nome || 'Atleta'}</span>
                                     {s.atleta?.apelido && (
-                                      <span className="text-[11px] text-zinc-400 font-normal">({s.atleta.apelido})</span>
+                                      <span className="text-[11px] text-[var(--md-sys-color-on-surface-variant)] font-normal">({s.atleta.apelido})</span>
                                     )}
                                   </h4>
-                                  <p className="text-[10px] text-zinc-500 font-semibold uppercase tracking-wide">
+                                  <p className="text-[10px] text-[var(--md-sys-color-outline)] font-semibold uppercase tracking-wide">
                                     {s.atleta?.posicao_principal || 'Linha'} • {s.minutos_jogados || 0} min
                                   </p>
                                 </div>
@@ -1938,24 +1938,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition ${
                                   s.foi_mvp
                                     ? 'bg-amber-400 text-zinc-950 border-amber-300 shadow-sm shadow-amber-500/20 scale-105'
-                                    : 'bg-zinc-800/80 hover:bg-zinc-700 text-zinc-400 border-zinc-700'
+                                    : 'bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] border-[var(--md-sys-color-outline)]'
                                 }`}
                                 title={s.foi_mvp ? 'Remover Craque' : 'Eleger Craque da Partida (Exclusivo)'}
                               >
-                                <Star className={`w-3.5 h-3.5 ${s.foi_mvp ? 'fill-zinc-950 text-zinc-950' : 'text-zinc-500'}`} />
+                                <Star className={`w-3.5 h-3.5 ${s.foi_mvp ? 'fill-zinc-950 text-zinc-950' : 'text-[var(--md-sys-color-outline)]'}`} />
                                 <span>{s.foi_mvp ? 'CRAQUE' : 'MVP'}</span>
                               </button>
                             </div>
 
                             {/* Controles de Estatísticas com Steppers */}
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-zinc-950/70 p-2.5 rounded-xl border border-zinc-800/70 mb-3">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[var(--md-sys-color-surface)] p-2.5 rounded-xl border border-[var(--md-sys-color-outline-variant)] mb-3">
                               {/* Gols */}
                               <div className="text-center">
-                                <span className="text-[10px] text-zinc-400 font-bold block mb-1">⚽ Gols</span>
+                                <span className="text-[10px] text-[var(--md-sys-color-on-surface-variant)] font-bold block mb-1">⚽ Gols</span>
                                 <div className="flex items-center justify-center gap-1.5">
                                   <button
                                     onClick={() => handleQuickScoutDelta(s, 'gols', -1)}
-                                    className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-xs font-black transition"
+                                    className="w-5 h-5 rounded bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] flex items-center justify-center text-xs font-black transition"
                                   >
                                     -
                                   </button>
@@ -1964,7 +1964,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                                   </span>
                                   <button
                                     onClick={() => handleQuickScoutDelta(s, 'gols', 1)}
-                                    className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-xs font-black transition"
+                                    className="w-5 h-5 rounded bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] flex items-center justify-center text-xs font-black transition"
                                   >
                                     +
                                   </button>
@@ -1973,11 +1973,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
                               {/* Assistências */}
                               <div className="text-center">
-                                <span className="text-[10px] text-zinc-400 font-bold block mb-1">🎯 Assists</span>
+                                <span className="text-[10px] text-[var(--md-sys-color-on-surface-variant)] font-bold block mb-1">🎯 Assists</span>
                                 <div className="flex items-center justify-center gap-1.5">
                                   <button
                                     onClick={() => handleQuickScoutDelta(s, 'assistencias', -1)}
-                                    className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-xs font-black transition"
+                                    className="w-5 h-5 rounded bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] flex items-center justify-center text-xs font-black transition"
                                   >
                                     -
                                   </button>
@@ -1986,7 +1986,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                                   </span>
                                   <button
                                     onClick={() => handleQuickScoutDelta(s, 'assistencias', 1)}
-                                    className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-xs font-black transition"
+                                    className="w-5 h-5 rounded bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] flex items-center justify-center text-xs font-black transition"
                                   >
                                     +
                                   </button>
@@ -1995,11 +1995,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
                               {/* Cartão Amarelo */}
                               <div className="text-center">
-                                <span className="text-[10px] text-zinc-400 font-bold block mb-1">🟨 Amarelo</span>
+                                <span className="text-[10px] text-[var(--md-sys-color-on-surface-variant)] font-bold block mb-1">🟨 Amarelo</span>
                                 <div className="flex items-center justify-center gap-1.5">
                                   <button
                                     onClick={() => handleQuickScoutDelta(s, 'cartoes_amarelos', -1)}
-                                    className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-xs font-black transition"
+                                    className="w-5 h-5 rounded bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] flex items-center justify-center text-xs font-black transition"
                                   >
                                     -
                                   </button>
@@ -2008,7 +2008,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                                   </span>
                                   <button
                                     onClick={() => handleQuickScoutDelta(s, 'cartoes_amarelos', 1)}
-                                    className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-xs font-black transition"
+                                    className="w-5 h-5 rounded bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] flex items-center justify-center text-xs font-black transition"
                                   >
                                     +
                                   </button>
@@ -2017,11 +2017,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
                               {/* Cartão Vermelho */}
                               <div className="text-center">
-                                <span className="text-[10px] text-zinc-400 font-bold block mb-1">🟥 Vermelho</span>
+                                <span className="text-[10px] text-[var(--md-sys-color-on-surface-variant)] font-bold block mb-1">🟥 Vermelho</span>
                                 <div className="flex items-center justify-center gap-1.5">
                                   <button
                                     onClick={() => handleQuickScoutDelta(s, 'cartoes_vermelhos', -1)}
-                                    className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-xs font-black transition"
+                                    className="w-5 h-5 rounded bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] flex items-center justify-center text-xs font-black transition"
                                   >
                                     -
                                   </button>
@@ -2030,7 +2030,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                                   </span>
                                   <button
                                     onClick={() => handleQuickScoutDelta(s, 'cartoes_vermelhos', 1)}
-                                    className="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-xs font-black transition"
+                                    className="w-5 h-5 rounded bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] flex items-center justify-center text-xs font-black transition"
                                   >
                                     +
                                   </button>
@@ -2040,8 +2040,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           </div>
 
                           {/* Ações do Card */}
-                          <div className="pt-2.5 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
-                            <span className="text-[10px] text-zinc-500">
+                          <div className="pt-2.5 border-t border-[var(--md-sys-color-outline-variant)] flex items-center justify-between text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                            <span className="text-[10px] text-[var(--md-sys-color-outline)]">
                               {s.gols_sofridos_goleiro ? `Gols sofridos: ${s.gols_sofridos_goleiro}` : ''}
                             </span>
                             <div className="flex items-center gap-2">
@@ -2061,14 +2061,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                                   });
                                   setModalScoutOpen(true);
                                 }}
-                                className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-emerald-400 transition"
+                                className="p-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-emerald-400 transition"
                                 title="Editar Scout Completo"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 onClick={() => handleDeleteScout(s)}
-                                className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-red-400 transition"
+                                className="p-1.5 rounded-lg bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] hover:text-red-400 transition"
                                 title="Excluir Scout"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -2095,51 +2095,51 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
                   return (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                      <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl p-4 flex items-center justify-between shadow-sm">
                         <div>
                           <p className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">⚽ Artilheiro</p>
-                          <h4 className="font-bold text-sm text-zinc-100 mt-1">{artilheiro?.atleta_nome || 'Nenhum'}</h4>
-                          <p className="text-[11px] text-zinc-500">{artilheiro?.posicao} • {artilheiro?.jogos || 0} jogos</p>
+                          <h4 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] mt-1">{artilheiro?.atleta_nome || 'Nenhum'}</h4>
+                          <p className="text-[11px] text-[var(--md-sys-color-outline)]">{artilheiro?.posicao} • {artilheiro?.jogos || 0} jogos</p>
                         </div>
                         <div className="text-right">
                           <span className="text-2xl font-black text-emerald-400">{artilheiro?.gols || 0}</span>
-                          <span className="text-[10px] text-zinc-500 block">gols</span>
+                          <span className="text-[10px] text-[var(--md-sys-color-outline)] block">gols</span>
                         </div>
                       </div>
 
-                      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                      <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl p-4 flex items-center justify-between shadow-sm">
                         <div>
                           <p className="text-[10px] font-bold text-blue-400 uppercase tracking-wider">🎯 Líder em Assists</p>
-                          <h4 className="font-bold text-sm text-zinc-100 mt-1">{garcom?.atleta_nome || 'Nenhum'}</h4>
-                          <p className="text-[11px] text-zinc-500">{garcom?.posicao} • {garcom?.jogos || 0} jogos</p>
+                          <h4 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] mt-1">{garcom?.atleta_nome || 'Nenhum'}</h4>
+                          <p className="text-[11px] text-[var(--md-sys-color-outline)]">{garcom?.posicao} • {garcom?.jogos || 0} jogos</p>
                         </div>
                         <div className="text-right">
                           <span className="text-2xl font-black text-blue-400">{garcom?.assistencias || 0}</span>
-                          <span className="text-[10px] text-zinc-500 block">passes</span>
+                          <span className="text-[10px] text-[var(--md-sys-color-outline)] block">passes</span>
                         </div>
                       </div>
 
-                      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                      <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl p-4 flex items-center justify-between shadow-sm">
                         <div>
                           <p className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">⭐ Rei do MVP</p>
-                          <h4 className="font-bold text-sm text-zinc-100 mt-1">{reiMvp?.atleta_nome || 'Nenhum'}</h4>
-                          <p className="text-[11px] text-zinc-500">{reiMvp?.posicao} • {reiMvp?.jogos || 0} jogos</p>
+                          <h4 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] mt-1">{reiMvp?.atleta_nome || 'Nenhum'}</h4>
+                          <p className="text-[11px] text-[var(--md-sys-color-outline)]">{reiMvp?.posicao} • {reiMvp?.jogos || 0} jogos</p>
                         </div>
                         <div className="text-right">
                           <span className="text-2xl font-black text-amber-400">{reiMvp?.mvps || 0}</span>
-                          <span className="text-[10px] text-zinc-500 block">eleições</span>
+                          <span className="text-[10px] text-[var(--md-sys-color-outline)] block">eleições</span>
                         </div>
                       </div>
 
-                      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                      <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl p-4 flex items-center justify-between shadow-sm">
                         <div>
                           <p className="text-[10px] font-bold text-purple-400 uppercase tracking-wider">⏱️ Mais Minutos</p>
-                          <h4 className="font-bold text-sm text-zinc-100 mt-1">{minutagem?.atleta_nome || 'Nenhum'}</h4>
-                          <p className="text-[11px] text-zinc-500">{minutagem?.posicao} • {minutagem?.jogos || 0} jogos</p>
+                          <h4 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] mt-1">{minutagem?.atleta_nome || 'Nenhum'}</h4>
+                          <p className="text-[11px] text-[var(--md-sys-color-outline)]">{minutagem?.posicao} • {minutagem?.jogos || 0} jogos</p>
                         </div>
                         <div className="text-right">
                           <span className="text-2xl font-black text-purple-400">{minutagem?.minutos || 0}</span>
-                          <span className="text-[10px] text-zinc-500 block">minutos</span>
+                          <span className="text-[10px] text-[var(--md-sys-color-outline)] block">minutos</span>
                         </div>
                       </div>
                     </div>
@@ -2147,10 +2147,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 })()}
 
                 {/* Tabela Completa do Leaderboard */}
-                <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
+                <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl overflow-hidden shadow-sm">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs text-zinc-300">
-                      <thead className="bg-zinc-950/80 text-zinc-400 font-semibold border-b border-zinc-800">
+                    <table className="w-full text-left text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                      <thead className="bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface-variant)] font-semibold border-b border-[var(--md-sys-color-outline-variant)]">
                         <tr>
                           <th className="py-3 px-3.5 text-center w-12">#</th>
                           <th className="py-3 px-3.5">Atleta</th>
@@ -2164,7 +2164,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           <th className="py-3 px-3.5 text-center">Minutos</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-zinc-800/60">
+                      <tbody className="divide-y divide-[var(--md-sys-color-outline-variant)]">
                         {scoutsLeaderboard
                           .filter((item) => {
                             if (!searchQuery) return true;
@@ -2176,35 +2176,35 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                             );
                           })
                           .map((item, idx) => (
-                            <tr key={item.atleta_id} className="hover:bg-zinc-800/40 transition">
-                              <td className="py-3 px-3.5 text-center font-bold text-zinc-500">
+                            <tr key={item.atleta_id} className="hover:bg-[var(--md-sys-color-surface-container-high)] transition">
+                              <td className="py-3 px-3.5 text-center font-bold text-[var(--md-sys-color-outline)]">
                                 {idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : idx + 1}
                               </td>
                               <td className="py-3 px-3.5">
-                                <div className="font-bold text-zinc-100 flex items-center gap-1.5">
+                                <div className="font-bold text-[var(--md-sys-color-on-surface)] flex items-center gap-1.5">
                                   <span>{item.atleta_nome}</span>
                                   {item.atleta_apelido && (
-                                    <span className="text-zinc-500 font-normal">({item.atleta_apelido})</span>
+                                    <span className="text-[var(--md-sys-color-outline)] font-normal">({item.atleta_apelido})</span>
                                   )}
                                   {item.numero_camisa && (
-                                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 font-black">
+                                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface-variant)] font-black">
                                       #{item.numero_camisa}
                                     </span>
                                   )}
                                 </div>
                               </td>
                               <td className="py-3 px-3.5 text-center">
-                                <span className="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 font-semibold text-[10px]">
+                                <span className="px-2 py-0.5 rounded-md bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface-variant)] font-semibold text-[10px]">
                                   {item.posicao}
                                 </span>
                               </td>
-                              <td className="py-3 px-3.5 text-center font-bold text-zinc-300">{item.jogos}</td>
+                              <td className="py-3 px-3.5 text-center font-bold text-[var(--md-sys-color-on-surface-variant)]">{item.jogos}</td>
                               <td className="py-3 px-3.5 text-center font-black text-emerald-400">{item.gols}</td>
                               <td className="py-3 px-3.5 text-center font-black text-blue-400">{item.assistencias}</td>
-                              <td className="py-3 px-3.5 text-center font-black text-zinc-100">
+                              <td className="py-3 px-3.5 text-center font-black text-[var(--md-sys-color-on-surface)]">
                                 {item.participacoes_gols}
                               </td>
-                              <td className="py-3 px-3.5 text-center font-semibold text-zinc-400">
+                              <td className="py-3 px-3.5 text-center font-semibold text-[var(--md-sys-color-on-surface-variant)]">
                                 <span className="text-amber-400">{item.cartoes_amarelos}</span> /{' '}
                                 <span className="text-red-400">{item.cartoes_vermelhos}</span>
                               </td>
@@ -2218,7 +2218,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                                   <span className="text-zinc-600">-</span>
                                 )}
                               </td>
-                              <td className="py-3 px-3.5 text-center text-zinc-400">{item.minutos}'</td>
+                              <td className="py-3 px-3.5 text-center text-[var(--md-sys-color-on-surface-variant)]">{item.minutos}'</td>
                             </tr>
                           ))}
                       </tbody>
@@ -2235,32 +2235,32 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
         {/* ========================================================= */}
         {activeTab === 'times' && (
           <div className="mt-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-900/60 p-4 rounded-2xl border border-zinc-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--md-sys-color-surface-container)] p-4 rounded-2xl border border-[var(--md-sys-color-outline-variant)]">
               <div>
                 <h3 className="font-bold text-sm text-white flex items-center gap-2">
                   <Shield className="w-4 h-4 text-emerald-400" />
                   Agremiações Cadastradas no Ecossistema
                 </h3>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
                   Gerencie os clubes cadastrados, status da assinatura e acesse o modo de suporte técnico (Personificação).
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5" />
+                  <Search className="w-3.5 h-3.5 text-[var(--md-sys-color-outline)] absolute left-3 top-2.5" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Buscar agremiação..."
-                    className="pl-8 pr-3 py-1.5 bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl text-xs text-white outline-none w-48 transition"
+                    className="pl-8 pr-3 py-1.5 bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] focus:border-emerald-500 rounded-xl text-xs text-white outline-none w-48 transition"
                   />
                 </div>
                 <button
                   onClick={() => loadData('times')}
                   disabled={loading}
-                  className="p-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-xl transition"
+                  className="p-2 bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] rounded-xl transition"
                   title="Atualizar lista de clubes"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -2268,10 +2268,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               </div>
             </div>
 
-            <div className="bg-zinc-900/60 border border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
+            <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-zinc-950 text-zinc-400 font-bold border-b border-zinc-800">
+                  <thead className="bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface-variant)] font-bold border-b border-[var(--md-sys-color-outline-variant)]">
                     <tr>
                       <th className="py-3 px-4">Agremiação</th>
                       <th className="py-3 px-4">Modalidade</th>
@@ -2282,14 +2282,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       <th className="py-3 px-4 text-right">Ações de Suporte</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-800/60 text-zinc-300">
+                  <tbody className="divide-y divide-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)]">
                     {timesList
                       .filter((t) =>
                         t.nome.toLowerCase().includes(searchQuery.toLowerCase()) ||
                         (t.sigla && t.sigla.toLowerCase().includes(searchQuery.toLowerCase()))
                       )
                       .map((t) => (
-                        <tr key={t.id} className="hover:bg-zinc-800/30 transition">
+                        <tr key={t.id} className="hover:bg-[var(--md-sys-color-surface-container-high)] transition">
                           <td className="py-3 px-4">
                             <div className="flex items-center gap-2.5">
                               <div
@@ -2315,18 +2315,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                               <div>
                                 <span className="font-bold text-white block">{t.nome}</span>
                                 {t.sigla && (
-                                  <span className="text-[10px] text-zinc-400 font-mono">
+                                  <span className="text-[10px] text-[var(--md-sys-color-on-surface-variant)] font-mono">
                                     Sigla: {t.sigla}
                                   </span>
                                 )}
                               </div>
                             </div>
                           </td>
-                          <td className="py-3 px-4 text-zinc-400">
+                          <td className="py-3 px-4 text-[var(--md-sys-color-on-surface-variant)]">
                             {t.modalidade || 'Futebol de Campo'}
                           </td>
                           <td className="py-3 px-4">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-800 text-zinc-200 border border-zinc-700">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface)] border border-[var(--md-sys-color-outline)]">
                               {t.plano?.nome || (t.status === 'trial' ? 'Campeão (Trial)' : 'Amador')}
                             </span>
                           </td>
@@ -2350,7 +2350,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                               </span>
                             )}
                           </td>
-                          <td className="py-3 px-4 text-center font-bold text-zinc-200">
+                          <td className="py-3 px-4 text-center font-bold text-[var(--md-sys-color-on-surface)]">
                             {t.atletas_count ?? '-'}
                           </td>
                           <td className="py-3 px-4 text-center">
@@ -2371,7 +2371,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                             <button
                               type="button"
                               onClick={() => handleImpersonateTime(t)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 rounded-xl text-xs font-bold transition active:scale-95 cursor-pointer shadow-sm"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 rounded-xl text-xs font-bold transition m3-state-layer cursor-pointer shadow-sm"
                               title="Personificar esta agremiação para suporte técnico"
                             >
                               <Shield className="w-3.5 h-3.5 text-rose-400" />
@@ -2382,7 +2382,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       ))}
                     {timesList.length === 0 && (
                       <tr>
-                        <td colSpan={7} className="text-center py-8 text-zinc-500">
+                        <td colSpan={7} className="text-center py-8 text-[var(--md-sys-color-outline)]">
                           Nenhuma agremiação encontrada.
                         </td>
                       </tr>
@@ -2402,14 +2402,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
       {/* Modal Usuário */}
       {modalUserOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
+          <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-sm text-zinc-100">
+              <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)]">
                 {editingUser ? 'Editar Usuário' : 'Novo Usuário do Sistema'}
               </h3>
               <button
                 onClick={() => setModalUserOpen(false)}
-                className="p-1 rounded-lg text-zinc-400 hover:text-zinc-200"
+                className="p-1 rounded-lg text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2417,57 +2417,57 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
             <form onSubmit={handleSaveUser} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Nome Completo</label>
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Nome Completo</label>
                 <input
                   type="text"
                   required
                   value={userForm.name}
                   onChange={(e) => setUserForm({ ...userForm, name: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">E-mail</label>
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">E-mail</label>
                 <input
                   type="email"
                   required
                   value={userForm.email}
                   onChange={(e) => setUserForm({ ...userForm, email: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Telefone (opcional)</label>
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Telefone (opcional)</label>
                 <input
                   type="text"
                   value={userForm.phone}
                   onChange={(e) => setUserForm({ ...userForm, phone: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               {!editingUser && (
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Senha Provisória</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Senha Provisória</label>
                   <input
                     type="password"
                     required
                     minLength={6}
                     value={userForm.password}
                     onChange={(e) => setUserForm({ ...userForm, password: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Papel / Nível de Acesso</label>
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Papel / Nível de Acesso</label>
                 <select
                   value={userForm.role}
                   onChange={(e) => setUserForm({ ...userForm, role: e.target.value as NivelAcesso })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 >
                   <option value="atleta">Atleta</option>
                   <option value="tecnico">Comissão Técnica</option>
@@ -2482,7 +2482,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 <button
                   type="button"
                   onClick={() => setModalUserOpen(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-zinc-400 hover:text-zinc-200"
+                  className="px-3 py-1.5 rounded-xl text-xs text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
                 >
                   Cancelar
                 </button>
@@ -2501,11 +2501,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
       {/* Modal Redefinição de Senha */}
       {modalPasswordOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-sm p-5 shadow-2xl animate-in fade-in zoom-in-95">
-            <h3 className="font-bold text-sm text-zinc-100 mb-3">Redefinir Senha do Usuário</h3>
+          <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl w-full max-w-sm p-5 shadow-2xl animate-in fade-in zoom-in-95">
+            <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] mb-3">Redefinir Senha do Usuário</h3>
             <form onSubmit={handleResetPassword} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Nova Senha Forte</label>
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Nova Senha Forte</label>
                 <input
                   type="password"
                   required
@@ -2513,7 +2513,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   placeholder="Mínimo 6 caracteres"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -2521,7 +2521,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 <button
                   type="button"
                   onClick={() => setModalPasswordOpen(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-zinc-400 hover:text-zinc-200"
+                  className="px-3 py-1.5 rounded-xl text-xs text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
                 >
                   Cancelar
                 </button>
@@ -2540,46 +2540,46 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
       {/* Modal Atleta */}
       {modalAtletaOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
-            <h3 className="font-bold text-sm text-zinc-100 mb-4">
+          <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
+            <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] mb-4">
               {editingAtleta ? 'Editar Atleta' : 'Cadastrar Atleta no Elenco'}
             </h3>
 
             <form onSubmit={handleSaveAtleta} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Nome Completo</label>
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Nome Completo</label>
                 <input
                   type="text"
                   required
                   value={atletaForm.nome}
                   onChange={(e) => setAtletaForm({ ...atletaForm, nome: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Apelido de Jogo</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Apelido de Jogo</label>
                   <input
                     type="text"
                     value={atletaForm.apelido}
                     onChange={(e) => setAtletaForm({ ...atletaForm, apelido: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Nº Camisa</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Nº Camisa</label>
                   <input
                     type="number"
                     min={0}
                     max={99}
                     value={atletaForm.numero_camisa}
                     onChange={(e) => setAtletaForm({ ...atletaForm, numero_camisa: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Nº Calçado</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Nº Calçado</label>
                   <input
                     type="number"
                     min={25}
@@ -2587,40 +2587,40 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                     placeholder="Ex: 41"
                     value={atletaForm.numero_calcado}
                     onChange={(e) => setAtletaForm({ ...atletaForm, numero_calcado: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Posição Principal</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Posição Principal</label>
                   <input
                     type="text"
                     required
                     placeholder="Ex: GOL, ZAG, MEI, ATA"
                     value={atletaForm.posicao_principal}
                     onChange={(e) => setAtletaForm({ ...atletaForm, posicao_principal: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Posição Secundária</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Posição Secundária</label>
                   <input
                     type="text"
                     value={atletaForm.posicao_secundaria}
                     onChange={(e) => setAtletaForm({ ...atletaForm, posicao_secundaria: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Vínculo com o Clube</label>
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Vínculo com o Clube</label>
                 <select
                   value={atletaForm.tipo_vinculo}
                   onChange={(e) => setAtletaForm({ ...atletaForm, tipo_vinculo: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 >
                   <option value="mensalista">Mensalista</option>
                   <option value="avulso">Avulso / Convidado</option>
@@ -2631,7 +2631,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 <button
                   type="button"
                   onClick={() => setModalAtletaOpen(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-zinc-400 hover:text-zinc-200"
+                  className="px-3 py-1.5 rounded-xl text-xs text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
                 >
                   Cancelar
                 </button>
@@ -2650,12 +2650,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
       {/* Modal Nova Partida */}
       {modalPartidaOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
-            <h3 className="font-bold text-sm text-zinc-100 mb-4">Agendar Nova Partida</h3>
+          <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
+            <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] mb-4">Agendar Nova Partida</h3>
             <form onSubmit={handleSavePartida} className="space-y-3">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-[11px] font-semibold text-zinc-400">
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)]">
                     Selecionar Adversário Cadastrado
                   </label>
                   {adversarios.length > 0 && (
@@ -2681,7 +2681,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                         });
                       }
                     }}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500 mb-2"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500 mb-2"
                   >
                     <option value="">Selecione um adversário pré-cadastrado...</option>
                     {adversarios
@@ -2699,36 +2699,36 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   placeholder="Ex: União Alvinegra F.C."
                   value={partidaForm.adversario}
                   onChange={(e) => setPartidaForm({ ...partidaForm, adversario: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Data da Partida</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Data da Partida</label>
                   <input
                     type="date"
                     required
                     value={partidaForm.data_partida}
                     onChange={(e) => setPartidaForm({ ...partidaForm, data_partida: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Início do Jogo</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Início do Jogo</label>
                   <input
                     type="time"
                     required
                     value={partidaForm.horario_inicio}
                     onChange={(e) => setPartidaForm({ ...partidaForm, horario_inicio: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-[11px] font-semibold text-zinc-400">
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)]">
                     Selecionar Campo / Local Cadastrado
                   </label>
                   {locais.length > 0 && (
@@ -2755,7 +2755,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       });
                     }
                   }}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500 mb-2"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500 mb-2"
                 >
                   <option value="">Selecione um local pré-cadastrado...</option>
                   {locais
@@ -2767,37 +2767,37 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                     ))}
                 </select>
 
-                <div className="space-y-2 bg-zinc-950/40 p-2.5 rounded-xl border border-zinc-800/80">
+                <div className="space-y-2 bg-[var(--md-sys-color-surface)] p-2.5 rounded-xl border border-[var(--md-sys-color-outline-variant)]">
                   <div>
-                    <label className="block text-[10px] font-semibold text-zinc-500 mb-0.5">Nome da Arena / Campo</label>
+                    <label className="block text-[10px] font-semibold text-[var(--md-sys-color-outline)] mb-0.5">Nome da Arena / Campo</label>
                     <input
                       type="text"
                       required
                       placeholder="Ex: Arena Soccer Ville - Campo 1"
                       value={partidaForm.local_nome}
                       onChange={(e) => setPartidaForm({ ...partidaForm, local_nome: e.target.value })}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[10px] font-semibold text-zinc-500 mb-0.5">Endereço Completo</label>
+                      <label className="block text-[10px] font-semibold text-[var(--md-sys-color-outline)] mb-0.5">Endereço Completo</label>
                       <input
                         type="text"
                         placeholder="Ex: Av. do Futebol, 1000"
                         value={partidaForm.local_endereco}
                         onChange={(e) => setPartidaForm({ ...partidaForm, local_endereco: e.target.value })}
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-semibold text-zinc-500 mb-0.5">Link Google Maps / Waze</label>
+                      <label className="block text-[10px] font-semibold text-[var(--md-sys-color-outline)] mb-0.5">Link Google Maps / Waze</label>
                       <input
                         type="url"
                         placeholder="https://maps.google.com/..."
                         value={partidaForm.local_maps_url}
                         onChange={(e) => setPartidaForm({ ...partidaForm, local_maps_url: e.target.value })}
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                   </div>
@@ -2806,24 +2806,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Teto de Atletas</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Teto de Atletas</label>
                   <input
                     type="number"
                     min={7}
                     max={30}
                     value={partidaForm.limite_confirmados}
                     onChange={(e) => setPartidaForm({ ...partidaForm, limite_confirmados: Number(e.target.value) })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Cota por Atleta (centavos)</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Cota por Atleta (centavos)</label>
                   <input
                     type="number"
                     min={0}
                     value={partidaForm.valor_cota_centavos}
                     onChange={(e) => setPartidaForm({ ...partidaForm, valor_cota_centavos: Number(e.target.value) })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -2832,7 +2832,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 <button
                   type="button"
                   onClick={() => setModalPartidaOpen(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-zinc-400 hover:text-zinc-200"
+                  className="px-3 py-1.5 rounded-xl text-xs text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
                 >
                   Cancelar
                 </button>
@@ -2851,11 +2851,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
       {/* Modal Novo Lançamento Caixa */}
       {modalCaixaOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
-            <h3 className="font-bold text-sm text-zinc-100 mb-4">Lançamento no Caixa Geral</h3>
+          <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
+            <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] mb-4">Lançamento no Caixa Geral</h3>
             <form onSubmit={handleSaveCaixa} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Tipo de Movimentação</label>
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Tipo de Movimentação</label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
@@ -2863,7 +2863,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                     className={`py-2 rounded-xl text-xs font-bold border transition ${
                       caixaForm.tipo === 'entrada'
                         ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
-                        : 'bg-zinc-950 text-zinc-400 border-zinc-800'
+                        : 'bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface-variant)] border-[var(--md-sys-color-outline-variant)]'
                     }`}
                   >
                     + Entrada
@@ -2874,7 +2874,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                     className={`py-2 rounded-xl text-xs font-bold border transition ${
                       caixaForm.tipo === 'saida'
                         ? 'bg-rose-500/20 text-rose-400 border-rose-500/40'
-                        : 'bg-zinc-950 text-zinc-400 border-zinc-800'
+                        : 'bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface-variant)] border-[var(--md-sys-color-outline-variant)]'
                     }`}
                   >
                     - Saída
@@ -2883,26 +2883,26 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Valor (R$)</label>
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Valor (R$)</label>
                 <input
                   type="text"
                   required
                   placeholder="Ex: 120,50"
                   value={caixaForm.valor}
                   onChange={(e) => setCaixaForm({ ...caixaForm, valor: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Descrição</label>
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Descrição</label>
                 <input
                   type="text"
                   required
                   placeholder="Ex: Compra de redes, pagamento árbitro, patrocínio..."
                   value={caixaForm.descricao}
                   onChange={(e) => setCaixaForm({ ...caixaForm, descricao: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -2910,7 +2910,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 <button
                   type="button"
                   onClick={() => setModalCaixaOpen(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-zinc-400 hover:text-zinc-200"
+                  className="px-3 py-1.5 rounded-xl text-xs text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
                 >
                   Cancelar
                 </button>
@@ -2929,9 +2929,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
       {/* Modal Patrimônio & Fardamento Refatorado com Steps e Condicional Reativa */}
       {modalPatrimonioOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-lg p-5 shadow-2xl animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-4 border-b border-zinc-800 pb-3">
-              <h3 className="font-bold text-sm text-zinc-100 flex items-center gap-2">
+          <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl w-full max-w-lg p-5 shadow-2xl animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-4 border-b border-[var(--md-sys-color-outline-variant)] pb-3">
+              <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] flex items-center gap-2">
                 <Shirt className="w-4 h-4 text-emerald-400" />
                 <span>
                   {editingPatrimonio
@@ -2941,7 +2941,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               </h3>
               <button
                 onClick={() => setModalPatrimonioOpen(false)}
-                className="text-zinc-500 hover:text-zinc-300 p-1 rounded-lg"
+                className="text-[var(--md-sys-color-outline)] hover:text-[var(--md-sys-color-on-surface-variant)] p-1 rounded-lg"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2950,7 +2950,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
             <form onSubmit={handleSavePatrimonio} className="space-y-4">
               {/* STEP 1: CATEGORIA DO ITEM */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--md-sys-color-on-surface-variant)] mb-1.5">
                   1. Selecione a Categoria do Material
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -2979,7 +2979,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                         className={`p-2 rounded-xl text-left border transition flex flex-col justify-between ${
                           isSelected
                             ? 'bg-emerald-950/40 border-emerald-500/60 text-emerald-200 shadow-sm'
-                            : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                            : 'bg-[var(--md-sys-color-surface)] border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)] hover:border-[var(--md-sys-color-outline)] hover:text-[var(--md-sys-color-on-surface)]'
                         }`}
                       >
                         <span className="text-xs font-bold">{cat.label}</span>
@@ -3009,7 +3009,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
                   {/* Campo Tipo de Peça */}
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-300 mb-1.5">
+                    <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1.5">
                       Tipo de Peça <span className="text-rose-400">*</span>
                     </label>
                     <div className="grid grid-cols-3 gap-2">
@@ -3030,7 +3030,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           className={`py-2 px-2.5 rounded-xl text-xs font-bold border transition text-center ${
                             patrimonioForm.tipo_uniforme === tipo.id
                               ? 'bg-blue-600 text-white border-blue-400 shadow-sm'
-                              : 'bg-zinc-950/80 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                              : 'bg-[var(--md-sys-color-surface)] border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]'
                           }`}
                         >
                           {tipo.label}
@@ -3042,7 +3042,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   {/* Grid de 4 Campos: Qtd, Tamanho, Cor, Número */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     <div>
-                      <label className="block text-[10px] font-semibold text-zinc-400 mb-1">
+                      <label className="block text-[10px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                         Qtd de Peças <span className="text-rose-400">*</span>
                       </label>
                       <input
@@ -3056,12 +3056,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                             quantidade_total: Math.max(1, Number(e.target.value)),
                           })
                         }
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-blue-500 font-bold"
+                        className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-2.5 py-1.5 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-blue-500 font-bold"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-semibold text-zinc-400 mb-1">
+                      <label className="block text-[10px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                         Tamanho
                       </label>
                       <input
@@ -3071,12 +3071,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                         onChange={(e) =>
                           setPatrimonioForm({ ...patrimonioForm, tamanho: e.target.value })
                         }
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-blue-500"
+                        className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-2.5 py-1.5 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-blue-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-semibold text-zinc-400 mb-1">
+                      <label className="block text-[10px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                         Cor Principal
                       </label>
                       <input
@@ -3086,12 +3086,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                         onChange={(e) =>
                           setPatrimonioForm({ ...patrimonioForm, cor: e.target.value })
                         }
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-blue-500"
+                        className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-2.5 py-1.5 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-blue-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-semibold text-zinc-400 mb-1">
+                      <label className="block text-[10px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                         Número
                       </label>
                       <input
@@ -3101,14 +3101,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                         onChange={(e) =>
                           setPatrimonioForm({ ...patrimonioForm, numero: e.target.value })
                         }
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-blue-500"
+                        className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-2.5 py-1.5 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-blue-500"
                       />
                     </div>
                   </div>
 
                   {/* Chips Rápidos de Tamanho */}
                   <div>
-                    <span className="text-[10px] text-zinc-400 font-medium mr-2">Tamanhos rápidos:</span>
+                    <span className="text-[10px] text-[var(--md-sys-color-on-surface-variant)] font-medium mr-2">Tamanhos rápidos:</span>
                     <div className="inline-flex gap-1 flex-wrap mt-1">
                       {['P', 'M', 'G', 'GG', 'XG', 'Único'].map((t) => (
                         <button
@@ -3118,7 +3118,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition ${
                             patrimonioForm.tamanho === t
                               ? 'bg-blue-500/30 text-blue-300 border-blue-500/50'
-                              : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                              : 'bg-[var(--md-sys-color-surface-container)] border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]'
                           }`}
                         >
                           {t}
@@ -3129,7 +3129,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
                   {/* Observação / Marca (ex: Adidas) */}
                   <div>
-                    <label className="block text-[10px] font-semibold text-zinc-400 mb-1">
+                    <label className="block text-[10px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                       Observação / Fornecedor / Lote
                     </label>
                     <input
@@ -3139,7 +3139,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       onChange={(e) =>
                         setPatrimonioForm({ ...patrimonioForm, observacoes: e.target.value })
                       }
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-blue-500"
+                      className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-1.5 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
@@ -3171,7 +3171,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
               {/* STEP 3: NOME E QUANTIDADE (SE NÃO FOR UNIFORME) */}
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                   Nome de Identificação do Bem <span className="text-rose-400">*</span>
                 </label>
                 <input
@@ -3186,7 +3186,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   }
                   value={patrimonioForm.nome}
                   onChange={(e) => setPatrimonioForm({ ...patrimonioForm, nome: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -3195,7 +3195,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               ) && (
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                       Quantidade Total <span className="text-rose-400">*</span>
                     </label>
                     <input
@@ -3209,11 +3209,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                           quantidade_total: Number(e.target.value),
                         })
                       }
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                       Observações / Detalhes
                     </label>
                     <input
@@ -3223,7 +3223,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                       onChange={(e) =>
                         setPatrimonioForm({ ...patrimonioForm, observacoes: e.target.value })
                       }
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 </div>
@@ -3231,7 +3231,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
               {/* STEP 4: ESTADO DE CONSERVAÇÃO */}
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                   Estado de Conservação
                 </label>
                 <select
@@ -3246,7 +3246,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                         | 'desgastado',
                     })
                   }
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 >
                   <option value="novo">Novo (Sem uso)</option>
                   <option value="bom">Bom (Em uso excelente)</option>
@@ -3256,11 +3256,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               </div>
 
               {/* AÇÕES */}
-              <div className="pt-3 border-t border-zinc-800 flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-[var(--md-sys-color-outline-variant)] flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setModalPatrimonioOpen(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-zinc-400 hover:text-zinc-200"
+                  className="px-3 py-1.5 rounded-xl text-xs text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
                 >
                   Cancelar
                 </button>
@@ -3279,15 +3279,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
       {/* Modal Local / Campo */}
       {modalLocalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
+          <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-sm text-zinc-100 flex items-center gap-2">
+              <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-emerald-400" />
                 <span>{editingLocal ? 'Editar Local / Campo' : 'Novo Local ou Arena de Jogo'}</span>
               </h3>
               <button
                 onClick={() => setModalLocalOpen(false)}
-                className="text-zinc-500 hover:text-zinc-300 p-1"
+                className="text-[var(--md-sys-color-outline)] hover:text-[var(--md-sys-color-on-surface-variant)] p-1"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -3295,7 +3295,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
 
             <form onSubmit={handleSaveLocal} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                   Nome do Local / Campo <span className="text-rose-400">*</span>
                 </label>
                 <input
@@ -3304,28 +3304,28 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   placeholder="Ex: Arena Playball Pompeia - Campo Society 1"
                   value={localForm.nome}
                   onChange={(e) => setLocalForm({ ...localForm, nome: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Endereço Completo</label>
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Endereço Completo</label>
                 <input
                   type="text"
                   placeholder="Ex: Rua Nicholas Boer, 120 - Pompeia, São Paulo/SP"
                   value={localForm.endereco}
                   onChange={(e) => setLocalForm({ ...localForm, endereco: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Tipo de Piso</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Tipo de Piso</label>
                   <select
                     value={localForm.tipo_piso}
                     onChange={(e) => setLocalForm({ ...localForm, tipo_piso: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   >
                     <option value="Grama Sintética">Grama Sintética</option>
                     <option value="Society">Society</option>
@@ -3336,19 +3336,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Link Maps / Waze</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Link Maps / Waze</label>
                   <input
                     type="url"
                     placeholder="https://maps.google.com/..."
                     value={localForm.maps_url}
                     onChange={(e) => setLocalForm({ ...localForm, maps_url: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                   Observações / Dicas de Acesso
                 </label>
                 <textarea
@@ -3356,7 +3356,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   placeholder="Ex: Estacionamento no local, vestiário 3 reservado para Os Canabis."
                   value={localForm.observacoes}
                   onChange={(e) => setLocalForm({ ...localForm, observacoes: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500 resize-none"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500 resize-none"
                 />
               </div>
 
@@ -3364,7 +3364,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 <button
                   type="button"
                   onClick={() => setModalLocalOpen(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-zinc-400 hover:text-zinc-200"
+                  className="px-3 py-1.5 rounded-xl text-xs text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
                 >
                   Cancelar
                 </button>
@@ -3383,13 +3383,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
       {/* Modal Novo / Editar Adversário */}
       {modalAdversarioOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
-            <h3 className="font-bold text-sm text-zinc-100 mb-4">
+          <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl w-full max-w-md p-5 shadow-2xl animate-in fade-in zoom-in-95">
+            <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)] mb-4">
               {editingAdversario ? 'Editar Adversário' : 'Novo Adversário / Rival'}
             </h3>
             <form onSubmit={handleSaveAdversario} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                   Nome do Time / Clube Adversário
                 </label>
                 <input
@@ -3398,58 +3398,58 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   placeholder="Ex: União Alvinegra F.C."
                   value={adversarioForm.nome}
                   onChange={(e) => setAdversarioForm({ ...adversarioForm, nome: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Responsável / Contato</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Responsável / Contato</label>
                   <input
                     type="text"
                     placeholder="Ex: Carlos (Capitão)"
                     value={adversarioForm.responsavel_nome}
                     onChange={(e) => setAdversarioForm({ ...adversarioForm, responsavel_nome: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Telefone / WhatsApp</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Telefone / WhatsApp</label>
                   <input
                     type="text"
                     placeholder="Ex: (11) 98765-4321"
                     value={adversarioForm.responsavel_telefone}
                     onChange={(e) => setAdversarioForm({ ...adversarioForm, responsavel_telefone: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Cor do Uniforme Principal</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Cor do Uniforme Principal</label>
                   <input
                     type="text"
                     placeholder="Ex: Preto e Branco"
                     value={adversarioForm.cor_uniforme_principal}
                     onChange={(e) => setAdversarioForm({ ...adversarioForm, cor_uniforme_principal: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">URL do Escudo / Logo</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">URL do Escudo / Logo</label>
                   <input
                     type="url"
                     placeholder="https://..."
                     value={adversarioForm.escudo_url}
                     onChange={(e) => setAdversarioForm({ ...adversarioForm, escudo_url: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
+                <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">
                   Observações / Histórico de Confronto
                 </label>
                 <textarea
@@ -3457,7 +3457,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   placeholder="Ex: Time de contra-ataque rápido, bom relacionamento esportivo."
                   value={adversarioForm.observacoes}
                   onChange={(e) => setAdversarioForm({ ...adversarioForm, observacoes: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500 resize-none"
+                  className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500 resize-none"
                 />
               </div>
 
@@ -3465,7 +3465,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 <button
                   type="button"
                   onClick={() => setModalAdversarioOpen(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-zinc-400 hover:text-zinc-200"
+                  className="px-3 py-1.5 rounded-xl text-xs text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
                 >
                   Cancelar
                 </button>
@@ -3484,22 +3484,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
       {/* Modal Scout */}
       {modalScoutOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-lg p-5 shadow-2xl animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto">
+          <div className="bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl w-full max-w-lg p-5 shadow-2xl animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                   <Award className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-zinc-100">
+                  <h3 className="font-bold text-sm text-[var(--md-sys-color-on-surface)]">
                     {editingScout ? 'Editar Scout Individual' : 'Lançar Scout de Partida'}
                   </h3>
-                  <p className="text-[11px] text-zinc-400">Súmula estatística oficial de atleta</p>
+                  <p className="text-[11px] text-[var(--md-sys-color-on-surface-variant)]">Súmula estatística oficial de atleta</p>
                 </div>
               </div>
               <button
                 onClick={() => setModalScoutOpen(false)}
-                className="p-1 rounded-lg text-zinc-400 hover:text-zinc-200"
+                className="p-1 rounded-lg text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -3509,13 +3509,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               {/* Partida & Atleta */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Partida</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Partida</label>
                   <select
                     required
                     disabled={Boolean(editingScout)}
                     value={scoutForm.partida_id}
                     onChange={(e) => setScoutForm({ ...scoutForm, partida_id: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500 disabled:opacity-60"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500 disabled:opacity-60"
                   >
                     <option value="">Selecione uma partida...</option>
                     {partidas.map((p) => (
@@ -3527,13 +3527,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Atleta</label>
+                  <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">Atleta</label>
                   <select
                     required
                     disabled={Boolean(editingScout)}
                     value={scoutForm.atleta_id}
                     onChange={(e) => setScoutForm({ ...scoutForm, atleta_id: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500 disabled:opacity-60"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] focus:outline-none focus:border-emerald-500 disabled:opacity-60"
                   >
                     <option value="">Selecione um atleta...</option>
                     {atletas.map((a) => (
@@ -3546,74 +3546,74 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
               </div>
 
               {/* Estatísticas Principais (Grid 2x3) */}
-              <div className="bg-zinc-950/60 p-3.5 rounded-xl border border-zinc-800/80 space-y-3">
-                <span className="text-[11px] font-bold text-zinc-300 block uppercase tracking-wider">
+              <div className="bg-[var(--md-sys-color-surface)] p-3.5 rounded-xl border border-[var(--md-sys-color-outline-variant)] space-y-3">
+                <span className="text-[11px] font-bold text-[var(--md-sys-color-on-surface-variant)] block uppercase tracking-wider">
                   Métricas da Partida
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-400 mb-1">⚽ Gols Marcados</label>
+                    <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">⚽ Gols Marcados</label>
                     <input
                       type="number"
                       min={0}
                       value={scoutForm.gols}
                       onChange={(e) => setScoutForm({ ...scoutForm, gols: Number(e.target.value) })}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-emerald-400 font-bold focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-emerald-400 font-bold focus:outline-none focus:border-emerald-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-400 mb-1">🎯 Assistências</label>
+                    <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">🎯 Assistências</label>
                     <input
                       type="number"
                       min={0}
                       value={scoutForm.assistencias}
                       onChange={(e) => setScoutForm({ ...scoutForm, assistencias: Number(e.target.value) })}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-blue-400 font-bold focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-blue-400 font-bold focus:outline-none focus:border-emerald-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-400 mb-1">⏱️ Minutos Jogados</label>
+                    <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">⏱️ Minutos Jogados</label>
                     <input
                       type="number"
                       min={0}
                       value={scoutForm.minutos_jogados}
                       onChange={(e) => setScoutForm({ ...scoutForm, minutos_jogados: Number(e.target.value) })}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 font-bold focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface)] font-bold focus:outline-none focus:border-emerald-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-400 mb-1">🟨 Cartões Amarelos</label>
+                    <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">🟨 Cartões Amarelos</label>
                     <input
                       type="number"
                       min={0}
                       value={scoutForm.cartoes_amarelos}
                       onChange={(e) => setScoutForm({ ...scoutForm, cartoes_amarelos: Number(e.target.value) })}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-amber-400 font-bold focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-amber-400 font-bold focus:outline-none focus:border-emerald-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-400 mb-1">🟥 Cartões Vermelhos</label>
+                    <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">🟥 Cartões Vermelhos</label>
                     <input
                       type="number"
                       min={0}
                       value={scoutForm.cartoes_vermelhos}
                       onChange={(e) => setScoutForm({ ...scoutForm, cartoes_vermelhos: Number(e.target.value) })}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-red-400 font-bold focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-red-400 font-bold focus:outline-none focus:border-emerald-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-400 mb-1">🧤 Gols Sofridos (Goleiro)</label>
+                    <label className="block text-[11px] font-semibold text-[var(--md-sys-color-on-surface-variant)] mb-1">🧤 Gols Sofridos (Goleiro)</label>
                     <input
                       type="number"
                       min={0}
                       value={scoutForm.gols_sofridos_goleiro}
                       onChange={(e) => setScoutForm({ ...scoutForm, gols_sofridos_goleiro: Number(e.target.value) })}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-300 font-bold focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3 py-2 text-xs text-[var(--md-sys-color-on-surface-variant)] font-bold focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 </div>
@@ -3626,7 +3626,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                   id="scoutFoiMvp"
                   checked={scoutForm.foi_mvp}
                   onChange={(e) => setScoutForm({ ...scoutForm, foi_mvp: e.target.checked })}
-                  className="mt-0.5 rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-amber-500 w-4 h-4"
+                  className="mt-0.5 rounded border-[var(--md-sys-color-outline)] bg-[var(--md-sys-color-surface-container)] text-amber-500 focus:ring-amber-500 w-4 h-4"
                 />
                 <label htmlFor="scoutFoiMvp" className="cursor-pointer">
                   <div className="flex items-center gap-1.5 font-bold text-xs text-amber-300">
@@ -3639,11 +3639,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToMatch })
                 </label>
               </div>
 
-              <div className="pt-3 flex items-center justify-end gap-2 border-t border-zinc-800">
+              <div className="pt-3 flex items-center justify-end gap-2 border-t border-[var(--md-sys-color-outline-variant)]">
                 <button
                   type="button"
                   onClick={() => setModalScoutOpen(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-zinc-400 hover:text-zinc-200"
+                  className="px-3 py-1.5 rounded-xl text-xs text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
                 >
                   Cancelar
                 </button>
