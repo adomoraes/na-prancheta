@@ -1,5 +1,5 @@
 {
-  "version": "1.3.4",
+  "version": "1.3.6",
   "project": "na-prancheta",
   "user_name": "Ado",
   "chat_language": "pt-br",
@@ -8,19 +8,18 @@
   "doc_level": "detalhado",
   "output_folder": "_reversa_sdd",
   "forward_folder": "_reversa_forward",
-  "phase": "geracao",
+  "phase": "revisao",
   "completed": [
     "reconhecimento",
     "escavacao",
-    "interpretacao"
-  ],
-  "pending": [
+    "interpretacao",
     "geracao",
     "revisao"
   ],
+  "pending": [],
   "redator_progress": {
-    "last_completed": "_reversa_sdd/almoxarifado-patrimonio/contracts.md",
-    "total_completed": 11,
+    "last_completed": "_reversa_sdd/openapi/na-prancheta-api.yaml",
+    "total_completed": 37,
     "total_files": 37
   },
   "checkpoints": {
@@ -130,8 +129,8 @@
       ]
     },
     "reviewer": {
-      "completed_at": "2026-09-18T15:17:00-03:00",
-      "confidence_score": 97.5,
+      "completed_at": "2026-12-03T17:06:00-03:00",
+      "confidence_score": 97.1,
       "files": [
         "_reversa_sdd/questions.md",
         "_reversa_sdd/gaps.md",
@@ -144,6 +143,7 @@
     "opencode"
   ],
   "agents": [
+    "impeccable",
     "reversa",
     "reversa-add",
     "reversa-agents-help",
@@ -193,8 +193,12 @@
     "reversa-paradigm-advisor",
     "reversa-plan",
     "reversa-pre-spec",
+    "reversa-pricing",
+    "reversa-pricing-advisor",
     "reversa-pricing-estimate",
+    "reversa-pricing-product",
     "reversa-pricing-profile",
+    "reversa-pricing-research",
     "reversa-pricing-size",
     "reversa-principles",
     "reversa-prune",
@@ -315,6 +319,11 @@
     ".reversa/plan.md",
     ".reversa/version",
     ".reversa/_config/manifest.yaml",
-    ".agents/skills/reversa-forward-autonomous"
+    ".agents/skills/reversa-forward-autonomous",
+    ".agents/skills/impeccable",
+    ".agents/skills/reversa-pricing",
+    ".agents/skills/reversa-pricing-advisor",
+    ".agents/skills/reversa-pricing-product",
+    ".agents/skills/reversa-pricing-research"
   ]
 }

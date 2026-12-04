@@ -26,3 +26,16 @@
 ## 3. Regras Arquivadas
 
 *(Nenhuma regra arquivada nesta versão).*
+
+---
+
+## Histórico de re-extrações
+
+### Re-extração 2026-12-03 17:06
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| W002 | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| W003 | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| W004 | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |

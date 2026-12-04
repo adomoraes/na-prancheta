@@ -59,3 +59,7 @@ Todas as **12 ações atômicas** planejadas em `_reversa_forward/008-patrimonio
 - `_reversa_forward/008-patrimonio-uniformes-ux/investigation.md`
 - `_reversa_forward/008-patrimonio-uniformes-ux/legacy-impact.md`
 - `_reversa_forward/008-patrimonio-uniformes-ux/regression-watch.md`
+
+## Vigência
+
+Superado pela re-extração de 2026-12-03.

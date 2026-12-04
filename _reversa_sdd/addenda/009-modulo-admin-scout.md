@@ -24,3 +24,7 @@
 - **Suíte de Testes:** `backend/tests/Feature/AdminScoutTest.php` (8 testes, 48 asserções).
 - **Cobertura Total:** 65 testes passando (312 asserções) com 100% de sucesso.
 - **Frontend Build:** `npm run build` compilado sem erros.
+
+## Vigência
+
+Superado pela re-extração de 2026-12-03.

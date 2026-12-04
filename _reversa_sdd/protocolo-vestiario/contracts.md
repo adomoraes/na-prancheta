@@ -81,7 +81,7 @@ Calcula o tempo restante até o apito inicial (`data_partida` + `horario_inicio`
 |--------|----------|---------------|-----------|
 | `200 OK` | Partida encontrada e cronograma calculado | Objeto JSON acima | 🟢 CONFIRMADO |
 | `404 Not Found` | `id` inexistente na tabela `partidas` (`ModelNotFoundException`) | `{ "message": "No query results for model [App\\Models\\Partida] ..." }` | 🟢 CONFIRMADO |
-| `500 Internal Server Error` | `mock_time` com string inválida para `Carbon::parse` (sem validação prévia `date` no FormRequest) | Erro padrão de exceção Laravel | 🟡 INFERIDO |
+| `500 Internal Server Error` | `mock_time` com string inválida para `Carbon::parse` (sem validação prévia `date` no FormRequest) | Erro padrão de exceção Laravel | 🟢 CONFIRMADO (`PartidaController.php:50-52`) |
 
 ---
 

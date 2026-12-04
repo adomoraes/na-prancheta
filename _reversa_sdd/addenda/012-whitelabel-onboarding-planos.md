@@ -12,6 +12,7 @@ Vigente desde 2026-11-05.
 
 ---
 
+Superado pela re-extração de 2026-12-03.
 ## Resumo da entrega
 
 Introdução do modelo multi-tenant e whitelabel na plataforma Na Prancheta, permitindo o auto-cadastro guiado de múltiplas agremiações esportivas com período de avaliação gratuita (trial) de 14 dias sem exigência prévia de cartão de crédito, personalização dinâmica de identidade visual (escudo oficial, sigla e cores primária/secundária injetadas via CSS variables no `:root`), segregação de acesso para o perfil de Administrador da Agremiação (`gestor`), catálogo e contratação de planos recorrentes (`Amador`, `Campeão` e `Liga`) com checkout PIX Copia-e-Cola e conciliação via webhook idempotente, além de suporte técnico por personificação auditada para operadores globais `ROOT`. Foram concluídas **21 de 21 ações** planejadas em `actions.md` (registradas em `progress.jsonl`), mantendo 100% de compatibilidade com o clube fundador legado e com as rotas públicas de fichas de partida.

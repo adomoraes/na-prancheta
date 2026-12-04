@@ -41,16 +41,16 @@
 
 ## Fase 4: Geração 📝
 
-- [ ] **Redator** — Specs SDD por componente
-- [ ] **Redator** — OpenAPI (REST API Laravel 11)
-- [ ] **Redator** — User Stories (se aplicável)
-- [ ] **Redator** — Code/Spec Matrix
+- [x] **Redator** — Specs SDD por componente ✅
+- [x] **Redator** — OpenAPI (REST API Laravel 11) ✅
+- [x] **Redator** — User Stories (se aplicável) ✅
+- [x] **Redator** — Code/Spec Matrix ✅
 
 ## Fase 5: Revisão ✅
 
-- [ ] **Revisor** — Revisão cruzada de specs
-- [ ] **Revisor** — Resolução de lacunas com o usuário (perguntas em questions.md)
-- [ ] **Revisor** — Relatório de confiança final
+- [x] **Revisor** — Revisão cruzada de specs ✅
+- [x] **Revisor** — Resolução de lacunas com o usuário (perguntas em questions.md) ✅
+- [x] **Revisor** — Relatório de confiança final ✅
 
 ---
 

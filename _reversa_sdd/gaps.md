@@ -1,68 +1,56 @@
-# Inventário de Lacunas e Oportunidades Técnicas (Gaps) — na-prancheta
+# Relatório de Lacunas — na-prancheta
 
+> Gerado pelo Revisor em 2026-12-03  
 > Nível de Documentação: **Detalhado**  
-> Gerado pelo Revisor do Reversa em 2026-09-18  
-> Status pós-revisão humana: 🟢 **TODAS AS LACUNAS CRÍTICAS RESOLVIDAS / DIRECIONADAS**
+> Nota: As perguntas de validação humana (Perguntas 1–9 em [`questions.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/questions.md)) foram todas respondidas e integradas. Abaixo constam as lacunas técnicas e de alinhamento spec↔código remanescentes categorizadas por severidade.
 
 ---
 
-## 1. Visão Geral
+## 🔴 Crítico
 
-Este documento consolida o inventário de lacunas e decisões de arquitetura após a validação humana formal em [`_reversa_sdd/questions.md`](file:///home/adomoraes/projects/na-prancheta/_reversa_sdd/questions.md). Todas as pendências que bloqueavam entendimento de negócio foram resolvidas com o usuário Ado.
+1. **Alinhamento da `code-spec-matrix.md` com os 11 módulos**
+   - **Onde:** [`_reversa_sdd/traceability/code-spec-matrix.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/traceability/code-spec-matrix.md)
+   - **Descrição:** A matriz de rastreabilidade código↔spec ainda referencia apenas 7 módulos do frontend legado, sem incluir os 4 módulos adicionados na re-extração (`autenticacao-rbac`, `painel-admin-backoffice`, `whitelabel-assinaturas`, `landing-investidores-pwa`) nem os controllers/migrations Laravel do `backend/`.
 
----
-
-## 2. Status das Lacunas após Validação Humana
-
-### 🟢 Resolvidas como Decisão Arquitetural de Migração para Backend Real
-
-| ID Original | Módulo | Descrição | Resolução Validada com Usuário | Destino |
-|---|---|---|---|:---:|
-| **GAP-C-01** | `prancheta-tatica` | Volatilidade da Escalação Tática | A persistência definitiva da escalação tática será implementada na camada de backend durante a migração do sistema. | [`_reversa_migrate`](file:///home/adomoraes/projects/na-prancheta/_reversa_sdd) |
-| **GAP-C-02** | `tesoureiro-vaquinha` | Chave PIX Chumbada no Componente | A parametrização dinâmica de chaves PIX e rotação de tesoureiro será provida por endpoint de backend com banco de dados. | [`_reversa_migrate`](file:///home/adomoraes/projects/na-prancheta/_reversa_sdd) |
-| **GAP-C-03** | `almoxarifado-patrimonio` | Volatilidade do Checklist de Malas | A auditoria de fechamento de malas e liberação da resenha será persistida no banco de dados via backend. | [`_reversa_migrate`](file:///home/adomoraes/projects/na-prancheta/_reversa_sdd) |
+2. **Regras validadas que exigem implementação no backend**
+   - **Onde:** `tesoureiro-vaquinha`, `scout-pos-jogo`, `autenticacao-rbac`
+   - **Descrição:** Validações confirmadas pelo stakeholder em 2026-12-03 que ainda não estão aplicadas no código:
+     - Lançar débito automático no caixa quando a vaquinha encerrar abaixo da meta (`VaquinhaController::encerrarVaquinha`).
+     - Rejeitar com `422` scouts enviados para atletas não confirmados na partida (`ScoutController::salvarScout`).
+     - Restringir `dev-login` e `demo-google-token:` a `app()->environment('local', 'testing')` (`AuthController`).
 
 ---
 
-### 🟢 Resolvidas como Regras de Domínio Confirmadas (Prontas para Forward)
+## 🟡 Moderado
 
-| ID Original | Módulo | Descrição | Regra Formalizada pós-validação | Destino |
-|---|---|---|---|:---:|
-| **GAP-M-01** | `confirmacao-presenca` | Teto de Vagas e Lista de Espera | **RN-CP-05**: Implementar teto de confirmados na partida com transbordamento automático para `status: 'lista_espera'`. | `_reversa_forward` |
-| **GAP-M-04** | `scout-pos-jogo` | Exclusividade Estrita de MVP | **RN-SPJ-04**: Eleição de MVP estritamente única. `toggleMvp()` desmarca concorrentes automaticamente. | `_reversa_forward` |
-| **GAP-M-06** | `onboarding-elenco` | Validação de Camisa Única | **RN-OE-05**: Numeração de camisa é exclusiva por atleta no elenco ativo; duplicidades devem ser rejeitadas no formulário. | `_reversa_forward` |
+1. **Cronômetro do Vestiário com Relógio Real (`protocolo-vestiario`)**
+   - **Onde:** [`_reversa_sdd/protocolo-vestiario/design.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/protocolo-vestiario/design.md#L100), [`tasks.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/protocolo-vestiario/tasks.md#L60)
+   - **Descrição:** O componente `VestiarioTimeline.tsx` ainda usa contador regressivo local simulado (`useState(38)` decrementado a cada 15s) em vez de sincronizar com o endpoint `/protocolo-vestiario` ou `Date.now()` vs `evento.data_hora`.
+
+2. **Posicionamento Tático Dinâmico (`prancheta-tatica`)**
+   - **Onde:** [`_reversa_sdd/prancheta-tatica/design.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/prancheta-tatica/design.md#L130)
+   - **Descrição:** O posicionamento no gramado 4-3-3 depende da ordem do array (`slice`), sem vínculo com `posicao_principal` do atleta.
+
+3. **Campos de Súmula Ocultos na UI (`scout-pos-jogo`)**
+   - **Onde:** [`_reversa_sdd/scout-pos-jogo/design.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/scout-pos-jogo/design.md#L137-L138)
+   - **Descrição:** `cartao_vermelho` e `gols_sofridos` existem no schema de dados, mas não possuem controles de entrada em `ScoutPosJogo.tsx`; não há validação de coerência entre gols individuais e placar da partida.
+
+4. **Validação de Telefone e Pontualidade de Convidado (`onboarding-elenco`)**
+   - **Onde:** [`_reversa_sdd/onboarding-elenco/design.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/onboarding-elenco/design.md#L105-L106)
+   - **Descrição:** Campo WhatsApp sem máscara `(XX) XXXXX-XXXX` e pontualidade atribuída compulsoriamente como `"No Horário"` no modal de self-onboarding.
+
+5. **Conciliação PIX e Custo de Arbitragem (`tesoureiro-vaquinha`)**
+   - **Onde:** [`_reversa_sdd/tesoureiro-vaquinha/design.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/tesoureiro-vaquinha/design.md#L116)
+   - **Descrição:** Quitação da vaquinha depende de conferência visual manual do tesoureiro; UI exibe `custoArbitragem = 300.0` fixo enquanto o backend usa `partida.meta_arrecadacao_centavos`.
 
 ---
 
-### 🟡 Débitos Técnicos e Oportunidades de Refinamento (Severidade Baixa)
+## 🟢 Cosmético
 
-| ID | Módulo | Descrição | Evidência no Código | Sugestão de Melhoria |
-|---|---|---|---|---|
-| **GAP-L-01** | `scout-pos-jogo` | Campos de Súmula sem Interface | `src/types.ts:83,85` | Adicionar seletores para cartão vermelho e gols sofridos para goleiros. |
-| **GAP-L-02** | `onboarding-elenco` | Máscara de Telefone WhatsApp | `src/components/SelfOnboardingModal.tsx:131-137` | Aplicar máscara `(XX) XXXXX-XXXX` no input telefônico. |
-| **GAP-L-03** | `prancheta-tatica` | Notificações Nativas (`window.alert`) | `src/components/PranchetaTecnica.tsx:42,52` | Substituir `alert()` por componentes visuais de Toast/Modal. |
-| **GAP-M-02** | `prancheta-tatica` | Posicionamento Tático por Slice | `src/components/PranchetaTecnica.tsx:128` | Mapear nós do campo dinamicamente conforme `posicao_principal`. |
-| **GAP-M-03** | `tesoureiro-vaquinha` | Custo Fixo de Arbitragem | `src/components/TesoureiroColeta.tsx:38` | Parametrizar a meta de arbitragem na entidade `Evento`. |
+1. **Clique nos cards da timeline (`protocolo-vestiario`)**
+   - **Onde:** [`_reversa_sdd/protocolo-vestiario/design.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/protocolo-vestiario/design.md#L101)
+   - **Descrição:** `setSelectedProtocolPhase` altera estado local sem abrir modal ou gaveta dedicada na PoC.
 
----
-
-## 3. Matriz de Priorização Atualizada
-
-```mermaid
-quadrantChart
-    title Priorização Pós-Validação Humana
-    x-axis Baixo Esforço --> Alto Esforço
-    y-axis Baixo Impacto --> Alto Impacto
-    quadrant-1 Quick Wins (Implementar no Forward)
-    quadrant-2 Arquitetura de Migração (Backend Real)
-    quadrant-3 Melhorias Cosméticas
-    quadrant-4 Débito Técnico Moderado
-    "Exclusividade de MVP (RN-SPJ-04)": [0.20, 0.85]
-    "Camisa Única no Elenco (RN-OE-05)": [0.25, 0.80]
-    "Lista de Espera (RN-CP-05)": [0.35, 0.85]
-    "Backend: Persistência Tática": [0.80, 0.95]
-    "Backend: Chave PIX Dinâmica": [0.70, 0.90]
-    "Backend: Checklist Malas": [0.75, 0.90]
-    "Máscara Telefone": [0.15, 0.35]
-    "Substituir window.alert": [0.20, 0.40]
-```
+2. **Tasks de `localStorage` legadas em módulos já migrados para API**
+   - **Onde:** `prancheta-tatica/tasks.md`, `almoxarifado-patrimonio/tasks.md`
+   - **Descrição:** Alguns itens em `tasks.md` ainda citam persistência em `localStorage` da PoC original, embora o usuário já tenha definido na Pergunta 1 e 3 (`questions.md`) que persistências devem ser tratadas via backend real.

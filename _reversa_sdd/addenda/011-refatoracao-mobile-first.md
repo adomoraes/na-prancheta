@@ -12,6 +12,7 @@ Vigente desde 2026-10-02.
 
 ---
 
+Superado pela re-extração de 2026-12-03.
 ## Resumo da entrega
 
 Refatoração integral do frontend React 19 do Na Prancheta com foco **100% Mobile-First**, estabelecendo paradigmas de aplicativos nativos para uso à beira do gramado ou quadra. Implementação de uma **Bottom Navigation Bar fixa** com as 5 abas operacionais essenciais (`Vestiário`, `Presença`, `Tática`, `Caixa` e `Mais`), gaveta inferior deslizável (**`BottomSheet.tsx`**) para ações secundárias e almoxarifado/scouts, campo da **Prancheta Tática 4-3-3** com adaptação vertical fluida para larguras de 360px a 430px sem barra de rolagem horizontal, compactação do cabeçalho móvel (< 60px), alvos de toque rigorosamente ampliados para $\ge 48\times 48\text{px}$ (RN-04) e auto-ocultação da Bottom Bar sob teclado virtual móvel (`.keyboard-open` via `window.visualViewport`). Foram concluídas **11 de 11 ações** atômicas com a suíte de 72 testes de regressão do backend 100% verde (363 asserções) e build de produção Vite concluído sem erros.

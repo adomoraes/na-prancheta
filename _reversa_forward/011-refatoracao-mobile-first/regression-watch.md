@@ -26,3 +26,17 @@
 ## 3. Itens Arquivados
 
 <!-- Regras que foram superadas por features posteriores. -->
+
+---
+
+## Histórico de re-extrações
+
+### Re-extração 2026-12-03 17:06
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| W002 | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| W003 | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| W004 | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| W005 | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |

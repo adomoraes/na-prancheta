@@ -18,3 +18,17 @@
 - **Total de testes:** 82
 - **Asserções:** 425
 - **Status da suíte:** 100% Passando
+
+---
+
+## Histórico de re-extrações
+
+### Re-extração 2026-12-03 17:06
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| Tenant-Isolation | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| Clube-Fundador | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| Public-Partidas | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| Webhook-Idempotency | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |
+| Impersonate-RBAC | 🟢 verde | Regra preservada e confirmada na re-extração de 2026-12-03 em `_reversa_sdd/` |

@@ -54,3 +54,7 @@ Detalhes completos em: [`_reversa_forward/003-bloqueio-rotas-auth/regression-wat
 - `_reversa_forward/003-bloqueio-rotas-auth/legacy-impact.md`
 - `_reversa_forward/003-bloqueio-rotas-auth/regression-watch.md`
 - `_reversa_forward/003-bloqueio-rotas-auth/interfaces/api-guards.md`
+
+## Vigência
+
+Superado pela re-extração de 2026-12-03.
