@@ -74,7 +74,7 @@ export const LandingBusinessModel: React.FC<{ onOpenPitchModal: () => void }> = 
   ];
 
   return (
-    <section id="monetizacao" className="py-24 bg-zinc-950 relative border-t border-zinc-900 overflow-hidden">
+    <section id="monetizacao" className="py-24 bg-[var(--md-sys-color-surface)] relative border-t border-zinc-900 overflow-hidden">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         
@@ -86,7 +86,7 @@ export const LandingBusinessModel: React.FC<{ onOpenPitchModal: () => void }> = 
           <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-['Cabinet_Grotesk']">
             4 Motores de Receita Sinérgicos e Escaláveis
           </h2>
-          <p className="text-base sm:text-lg text-zinc-400 font-['Plus_Jakarta_Sans']">
+          <p className="text-base sm:text-lg text-[var(--md-sys-color-on-surface-variant)] font-['Plus_Jakarta_Sans']">
             Uma combinação única de SaaS B2B/B2C, infraestrutura de pagamentos e monetização de mídia no momento de maior paixão do usuário.
           </p>
         </div>
@@ -98,14 +98,14 @@ export const LandingBusinessModel: React.FC<{ onOpenPitchModal: () => void }> = 
             return (
               <div 
                 key={stream.id}
-                className="rounded-2xl bg-zinc-900/40 border border-zinc-800 p-6 sm:p-8 flex flex-col justify-between hover:border-zinc-700 transition-all hover:shadow-xl"
+                className="rounded-2xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] p-6 sm:p-8 flex flex-col justify-between hover:border-[var(--md-sys-color-outline)] transition-all hover:shadow-xl"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className={`p-3 rounded-xl border ${stream.color}`}>
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 font-bold uppercase">
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline)] text-[var(--md-sys-color-on-surface-variant)] font-bold uppercase">
                       {stream.badge}
                     </span>
                   </div>
@@ -119,13 +119,13 @@ export const LandingBusinessModel: React.FC<{ onOpenPitchModal: () => void }> = 
                     </div>
                   </div>
 
-                  <p className="text-sm text-zinc-400 leading-relaxed">
+                  <p className="text-sm text-[var(--md-sys-color-on-surface-variant)] leading-relaxed">
                     {stream.description}
                   </p>
 
-                  <div className="pt-3 border-t border-zinc-800/80 space-y-2">
+                  <div className="pt-3 border-t border-[var(--md-sys-color-outline-variant)] space-y-2">
                     {stream.features.map((feat, i) => (
-                      <div key={i} className="flex items-start gap-2.5 text-xs text-zinc-300">
+                      <div key={i} className="flex items-start gap-2.5 text-xs text-[var(--md-sys-color-on-surface-variant)]">
                         <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </div>
@@ -133,8 +133,8 @@ export const LandingBusinessModel: React.FC<{ onOpenPitchModal: () => void }> = 
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-zinc-800/60 flex items-center justify-between text-xs">
-                  <span className="text-zinc-500 font-mono">Alta Margem de Contribuição</span>
+                <div className="mt-6 pt-4 border-t border-[var(--md-sys-color-outline-variant)] flex items-center justify-between text-xs">
+                  <span className="text-[var(--md-sys-color-outline)] font-mono">Alta Margem de Contribuição</span>
                   <span className="text-emerald-400 font-bold">LTV/CAC &gt; 5x</span>
                 </div>
               </div>
@@ -148,7 +148,7 @@ export const LandingBusinessModel: React.FC<{ onOpenPitchModal: () => void }> = 
             <h4 className="text-lg font-bold text-white font-['Cabinet_Grotesk']">
               Quer ver a modelagem financeira completa e unit economics detalhados?
             </h4>
-            <p className="text-xs sm:text-sm text-zinc-400">
+            <p className="text-xs sm:text-sm text-[var(--md-sys-color-on-surface-variant)]">
               Disponibilizamos o One-Pager Financeiro, projeção de cohort e CAC/LTV para fundos e investidores qualificados.
             </p>
           </div>

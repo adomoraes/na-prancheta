@@ -207,36 +207,36 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-md bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-950/60">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)]">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
               <Shield className="w-4 h-4 text-emerald-400" />
             </div>
             <div>
-              <h3 className="font-extrabold text-sm sm:text-base text-zinc-100 font-['Cabinet_Grotesk',sans-serif]">
+              <h3 className="font-extrabold text-sm sm:text-base text-[var(--md-sys-color-on-surface)] font-['Cabinet_Grotesk',sans-serif]">
                 Acesso ao Vestiário
               </h3>
-              <p className="text-[11px] text-zinc-400">Autenticação e Responsabilidade</p>
+              <p className="text-[11px] text-[var(--md-sys-color-on-surface-variant)]">Autenticação e Responsabilidade</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition"
+            className="p-1 rounded-lg text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)] hover:bg-[var(--md-sys-color-surface-container-high)] transition"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tabs de Seleção */}
-        <div className="grid grid-cols-3 border-b border-zinc-800/80 bg-zinc-950/40 text-xs font-semibold p-1 gap-1">
+        <div className="grid grid-cols-3 border-b border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface)] text-xs font-semibold p-1 gap-1">
           <button
             onClick={() => setTab('google')}
             className={`py-2 rounded-lg transition flex items-center justify-center gap-1.5 ${
               tab === 'google'
-                ? 'bg-zinc-800 text-zinc-100 shadow-sm'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface)] shadow-sm'
+                : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]'
             }`}
           >
             <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
@@ -264,8 +264,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             onClick={() => setTab('credenciais')}
             className={`py-2 rounded-lg transition flex items-center justify-center gap-1.5 ${
               tab === 'credenciais'
-                ? 'bg-zinc-800 text-zinc-100 shadow-sm'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface)] shadow-sm'
+                : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]'
             }`}
           >
             <Lock className="w-3.5 h-3.5" />
@@ -276,8 +276,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             onClick={() => setTab('dev')}
             className={`py-2 rounded-lg transition flex items-center justify-center gap-1.5 ${
               tab === 'dev'
-                ? 'bg-zinc-800 text-emerald-400 shadow-sm'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[var(--md-sys-color-surface-container-high)] text-emerald-400 shadow-sm'
+                : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
@@ -297,7 +297,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
           {/* TAB 1: LOGIN GOOGLE */}
           {tab === 'google' && (
             <div className="space-y-4 text-center">
-              <p className="text-xs text-zinc-400 leading-relaxed">
+              <p className="text-xs text-[var(--md-sys-color-on-surface-variant)] leading-relaxed">
                 Acesse o sistema com sua conta do Google com um clique. Seu perfil e permissões
                 serão associados automaticamente.
               </p>
@@ -309,22 +309,22 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
 
               {/* Botão de Contingência / Simulação se Client ID não configurado no console */}
               {!googleClientId && (
-                <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-left space-y-2.5">
+                <div className="p-3.5 rounded-xl bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] text-left space-y-2.5">
                   <div className="flex items-center gap-1.5 text-amber-400 text-xs font-semibold">
                     <AlertCircle className="w-4 h-4" />
                     <span>Configuração do Google Client ID</span>
                   </div>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-[11px] text-[var(--md-sys-color-on-surface-variant)]">
                     Para habilitar o pop-up real do Google em produção, defina{' '}
-                    <code className="bg-zinc-900 px-1 py-0.5 rounded text-zinc-200">
+                    <code className="bg-[var(--md-sys-color-surface-container)] px-1 py-0.5 rounded text-[var(--md-sys-color-on-surface)]">
                       VITE_GOOGLE_CLIENT_ID
                     </code>{' '}
-                    no arquivo <code className="bg-zinc-900 px-1 py-0.5 rounded text-zinc-200">.env</code>.
+                    no arquivo <code className="bg-[var(--md-sys-color-surface-container)] px-1 py-0.5 rounded text-[var(--md-sys-color-on-surface)]">.env</code>.
                   </p>
                   <button
                     onClick={() => handleDemoGoogleLogin('atleta')}
                     disabled={isSubmitting}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] text-xs font-semibold text-zinc-100 transition border border-zinc-700 shadow-sm"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[var(--md-sys-color-surface-container-high)] hover:bg-[var(--md-sys-color-surface-container-highest)] active:scale-[0.98] text-xs font-semibold text-[var(--md-sys-color-on-surface)] transition border border-[var(--md-sys-color-outline)] shadow-sm"
                   >
                     <svg className="w-4 h-4" viewBox="0 0 24 24">
                       <path
@@ -355,7 +355,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
           {tab === 'credenciais' && (
             <form onSubmit={handleCredentialsSubmit} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-medium text-zinc-300 mb-1">
+                <label className="block text-xs font-medium text-[var(--md-sys-color-on-surface-variant)] mb-1">
                   Telefone ou E-mail
                 </label>
                 <div className="relative">
@@ -364,31 +364,31 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                     value={loginInput}
                     onChange={(e) => setLoginInput(e.target.value)}
                     placeholder="11987654321 ou lucao@naprancheta.com.br"
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--md-sys-color-on-surface)] placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50"
                   />
-                  <Mail className="w-4 h-4 text-zinc-500 absolute right-3.5 top-3" />
+                  <Mail className="w-4 h-4 text-[var(--md-sys-color-outline)] absolute right-3.5 top-3" />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-300 mb-1">Senha</label>
+                <label className="block text-xs font-medium text-[var(--md-sys-color-on-surface-variant)] mb-1">Senha</label>
                 <div className="relative">
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50 pr-10"
+                    className="w-full bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--md-sys-color-on-surface)] placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50 pr-10"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-2.5 text-zinc-500 hover:text-zinc-300 p-0.5"
+                    className="absolute right-3 top-2.5 text-[var(--md-sys-color-outline)] hover:text-[var(--md-sys-color-on-surface-variant)] p-0.5"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
-                <p className="text-[10px] text-zinc-500 mt-1">
+                <p className="text-[10px] text-[var(--md-sys-color-outline)] mt-1">
                   💡 Senha padrão do elenco de demonstração: <code>na-prancheta-2026</code>
                 </p>
               </div>
@@ -406,7 +406,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
           {/* TAB 3: PERFIS RÁPIDOS DE DEMO */}
           {tab === 'dev' && (
             <div className="space-y-2">
-              <p className="text-xs text-zinc-400 mb-2">
+              <p className="text-xs text-[var(--md-sys-color-on-surface-variant)] mb-2">
                 Selecione um perfil de teste para testar o direcionamento de responsabilidades no
                 vestiário:
               </p>
@@ -418,20 +418,20 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                       key={p.role}
                       onClick={() => handleDevLogin(p.role)}
                       disabled={isSubmitting}
-                      className={`w-full flex items-center justify-between p-2.5 rounded-xl bg-zinc-950/70 border ${p.border} transition text-left active:scale-[0.99]`}
+                      className={`w-full flex items-center justify-between p-2.5 rounded-xl bg-[var(--md-sys-color-surface)] border ${p.border} transition text-left active:scale-[0.99]`}
                     >
                       <div className="flex items-center gap-3">
                         <img
                           src={p.avatar}
                           alt={p.nome}
-                          className="w-9 h-9 rounded-full object-cover border border-zinc-700"
+                          className="w-9 h-9 rounded-full object-cover border border-[var(--md-sys-color-outline)]"
                         />
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-bold text-zinc-100">{p.apelido}</span>
-                            <span className="text-[11px] text-zinc-500">({p.nome})</span>
+                            <span className="text-xs font-bold text-[var(--md-sys-color-on-surface)]">{p.apelido}</span>
+                            <span className="text-[11px] text-[var(--md-sys-color-outline)]">({p.nome})</span>
                           </div>
-                          <p className="text-[10px] text-zinc-400">{p.funcao}</p>
+                          <p className="text-[10px] text-[var(--md-sys-color-on-surface-variant)]">{p.funcao}</p>
                         </div>
                       </div>
                       <div className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${p.color} border border-current/20 flex items-center gap-1`}>

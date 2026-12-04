@@ -1,16 +1,170 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Material Design 3 (M3) — Design Tokens & Tonal Surfaces
+   Reference: https://m3.material.io/
+   Seed: #10B981 (Gramado / Esmeralda)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Color Roles — Primary */
+  --md-sys-color-primary: #78dcaa;
+  --md-sys-color-on-primary: #003823;
+  --md-sys-color-primary-container: #005235;
+  --md-sys-color-on-primary-container: #94f9c5;
+
+  /* Color Roles — Secondary */
+  --md-sys-color-secondary: #b4ccb9;
+  --md-sys-color-on-secondary: #203527;
+  --md-sys-color-secondary-container: #364b3d;
+  --md-sys-color-on-secondary-container: #d0e8d5;
+
+  /* Color Roles — Tertiary (Alertas T-35, PIX, Destaques) */
+  --md-sys-color-tertiary: #f3c476;
+  --md-sys-color-on-tertiary: #422c00;
+  --md-sys-color-tertiary-container: #5f4100;
+  --md-sys-color-on-tertiary-container: #ffdea8;
+
+  /* Color Roles — Error */
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+
+  /* Surface Tonal Hierarchy */
+  --md-sys-color-surface: #0f1512;
+  --md-sys-color-surface-dim: #0f1512;
+  --md-sys-color-surface-bright: #353b37;
+  --md-sys-color-surface-container-lowest: #0a0f0d;
+  --md-sys-color-surface-container-low: #171d1a;
+  --md-sys-color-surface-container: #1b211e;
+  --md-sys-color-surface-container-high: #262c28;
+  --md-sys-color-surface-container-highest: #303633;
+
+  /* Content & Outlines */
+  --md-sys-color-on-surface: #dee4df;
+  --md-sys-color-on-surface-variant: #bfc9c2;
+  --md-sys-color-outline: #89938c;
+  --md-sys-color-outline-variant: #3f4943;
+
+  /* Inverse (Snackbars / Tooltips) */
+  --md-sys-color-inverse-surface: #dee4df;
+  --md-sys-color-inverse-on-surface: #2c322e;
+  --md-sys-color-inverse-primary: #006c47;
+  --md-sys-color-scrim: #000000;
+
+  /* Elevation Shadows */
+  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px 1px rgba(0, 0, 0, 0.22);
+  --md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 6px 2px rgba(0, 0, 0, 0.24);
+  --md-sys-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.26), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Color Roles — Primary */
+  --md-sys-color-primary: #006c47;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #94f9c5;
+  --md-sys-color-on-primary-container: #002113;
+
+  /* Color Roles — Secondary */
+  --md-sys-color-secondary: #4d6354;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #d0e8d5;
+  --md-sys-color-on-secondary-container: #0a1f14;
+
+  /* Color Roles — Tertiary */
+  --md-sys-color-tertiary: #7d5700;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffdea8;
+  --md-sys-color-on-tertiary-container: #271900;
+
+  /* Color Roles — Error */
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+
+  /* Surface Tonal Hierarchy */
+  --md-sys-color-surface: #f5fbf5;
+  --md-sys-color-surface-dim: #d6dcd6;
+  --md-sys-color-surface-bright: #f5fbf5;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #eff5ef;
+  --md-sys-color-surface-container: #e9efea;
+  --md-sys-color-surface-container-high: #e4eae4;
+  --md-sys-color-surface-container-highest: #dee4df;
+
+  /* Content & Outlines */
+  --md-sys-color-on-surface: #171d1a;
+  --md-sys-color-on-surface-variant: #3f4943;
+  --md-sys-color-outline: #707973;
+  --md-sys-color-outline-variant: #bfc9c2;
+
+  /* Inverse */
+  --md-sys-color-inverse-surface: #2c322e;
+  --md-sys-color-inverse-on-surface: #ecf2ec;
+  --md-sys-color-inverse-primary: #78dcaa;
+  --md-sys-color-scrim: #000000;
+
+  /* Elevation Shadows */
+  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.14), 0 1px 3px 1px rgba(0, 0, 0, 0.08);
+  --md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.14), 0 2px 6px 2px rgba(0, 0, 0, 0.10);
+  --md-sys-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+:root {
+  /* M3 Typography */
+  --md-sys-typescale-brand: 'Outfit', 'Roboto', system-ui, sans-serif;
+  --md-sys-typescale-plain: 'Roboto', system-ui, -apple-system, sans-serif;
+
+  /* M3 Shape Scale */
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* M3 Motion */
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Safe Area */
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+}
+
 @layer base {
   body {
-    background-color: #09090b; /* zinc-950 */
-    color: #f4f4f5; /* zinc-100 */
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--md-sys-typescale-plain);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    transition: background-color 200ms var(--md-sys-motion-easing-standard),
+                color 200ms var(--md-sys-motion-easing-standard);
   }
 
-  /* Custom Sleek Scrollbar */
+  ::selection {
+    background-color: color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  /* Focus ring M3 */
+  :focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Custom Scrollbar themed to M3 */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -19,48 +173,78 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #27272a; /* zinc-800 */
+    background: var(--md-sys-color-outline-variant);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46; /* zinc-700 */
+    background: var(--md-sys-color-outline);
   }
 
-  /* Mobile-first Safe Area & Touch Enhancements */
-  :root {
-    --sat: env(safe-area-inset-top, 0px);
-    --sar: env(safe-area-inset-right, 0px);
-    --sab: env(safe-area-inset-bottom, 0px);
-    --sal: env(safe-area-inset-left, 0px);
+  .font-m3-display {
+    font-family: var(--md-sys-typescale-brand);
   }
 
-  /* Safe Area paddings */
   .pt-safe {
     padding-top: max(env(safe-area-inset-top, 0px), 8px);
   }
   .pb-safe {
-    padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
   }
   .pb-safe-nav {
-    padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 12px) + 68px);
+    padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 12px) + 84px);
   }
 
-  /* Thumb-friendly Touch Targets (RN-04) */
   .touch-target {
     min-height: 48px;
     min-width: 48px;
   }
 
-  /* Keyboard-open state to auto-hide bottom navigation */
   .keyboard-open .mobile-bottom-nav {
     transform: translateY(100%);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease-out;
+    transition: transform 0.2s var(--md-sys-motion-easing-emphasized), opacity 0.15s ease-out;
   }
 
-  /* Mobile bottom bar smooth transition */
   .mobile-bottom-nav {
-    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease-in-out;
+    transition: transform 0.25s var(--md-sys-motion-easing-emphasized), opacity 0.2s ease-in-out;
   }
+}
+
+/* M3 State Layers & Semantic Utility Classes */
+.m3-surface {
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+.m3-surface-container-low {
+  background-color: var(--md-sys-color-surface-container-low);
+}
+.m3-surface-container {
+  background-color: var(--md-sys-color-surface-container);
+}
+.m3-surface-container-high {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+.m3-surface-container-highest {
+  background-color: var(--md-sys-color-surface-container-highest);
+}
+
+.m3-state-layer {
+  position: relative;
+  overflow: hidden;
+}
+.m3-state-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms var(--md-sys-motion-easing-standard);
+}
+.m3-state-layer:hover::after {
+  opacity: 0.08;
+}
+.m3-state-layer:active::after {
+  opacity: 0.12;
 }

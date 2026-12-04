@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { NivelAcesso, TenantBranding } from '../types';
 import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
 import {
   Shield,
   Clock,
@@ -21,6 +22,8 @@ import {
   CreditCard,
   Building2,
   AlertTriangle,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { api } from '../services/api';
 
@@ -38,45 +41,14 @@ interface HeaderProps {
   onOpenClubOnboarding?: () => void;
 }
 
-const ROLE_CONFIG: Record<
-  NivelAcesso,
-  { label: string; badgeClass: string; icon: any }
-> = {
-  atleta: {
-    label: 'Atleta',
-    badgeClass: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-    icon: Users,
-  },
-  tecnico: {
-    label: 'Comissão Técnica',
-    badgeClass: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
-    icon: Clock,
-  },
-  financeiro: {
-    label: 'Tesoureiro do Dia',
-    badgeClass: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
-    icon: DollarSign,
-  },
-  almoxarifado: {
-    label: 'Almoxarifado',
-    badgeClass: 'bg-pink-500/10 text-pink-400 border-pink-500/30',
-    icon: Package,
-  },
-  geral: {
-    label: 'Diretoria / Geral',
-    badgeClass: 'bg-purple-500/10 text-purple-300 border-purple-500/30 font-extrabold',
-    icon: Shield,
-  },
-  root: {
-    label: 'ROOT / Master',
-    badgeClass: 'bg-rose-500/10 text-rose-300 border-rose-500/30 font-extrabold',
-    icon: Shield,
-  },
-  gestor: {
-    label: 'Gestor da Agremiação',
-    badgeClass: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30 font-extrabold',
-    icon: Shield,
-  },
+const ROLE_CONFIG: Record<NivelAcesso, { label: string; icon: any }> = {
+  atleta: { label: 'Atleta', icon: Users },
+  tecnico: { label: 'Comissão Técnica', icon: Clock },
+  financeiro: { label: 'Tesoureiro do Dia', icon: DollarSign },
+  almoxarifado: { label: 'Almoxarifado', icon: Package },
+  geral: { label: 'Diretoria / Geral', icon: Shield },
+  root: { label: 'ROOT / Master', icon: Shield },
+  gestor: { label: 'Gestor da Agremiação', icon: Shield },
 };
 
 export const Header: React.FC<HeaderProps> = ({
@@ -93,13 +65,13 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenClubOnboarding,
 }) => {
   const { user, isAuthenticated, activeRole, setActiveRole, logout, openLoginModal } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   const roleMeta = ROLE_CONFIG[activeRole] || ROLE_CONFIG.atleta;
   const RoleIcon = roleMeta.icon;
 
-  // Fecha o menu de perfil ao clicar fora
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -111,15 +83,24 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800/80 text-zinc-100 px-3 sm:px-4 py-2 sm:py-3 shadow-sm pt-safe">
-      <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3 h-12 sm:h-auto">
+    <header
+      style={{
+        backgroundColor: 'var(--md-sys-color-surface-container)',
+        color: 'var(--md-sys-color-on-surface)',
+        borderColor: 'var(--md-sys-color-outline-variant)',
+      }}
+      className="sticky top-0 z-30 border-b px-3 sm:px-6 h-16 flex items-center pt-safe"
+    >
+      <div className="w-full max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
         {/* Brand & Status */}
-        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <div className="flex items-center gap-3 min-w-0">
           <div
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center overflow-hidden shadow-sm shrink-0"
+            className="w-10 h-10 rounded-xl border flex items-center justify-center overflow-hidden shrink-0"
             style={{
-              backgroundColor: tenant?.cor_primaria ? `${tenant.cor_primaria}25` : '#18181b',
-              borderColor: tenant?.cor_secundaria || '#27272a',
+              backgroundColor: tenant?.cor_primaria
+                ? `${tenant.cor_primaria}22`
+                : 'var(--md-sys-color-primary-container)',
+              borderColor: tenant?.cor_secundaria || 'var(--md-sys-color-outline-variant)',
             }}
           >
             {tenant?.escudo_url ? (
@@ -133,81 +114,122 @@ export const Header: React.FC<HeaderProps> = ({
               />
             ) : (
               <Shield
-                className="w-4 h-4 sm:w-5 sm:h-5"
-                style={{ color: tenant?.cor_primaria || '#34d399' }}
+                className="w-5 h-5"
+                style={{ color: tenant?.cor_primaria || 'var(--md-sys-color-on-primary-container)' }}
               />
             )}
           </div>
+
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <h1 className="font-extrabold text-sm sm:text-lg tracking-tight text-zinc-100 font-['Cabinet_Grotesk',sans-serif] truncate">
+            <div className="flex items-center gap-2">
+              <h1 className="font-m3-display font-bold text-base sm:text-xl tracking-tight truncate">
                 {tenant?.nome || 'Na Prancheta'}
               </h1>
+
               {tenant?.sigla && (
                 <span
-                  className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded"
+                  className="text-[11px] uppercase font-semibold tracking-wider px-2 py-0.5 rounded-md"
                   style={{
-                    backgroundColor: `${tenant.cor_primaria || '#16a34a'}25`,
-                    color: tenant.cor_primaria || '#34d399',
+                    backgroundColor: 'var(--md-sys-color-secondary-container)',
+                    color: 'var(--md-sys-color-on-secondary-container)',
                   }}
                 >
                   {tenant.sigla}
                 </span>
               )}
+
               {tenant?.status === 'trial' && onOpenPlans && (
                 <button
                   type="button"
                   onClick={onOpenPlans}
-                  className="text-[9px] font-bold tracking-wide px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 transition cursor-pointer flex items-center gap-1"
+                  style={{
+                    backgroundColor: 'var(--md-sys-color-tertiary-container)',
+                    color: 'var(--md-sys-color-on-tertiary-container)',
+                  }}
+                  className="m3-state-layer text-[11px] font-medium px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                   title="Clique para ver planos de assinatura"
                 >
-                  <Clock className="w-2.5 h-2.5" />
+                  <Clock className="w-3 h-3" />
                   <span>Trial {tenant.dias_restantes_trial ?? 14}d</span>
                 </button>
               )}
+
               {tenant?.is_suspenso && onOpenPlans && (
                 <button
                   type="button"
                   onClick={onOpenPlans}
-                  className="text-[9px] font-bold tracking-wide px-1.5 py-0.5 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/30 hover:bg-rose-500/20 transition cursor-pointer flex items-center gap-1 animate-pulse"
+                  style={{
+                    backgroundColor: 'var(--md-sys-color-error-container)',
+                    color: 'var(--md-sys-color-on-error-container)',
+                  }}
+                  className="m3-state-layer text-[11px] font-medium px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                   title="Assinatura suspensa. Clique para regularizar"
                 >
-                  <AlertTriangle className="w-2.5 h-2.5" />
+                  <AlertTriangle className="w-3 h-3" />
                   <span>Suspenso</span>
                 </button>
               )}
+
               <span
-                className={`text-[9px] font-semibold tracking-wide px-1.5 sm:px-2 py-0.5 rounded-full flex items-center gap-1 border shrink-0 ${
-                  apiConnected
-                    ? 'bg-emerald-950/40 text-emerald-400 border-emerald-500/30'
-                    : 'bg-amber-950/40 text-amber-400 border-amber-500/30'
-                }`}
+                style={{
+                  backgroundColor: apiConnected
+                    ? 'var(--md-sys-color-primary-container)'
+                    : 'var(--md-sys-color-tertiary-container)',
+                  color: apiConnected
+                    ? 'var(--md-sys-color-on-primary-container)'
+                    : 'var(--md-sys-color-on-tertiary-container)',
+                }}
+                className="text-[11px] font-medium px-2 py-0.5 rounded-full flex items-center gap-1.5 shrink-0"
                 title={
                   apiConnected
-                    ? 'Conectado à API Laravel 11 com PostgreSQL 16'
+                    ? 'Conectado à API Laravel 11'
                     : 'Modo de contingência LocalStorage'
                 }
               >
                 <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    apiConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
-                  }`}
-                ></span>
-                <span className="hidden sm:inline">{apiConnected ? 'Laravel 11 + PG16' : 'Offline'}</span>
+                  style={{
+                    backgroundColor: apiConnected
+                      ? 'var(--md-sys-color-primary)'
+                      : 'var(--md-sys-color-tertiary)',
+                  }}
+                  className="w-1.5 h-1.5 rounded-full"
+                />
+                <span className="hidden sm:inline">{apiConnected ? 'Online' : 'Offline'}</span>
               </span>
             </div>
-            <p className="hidden sm:block text-xs text-zinc-400">
+
+            <p
+              className="hidden sm:block text-xs truncate"
+              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+            >
               {tenant?.modalidade || 'Gestão Esportiva & Vestiário Amador'}
             </p>
           </div>
         </div>
 
-        {/* Auth Profile Widget & Quick Actions */}
-        <div className="flex items-center gap-2 justify-end">
+        {/* Actions */}
+        <div className="flex items-center gap-1.5 sm:gap-2 justify-end">
+          {/* M3 Theme Toggle (Icon Button) */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Alternar para tema claro' : 'Alternar para tema escuro'}
+            title={theme === 'dark' ? 'Tema Claro (M3 Light)' : 'Tema Escuro (M3 Dark)'}
+            style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+            className="m3-state-layer w-10 h-10 rounded-full flex items-center justify-center cursor-pointer"
+          >
+            {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          </button>
+
           {canInstallPwa && onInstallPwa && (
             <button
+              type="button"
               onClick={onInstallPwa}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold transition active:scale-95 whitespace-nowrap"
+              style={{
+                backgroundColor: 'var(--md-sys-color-secondary-container)',
+                color: 'var(--md-sys-color-on-secondary-container)',
+              }}
+              className="m3-state-layer inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer"
               title="Instalar Na Prancheta no seu dispositivo"
             >
               <Download className="w-3.5 h-3.5" />
@@ -215,129 +237,202 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           )}
 
-          {/* Botão de Acesso Exclusivo para ROOT */}
           {user?.role === 'root' && onToggleAdminView && (
             <button
+              type="button"
               onClick={onToggleAdminView}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition active:scale-95 border ${
+              style={{
+                backgroundColor:
+                  currentView === 'admin'
+                    ? 'var(--md-sys-color-secondary-container)'
+                    : 'var(--md-sys-color-error-container)',
+                color:
+                  currentView === 'admin'
+                    ? 'var(--md-sys-color-on-secondary-container)'
+                    : 'var(--md-sys-color-on-error-container)',
+              }}
+              className="m3-state-layer inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-medium cursor-pointer"
+              title={
                 currentView === 'admin'
-                  ? 'bg-zinc-800 text-emerald-400 border-zinc-700 hover:bg-zinc-700'
-                  : 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border-rose-500/40 shadow-sm'
-              }`}
-              title={currentView === 'admin' ? 'Voltar para a Ficha do Jogo' : 'Abrir Painel Administrativo ROOT'}
+                  ? 'Voltar para a Ficha do Jogo'
+                  : 'Abrir Painel Administrativo ROOT'
+              }
             >
               <Settings2 className="w-3.5 h-3.5" />
               <span>{currentView === 'admin' ? 'Ver Jogo' : 'Painel Admin'}</span>
             </button>
           )}
 
-          {/* Botão de Retorno para a Vitrine Comercial & Investidores */}
           {onGoToLanding && (
             <button
+              type="button"
               onClick={onGoToLanding}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-700/80 text-xs font-semibold transition active:scale-95 shadow-sm"
+              style={{
+                borderColor: 'var(--md-sys-color-outline)',
+                color: 'var(--md-sys-color-on-surface)',
+              }}
+              className="m3-state-layer inline-flex items-center gap-1.5 h-9 px-3 rounded-full border text-xs font-medium cursor-pointer"
               title="Voltar para a Landing Page Comercial & Tese para Investidores"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span className="hidden md:inline">Vitrine Comercial</span>
-              <span className="md:hidden">Vitrine</span>
+              <Sparkles className="w-3.5 h-3.5" style={{ color: 'var(--md-sys-color-tertiary)' }} />
+              <span className="hidden md:inline">Vitrine</span>
             </button>
           )}
 
           {onOpenClubOnboarding && (
             <button
+              type="button"
               onClick={onOpenClubOnboarding}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 text-xs font-semibold transition active:scale-95"
+              style={{
+                borderColor: 'var(--md-sys-color-outline-variant)',
+                color: 'var(--md-sys-color-on-surface)',
+              }}
+              className="m3-state-layer hidden lg:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border text-xs font-medium cursor-pointer"
               title="Cadastrar nova agremiação no Na Prancheta"
             >
-              <Building2 className="w-3.5 h-3.5 text-emerald-400" />
+              <Building2 className="w-3.5 h-3.5" style={{ color: 'var(--md-sys-color-primary)' }} />
               <span>Novo Clube</span>
             </button>
           )}
 
           <button
+            type="button"
             onClick={onOpenOnboarding}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 text-xs font-semibold transition"
+            style={{
+              backgroundColor: 'var(--md-sys-color-secondary-container)',
+              color: 'var(--md-sys-color-on-secondary-container)',
+            }}
+            className="m3-state-layer hidden sm:inline-flex md:hidden items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-medium cursor-pointer"
           >
-            <UserPlus className="w-3.5 h-3.5 text-zinc-400" />
+            <UserPlus className="w-3.5 h-3.5" />
             <span>Novo Atleta</span>
           </button>
 
-          {/* Autenticado vs Não Autenticado */}
           {isAuthenticated && user ? (
             <div className="relative" ref={menuRef}>
               <button
+                type="button"
                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                className="flex items-center gap-2 p-1.5 pl-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition active:scale-[0.98]"
+                style={{
+                  backgroundColor: 'var(--md-sys-color-surface-container-high)',
+                  borderColor: 'var(--md-sys-color-outline-variant)',
+                }}
+                className="m3-state-layer flex items-center gap-2 p-1 pr-2.5 rounded-full border cursor-pointer"
               >
                 {user.avatar_url ? (
                   <img
                     src={user.avatar_url}
                     alt={user.name}
-                    className="w-7 h-7 rounded-lg object-cover border border-zinc-700"
+                    className="w-8 h-8 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-7 h-7 rounded-lg bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 flex items-center justify-center font-bold text-xs">
+                  <div
+                    style={{
+                      backgroundColor: 'var(--md-sys-color-primary-container)',
+                      color: 'var(--md-sys-color-on-primary-container)',
+                    }}
+                    className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs"
+                  >
                     {user.name.charAt(0).toUpperCase()}
                   </div>
                 )}
 
                 <div className="text-left hidden sm:block">
-                  <div className="text-xs font-bold text-zinc-200 leading-tight flex items-center gap-1.5">
-                    <span>{user.atleta?.apelido || user.name.split(' ')[0]}</span>
+                  <div className="text-xs font-semibold leading-tight">
+                    {user.atleta?.apelido || user.name.split(' ')[0]}
                   </div>
                   <div
-                    className={`inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.2 rounded-full border ${roleMeta.badgeClass}`}
+                    className="text-[10px] font-medium leading-tight flex items-center gap-1"
+                    style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
                   >
                     <RoleIcon className="w-2.5 h-2.5" />
                     <span>{roleMeta.label}</span>
                   </div>
                 </div>
 
-                <ChevronDown className="w-3.5 h-3.5 text-zinc-400 ml-0.5" />
+                <ChevronDown
+                  className="w-3.5 h-3.5"
+                  style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+                />
               </button>
 
-              {/* Dropdown Menu */}
+              {/* M3 Menu */}
               {isUserMenuOpen && (
-                <div className="absolute right-0 mt-2 w-64 bg-zinc-900 border border-zinc-800 rounded-xl shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="p-2 border-b border-zinc-800/80 mb-1">
-                    <p className="text-xs font-bold text-zinc-100">{user.name}</p>
-                    <p className="text-[11px] text-zinc-400 truncate">
+                <div
+                  style={{
+                    backgroundColor: 'var(--md-sys-color-surface-container)',
+                    color: 'var(--md-sys-color-on-surface)',
+                    borderColor: 'var(--md-sys-color-outline-variant)',
+                    boxShadow: 'var(--md-sys-elevation-2)',
+                  }}
+                  className="absolute right-0 mt-2 w-68 rounded-2xl border p-2 z-50"
+                >
+                  <div
+                    className="p-2.5 border-b mb-1"
+                    style={{ borderColor: 'var(--md-sys-color-outline-variant)' }}
+                  >
+                    <p className="text-xs font-semibold">{user.name}</p>
+                    <p
+                      className="text-[11px] truncate"
+                      style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+                    >
                       {user.email || user.phone || 'Sem e-mail cadastrado'}
                     </p>
                     <div className="mt-2 flex items-center gap-1.5">
-                      <span className="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider">
-                        Responsabilidade:
+                      <span
+                        className="text-[10px] font-medium uppercase tracking-wider"
+                        style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+                      >
+                        Papel:
                       </span>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${roleMeta.badgeClass}`}
+                        style={{
+                          backgroundColor: 'var(--md-sys-color-secondary-container)',
+                          color: 'var(--md-sys-color-on-secondary-container)',
+                        }}
+                        className="text-[11px] font-medium px-2 py-0.5 rounded-full"
                       >
                         {roleMeta.label}
                       </span>
                     </div>
                   </div>
 
-                  {/* Comutador de visão para usuários Gerais / Administradores */}
                   {user.role === 'geral' && (
-                    <div className="p-2 border-b border-zinc-800/80 mb-1 bg-zinc-950/40 rounded-lg">
-                      <div className="flex items-center gap-1 text-[10px] uppercase font-bold text-zinc-400 mb-1.5">
-                        <Sparkles className="w-3 h-3 text-emerald-400" />
+                    <div
+                      className="p-2 border-b mb-1 rounded-xl"
+                      style={{
+                        backgroundColor: 'var(--md-sys-color-surface-container-low)',
+                        borderColor: 'var(--md-sys-color-outline-variant)',
+                      }}
+                    >
+                      <div
+                        className="flex items-center gap-1 text-[10px] uppercase font-bold mb-1.5"
+                        style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+                      >
+                        <Sparkles className="w-3 h-3" style={{ color: 'var(--md-sys-color-primary)' }} />
                         <span>Simular Visão Operacional</span>
                       </div>
-                      <div className="grid grid-cols-2 gap-1 text-[10px]">
+                      <div className="grid grid-cols-2 gap-1 text-[11px]">
                         {(['atleta', 'tecnico', 'financeiro', 'almoxarifado', 'geral'] as NivelAcesso[]).map(
                           (r) => (
                             <button
                               key={r}
+                              type="button"
                               onClick={() => {
                                 setActiveRole(r);
                                 setIsUserMenuOpen(false);
                               }}
-                              className={`px-2 py-1 rounded text-left transition ${
-                                activeRole === r
-                                  ? 'bg-zinc-800 text-emerald-400 font-bold'
-                                  : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
-                              }`}
+                              style={{
+                                backgroundColor:
+                                  activeRole === r
+                                    ? 'var(--md-sys-color-secondary-container)'
+                                    : 'transparent',
+                                color:
+                                  activeRole === r
+                                    ? 'var(--md-sys-color-on-secondary-container)'
+                                    : 'var(--md-sys-color-on-surface-variant)',
+                              }}
+                              className="m3-state-layer px-2 py-1 rounded-lg text-left font-medium cursor-pointer"
                             >
                               {ROLE_CONFIG[r].label}
                             </button>
@@ -349,53 +444,57 @@ export const Header: React.FC<HeaderProps> = ({
 
                   {user.role === 'root' && onToggleAdminView && (
                     <button
+                      type="button"
                       onClick={() => {
                         setIsUserMenuOpen(false);
                         onToggleAdminView();
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs text-rose-300 hover:bg-rose-500/10 rounded-lg transition font-semibold"
+                      style={{ color: 'var(--md-sys-color-error)' }}
+                      className="m3-state-layer w-full flex items-center gap-2.5 px-3 py-2.5 text-xs rounded-xl font-medium cursor-pointer"
                     >
-                      <Settings2 className="w-3.5 h-3.5 text-rose-400" />
+                      <Settings2 className="w-4 h-4" />
                       <span>{currentView === 'admin' ? 'Voltar ao Dia de Jogo' : 'Painel Admin ROOT'}</span>
                     </button>
                   )}
 
-                  {/* Gestão Whitelabel do Clube */}
                   {onOpenBranding && (user.role === 'gestor' || user.role === 'geral' || user.role === 'root') && (
                     <button
+                      type="button"
                       onClick={() => {
                         setIsUserMenuOpen(false);
                         onOpenBranding();
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs text-emerald-300 hover:text-emerald-200 hover:bg-emerald-500/10 rounded-lg transition font-medium"
+                      className="m3-state-layer w-full flex items-center gap-2.5 px-3 py-2.5 text-xs rounded-xl font-medium cursor-pointer"
                     >
-                      <Palette className="w-3.5 h-3.5 text-emerald-400" />
+                      <Palette className="w-4 h-4" style={{ color: 'var(--md-sys-color-primary)' }} />
                       <span>Identidade Visual & Escudo</span>
                     </button>
                   )}
 
                   {onOpenPlans && (
                     <button
+                      type="button"
                       onClick={() => {
                         setIsUserMenuOpen(false);
                         onOpenPlans();
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs text-amber-300 hover:text-amber-200 hover:bg-amber-500/10 rounded-lg transition font-medium"
+                      className="m3-state-layer w-full flex items-center gap-2.5 px-3 py-2.5 text-xs rounded-xl font-medium cursor-pointer"
                     >
-                      <CreditCard className="w-3.5 h-3.5 text-amber-400" />
+                      <CreditCard className="w-4 h-4" style={{ color: 'var(--md-sys-color-tertiary)' }} />
                       <span>Planos & Assinatura</span>
                     </button>
                   )}
 
                   {onOpenClubOnboarding && (
                     <button
+                      type="button"
                       onClick={() => {
                         setIsUserMenuOpen(false);
                         onOpenClubOnboarding();
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs text-blue-300 hover:text-blue-200 hover:bg-blue-500/10 rounded-lg transition font-medium"
+                      className="m3-state-layer w-full flex items-center gap-2.5 px-3 py-2.5 text-xs rounded-xl font-medium cursor-pointer"
                     >
-                      <Building2 className="w-3.5 h-3.5 text-blue-400" />
+                      <Building2 className="w-4 h-4" style={{ color: 'var(--md-sys-color-secondary)' }} />
                       <span>Cadastrar Nova Agremiação</span>
                     </button>
                   )}
@@ -405,32 +504,35 @@ export const Header: React.FC<HeaderProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setIsUserMenuOpen(false)}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs text-emerald-300 hover:text-emerald-200 hover:bg-emerald-500/10 rounded-lg transition font-medium"
+                    className="m3-state-layer w-full flex items-center gap-2.5 px-3 py-2.5 text-xs rounded-xl font-medium"
                   >
-                    <FileCode2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <FileCode2 className="w-4 h-4" style={{ color: 'var(--md-sys-color-primary)' }} />
                     <span className="flex-1 text-left">Docs da API (Swagger)</span>
-                    <ExternalLink className="w-3 h-3 text-emerald-400/70" />
+                    <ExternalLink className="w-3.5 h-3.5 opacity-60" />
                   </a>
 
                   <button
+                    type="button"
                     onClick={() => {
                       setIsUserMenuOpen(false);
                       openLoginModal();
                     }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs text-zinc-300 hover:text-zinc-100 hover:bg-zinc-800/60 rounded-lg transition"
+                    className="m3-state-layer w-full flex items-center gap-2.5 px-3 py-2.5 text-xs rounded-xl font-medium cursor-pointer"
                   >
-                    <KeyRound className="w-3.5 h-3.5 text-zinc-400" />
+                    <KeyRound className="w-4 h-4 opacity-70" />
                     <span>Trocar de Perfil / Conta</span>
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => {
                       setIsUserMenuOpen(false);
                       logout();
                     }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-xs text-red-400 hover:bg-red-500/10 rounded-lg transition mt-0.5"
+                    style={{ color: 'var(--md-sys-color-error)' }}
+                    className="m3-state-layer w-full flex items-center gap-2.5 px-3 py-2.5 text-xs rounded-xl font-medium cursor-pointer"
                   >
-                    <LogOut className="w-3.5 h-3.5 text-red-400" />
+                    <LogOut className="w-4 h-4" />
                     <span>Encerrar Sessão (Sair)</span>
                   </button>
                 </div>
@@ -438,8 +540,13 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           ) : (
             <button
+              type="button"
               onClick={openLoginModal}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-xs font-bold text-white shadow-md shadow-emerald-950/40 transition whitespace-nowrap"
+              style={{
+                backgroundColor: 'var(--md-sys-color-primary)',
+                color: 'var(--md-sys-color-on-primary)',
+              }}
+              className="m3-state-layer inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Entrar</span>

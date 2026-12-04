@@ -18,7 +18,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ onEnterApp, onOpen
   };
 
   return (
-    <footer className="bg-zinc-950 border-t border-zinc-800/90 text-zinc-400 text-xs">
+    <footer className="bg-[var(--md-sys-color-surface)] border-t border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)] text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
@@ -27,7 +27,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ onEnterApp, onOpen
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-500 to-teal-400 p-0.5">
-                <div className="w-full h-full bg-zinc-950 rounded-[7px] flex items-center justify-center">
+                <div className="w-full h-full bg-[var(--md-sys-color-surface)] rounded-[7px] flex items-center justify-center">
                   <ClipboardList className="w-4 h-4 text-emerald-400" />
                 </div>
               </div>
@@ -39,24 +39,24 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ onEnterApp, onOpen
               </span>
             </div>
 
-            <p className="text-zinc-400 leading-relaxed max-w-sm">
+            <p className="text-[var(--md-sys-color-on-surface-variant)] leading-relaxed max-w-sm">
               A plataforma definitiva de governança, disciplina e monetização para os bastidores do futebol amador. Da preleção T-35 à vaquinha PIX e à trava da resenha.
             </p>
 
             <div className="flex flex-wrap gap-2 pt-1 font-mono text-[10px]">
-              <span className="px-2 py-1 bg-zinc-900 rounded border border-zinc-800 text-zinc-300">
+              <span className="px-2 py-1 bg-[var(--md-sys-color-surface-container)] rounded border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)]">
                 React 19
               </span>
-              <span className="px-2 py-1 bg-zinc-900 rounded border border-zinc-800 text-zinc-300">
+              <span className="px-2 py-1 bg-[var(--md-sys-color-surface-container)] rounded border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)]">
                 Tailwind CSS v4
               </span>
-              <span className="px-2 py-1 bg-zinc-900 rounded border border-zinc-800 text-zinc-300">
+              <span className="px-2 py-1 bg-[var(--md-sys-color-surface-container)] rounded border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)]">
                 Laravel 11
               </span>
-              <span className="px-2 py-1 bg-zinc-900 rounded border border-zinc-800 text-zinc-300">
+              <span className="px-2 py-1 bg-[var(--md-sys-color-surface-container)] rounded border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)]">
                 PostgreSQL 16
               </span>
-              <span className="px-2 py-1 bg-zinc-900 rounded border border-zinc-800 text-zinc-300">
+              <span className="px-2 py-1 bg-[var(--md-sys-color-surface-container)] rounded border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)]">
                 PWA Mobile-First
               </span>
             </div>
@@ -67,7 +67,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ onEnterApp, onOpen
             <h4 className="text-sm font-bold text-white font-['Cabinet_Grotesk'] uppercase tracking-wider">
               Navegação
             </h4>
-            <ul className="space-y-2 text-zinc-400">
+            <ul className="space-y-2 text-[var(--md-sys-color-on-surface-variant)]">
               <li><a href="#produto" className="hover:text-white transition-colors">O Produto & Solução</a></li>
               <li><a href="#pilares" className="hover:text-white transition-colors">Os 5 Pilares Culturais</a></li>
               <li><a href="#mercado" className="hover:text-white transition-colors">Tese & Tamanho de Mercado</a></li>
@@ -82,14 +82,14 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ onEnterApp, onOpen
             <h4 className="text-sm font-bold text-white font-['Cabinet_Grotesk'] uppercase tracking-wider">
               Para Investidores & Parceiros
             </h4>
-            <p className="text-zinc-400 leading-relaxed">
+            <p className="text-[var(--md-sys-color-on-surface-variant)] leading-relaxed">
               Rodada Seed aberta para fundos e anjos estratégicos de tecnologia, esportes e fintechs.
             </p>
 
             <div className="flex flex-col gap-2 pt-1">
               <button
                 onClick={onOpenPitchModal}
-                className="w-full py-2.5 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full py-2.5 px-3 rounded-lg bg-[var(--md-sys-color-surface-container)] hover:bg-[var(--md-sys-color-surface-container-high)] border border-[var(--md-sys-color-outline)] text-[var(--md-sys-color-on-surface)] font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <span>Solicitar Pitch Deck & One-Pager</span>
               </button>
@@ -106,8 +106,8 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ onEnterApp, onOpen
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-zinc-400">
+        <div className="pt-8 border-t border-[var(--md-sys-color-outline-variant)] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-[var(--md-sys-color-on-surface-variant)]">
             <span>© 2026 Na Prancheta. Todos os direitos reservados.</span>
             <span>•</span>
             <span className="flex items-center gap-1 text-emerald-400">
@@ -118,7 +118,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ onEnterApp, onOpen
 
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--md-sys-color-surface-container)] hover:bg-[var(--md-sys-color-surface-container-high)] border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)] hover:text-white transition-colors cursor-pointer"
           >
             <span>Voltar ao topo</span>
             <ArrowUp className="w-3.5 h-3.5" />

@@ -110,7 +110,7 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
   };
 
   return (
-    <section id="pilares" className="py-24 bg-zinc-950 relative border-t border-zinc-900 overflow-hidden">
+    <section id="pilares" className="py-24 bg-[var(--md-sys-color-surface)] relative border-t border-zinc-900 overflow-hidden">
       
       {/* Background Ambience */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-emerald-500/5 blur-[140px] pointer-events-none" />
@@ -125,7 +125,7 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
           <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-['Cabinet_Grotesk']">
             Os 5 Pilares que Criam a Nossa Fortaleza Competitiva
           </h2>
-          <p className="text-base sm:text-lg text-zinc-400 font-['Plus_Jakarta_Sans']">
+          <p className="text-base sm:text-lg text-[var(--md-sys-color-on-surface-variant)] font-['Plus_Jakarta_Sans']">
             Não somos um software frio: codificamos os rituais sagrados da várzea e do futebol amador em regras de software inegociáveis.
           </p>
         </div>
@@ -145,25 +145,25 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                   onClick={() => setActiveTabId(tab.id)}
                   className={`w-full text-left p-4 rounded-xl transition-all duration-200 border flex items-center justify-between cursor-pointer ${
                     isActive
-                      ? 'bg-zinc-900/90 border-emerald-500/50 shadow-lg shadow-emerald-500/10'
-                      : 'bg-zinc-950/60 border-zinc-800/80 hover:bg-zinc-900/40 hover:border-zinc-700'
+                      ? 'bg-[var(--md-sys-color-surface-container)] border-emerald-500/50 shadow-lg shadow-emerald-500/10'
+                      : 'bg-[var(--md-sys-color-surface)] border-[var(--md-sys-color-outline-variant)] hover:bg-[var(--md-sys-color-surface-container)] hover:border-[var(--md-sys-color-outline)]'
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
                     <div className={`p-2.5 rounded-lg border transition-colors ${
                       isActive 
                         ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' 
-                        : 'bg-zinc-900 text-zinc-400 border-zinc-800'
+                        : 'bg-[var(--md-sys-color-surface-container)] text-[var(--md-sys-color-on-surface-variant)] border-[var(--md-sys-color-outline-variant)]'
                     }`}>
                       <TabIcon className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className={`text-sm font-bold ${isActive ? 'text-white' : 'text-zinc-300'}`}>
+                        <span className={`text-sm font-bold ${isActive ? 'text-white' : 'text-[var(--md-sys-color-on-surface-variant)]'}`}>
                           {tab.name}
                         </span>
                       </div>
-                      <span className="text-xs text-zinc-400 line-clamp-1 mt-0.5">
+                      <span className="text-xs text-[var(--md-sys-color-on-surface-variant)] line-clamp-1 mt-0.5">
                         {tab.tagline}
                       </span>
                     </div>
@@ -172,7 +172,7 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                   <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase shrink-0 ml-2 ${
                     isActive
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                      : 'bg-zinc-900 text-zinc-400 border border-zinc-800'
+                      : 'bg-[var(--md-sys-color-surface-container)] text-[var(--md-sys-color-on-surface-variant)] border border-[var(--md-sys-color-outline-variant)]'
                   }`}>
                     {tab.badge}
                   </span>
@@ -183,15 +183,15 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
 
           {/* Right Column: Live Mockup & Detailed Explanation */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl bg-zinc-900/60 border border-zinc-800 p-6 sm:p-8 backdrop-blur-xl shadow-2xl relative">
+            <div className="rounded-2xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] p-6 sm:p-8 backdrop-blur-xl shadow-2xl relative">
               
               {/* Pillar Header */}
-              <div className="border-b border-zinc-800/80 pb-6 mb-6">
+              <div className="border-b border-[var(--md-sys-color-outline-variant)] pb-6 mb-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold font-mono uppercase tracking-wider">
                     {currentTab.badge}
                   </span>
-                  <span className="text-xs text-zinc-400 font-mono">
+                  <span className="text-xs text-[var(--md-sys-color-on-surface-variant)] font-mono">
                     Arquitetura Rastreável: _reversa_sdd/domain.md
                   </span>
                 </div>
@@ -199,18 +199,18 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                 <h3 className="text-2xl sm:text-3xl font-black text-white font-['Cabinet_Grotesk'] mb-2">
                   {currentTab.name}
                 </h3>
-                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-['Plus_Jakarta_Sans']">
+                <p className="text-sm sm:text-base text-[var(--md-sys-color-on-surface-variant)] leading-relaxed font-['Plus_Jakarta_Sans']">
                   {currentTab.description}
                 </p>
               </div>
 
               {/* Dynamic Interactive Mockup Box based on Active Tab */}
-              <div className="mb-6 rounded-xl bg-zinc-950/80 border border-zinc-800 p-5 shadow-inner">
+              <div className="mb-6 rounded-xl bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] p-5 shadow-inner">
                 
                 {/* 1. VESTIARIO MOCKUP */}
                 {activeTabId === 'vestiario' && (
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs text-zinc-400 font-mono border-b border-zinc-800/80 pb-3">
+                    <div className="flex items-center justify-between text-xs text-[var(--md-sys-color-on-surface-variant)] font-mono border-b border-[var(--md-sys-color-outline-variant)] pb-3">
                       <span>RÉGUA REGRESSIVA DE DIA DE JOGO</span>
                       <span className="text-emerald-400 font-bold flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
@@ -219,11 +219,11 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                     </div>
 
                     <div className="grid grid-cols-4 gap-2 text-center text-xs font-mono">
-                      <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">
+                      <div className="p-2.5 rounded-lg bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)]">
                         <span className="block font-bold text-white text-sm">T-70</span>
                         <span className="text-[10px]">Abertura</span>
                       </div>
-                      <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">
+                      <div className="p-2.5 rounded-lg bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)]">
                         <span className="block font-bold text-white text-sm">T-50</span>
                         <span className="text-[10px]">Uniformes</span>
                       </div>
@@ -231,7 +231,7 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                         <span className="block font-bold text-amber-400 text-sm">T-35</span>
                         <span className="text-[10px] font-bold">Corte Preleção</span>
                       </div>
-                      <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">
+                      <div className="p-2.5 rounded-lg bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface-variant)]">
                         <span className="block font-bold text-white text-sm">T-25</span>
                         <span className="text-[10px]">Aquecimento</span>
                       </div>
@@ -247,7 +247,7 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                 {/* 2. PRESENCA MOCKUP */}
                 {activeTabId === 'presenca' && (
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs text-zinc-400 font-mono border-b border-zinc-800/80 pb-3">
+                    <div className="flex items-center justify-between text-xs text-[var(--md-sys-color-on-surface-variant)] font-mono border-b border-[var(--md-sys-color-outline-variant)] pb-3">
                       <span>CONTROLE DE QUÓRUM REGULAMENTAR</span>
                       <span className="text-blue-400 font-bold">14 / 14 CONFIRMADOS (TETO ATINGIDO)</span>
                     </div>
@@ -256,10 +256,10 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                       <button className="flex-1 py-2.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold text-xs flex items-center justify-center gap-1.5">
                         <Check className="w-4 h-4" /> Vou (14)
                       </button>
-                      <button className="flex-1 py-2.5 rounded-lg bg-zinc-900 text-zinc-400 border border-zinc-800 font-medium text-xs">
+                      <button className="flex-1 py-2.5 rounded-lg bg-[var(--md-sys-color-surface-container)] text-[var(--md-sys-color-on-surface-variant)] border border-[var(--md-sys-color-outline-variant)] font-medium text-xs">
                         Não Vou (4)
                       </button>
-                      <button className="flex-1 py-2.5 rounded-lg bg-zinc-900 text-zinc-400 border border-zinc-800 font-medium text-xs">
+                      <button className="flex-1 py-2.5 rounded-lg bg-[var(--md-sys-color-surface-container)] text-[var(--md-sys-color-on-surface-variant)] border border-[var(--md-sys-color-outline-variant)] font-medium text-xs">
                         Dúvida (1)
                       </button>
                     </div>
@@ -269,7 +269,7 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                         <Users className="w-4 h-4 text-blue-400" />
                         <span><strong>Lista de Espera:</strong> 3 atletas aguardando desistência</span>
                       </div>
-                      <span className="font-mono text-zinc-400 text-[11px]">1º da fila: Paulinho Meia</span>
+                      <span className="font-mono text-[var(--md-sys-color-on-surface-variant)] text-[11px]">1º da fila: Paulinho Meia</span>
                     </div>
                   </div>
                 )}
@@ -277,7 +277,7 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                 {/* 3. TATICA MOCKUP */}
                 {activeTabId === 'tatica' && (
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs text-zinc-400 font-mono border-b border-zinc-800/80 pb-3">
+                    <div className="flex items-center justify-between text-xs text-[var(--md-sys-color-on-surface-variant)] font-mono border-b border-[var(--md-sys-color-outline-variant)] pb-3">
                       <span>ESQUEMA 4-3-3 POSICIONAL</span>
                       <span className="text-purple-400 font-bold">11 TITULARES ESCALADOS</span>
                     </div>
@@ -287,15 +287,15 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                         <div className="w-20 h-20 rounded-full border border-emerald-400" />
                         <div className="w-full h-0.5 bg-emerald-400 absolute" />
                       </div>
-                      <div className="flex items-center gap-6 z-10 text-[11px] font-mono font-bold text-zinc-200">
-                        <span className="px-2 py-1 bg-zinc-900/90 rounded border border-zinc-700">1-Goleiro</span>
-                        <span className="px-2 py-1 bg-zinc-900/90 rounded border border-zinc-700">4-Defesa</span>
-                        <span className="px-2 py-1 bg-zinc-900/90 rounded border border-zinc-700">3-Meio</span>
-                        <span className="px-2 py-1 bg-zinc-900/90 rounded border border-zinc-700">3-Ataque</span>
+                      <div className="flex items-center gap-6 z-10 text-[11px] font-mono font-bold text-[var(--md-sys-color-on-surface)]">
+                        <span className="px-2 py-1 bg-[var(--md-sys-color-surface-container)] rounded border border-[var(--md-sys-color-outline)]">1-Goleiro</span>
+                        <span className="px-2 py-1 bg-[var(--md-sys-color-surface-container)] rounded border border-[var(--md-sys-color-outline)]">4-Defesa</span>
+                        <span className="px-2 py-1 bg-[var(--md-sys-color-surface-container)] rounded border border-[var(--md-sys-color-outline)]">3-Meio</span>
+                        <span className="px-2 py-1 bg-[var(--md-sys-color-surface-container)] rounded border border-[var(--md-sys-color-outline)]">3-Ataque</span>
                       </div>
                     </div>
 
-                    <div className="text-xs text-zinc-400 flex items-center justify-between font-mono">
+                    <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] flex items-center justify-between font-mono">
                       <span>Bloqueio Antiatraso:</span>
                       <span className="text-emerald-400 font-bold">100% dos titulares pontuais</span>
                     </div>
@@ -305,14 +305,14 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                 {/* 4. TESOUREIRO MOCKUP */}
                 {activeTabId === 'tesoureiro' && (
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs text-zinc-400 font-mono border-b border-zinc-800/80 pb-3">
+                    <div className="flex items-center justify-between text-xs text-[var(--md-sys-color-on-surface-variant)] font-mono border-b border-[var(--md-sys-color-outline-variant)] pb-3">
                       <span>RATEIO DA ARBITRAGEM (R$ 300,00)</span>
                       <span className="text-emerald-400 font-bold">R$ 350,00 ARRECADADOS</span>
                     </div>
 
-                    <div className="p-3 rounded-lg bg-zinc-900/90 border border-zinc-800 flex items-center justify-between">
+                    <div className="p-3 rounded-lg bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] flex items-center justify-between">
                       <div className="flex flex-col">
-                        <span className="text-[10px] font-mono text-zinc-400">CHAVE PIX DO TIME:</span>
+                        <span className="text-[10px] font-mono text-[var(--md-sys-color-on-surface-variant)]">CHAVE PIX DO TIME:</span>
                         <span className="text-xs font-mono font-bold text-white">financeiro@canabisfc.com.br</span>
                       </div>
                       <button 
@@ -334,7 +334,7 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                 {/* 5. ALMOXARIFADO MOCKUP */}
                 {activeTabId === 'almoxarifado' && (
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs text-zinc-400 font-mono border-b border-zinc-800/80 pb-3">
+                    <div className="flex items-center justify-between text-xs text-[var(--md-sys-color-on-surface-variant)] font-mono border-b border-[var(--md-sys-color-outline-variant)] pb-3">
                       <span>TRÍPLICE CONFERÊNCIA PÓS-JOGO</span>
                       <span className={`font-bold ${demoLocked ? 'text-rose-400' : 'text-emerald-400'}`}>
                         {demoLocked ? 'RESENHA BLOQUEADA' : 'RESENHA LIBERADA'}
@@ -342,16 +342,16 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                     </div>
 
                     <div className="space-y-2 text-xs">
-                      <div className="flex items-center justify-between p-2 rounded bg-zinc-900 border border-zinc-800">
-                        <span className="text-zinc-300">1. 22 camisas desviradas do lado correto:</span>
+                      <div className="flex items-center justify-between p-2 rounded bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)]">
+                        <span className="text-[var(--md-sys-color-on-surface-variant)]">1. 22 camisas desviradas do lado correto:</span>
                         <span className="text-emerald-400 font-bold font-mono">22 / 22 CONFERIDAS</span>
                       </div>
-                      <div className="flex items-center justify-between p-2 rounded bg-zinc-900 border border-zinc-800">
-                        <span className="text-zinc-300">2. 6 bolas oficiais no bolsão:</span>
+                      <div className="flex items-center justify-between p-2 rounded bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)]">
+                        <span className="text-[var(--md-sys-color-on-surface-variant)]">2. 6 bolas oficiais no bolsão:</span>
                         <span className="text-emerald-400 font-bold font-mono">6 / 6 RECOLHIDAS</span>
                       </div>
-                      <div className="flex items-center justify-between p-2 rounded bg-zinc-900 border border-zinc-800">
-                        <span className="text-zinc-300">3. Mala 1 trancada no porta-malas:</span>
+                      <div className="flex items-center justify-between p-2 rounded bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)]">
+                        <span className="text-[var(--md-sys-color-on-surface-variant)]">3. Mala 1 trancada no porta-malas:</span>
                         <button
                           onClick={() => setDemoLocked(!demoLocked)}
                           className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold cursor-pointer transition-colors ${
@@ -381,19 +381,19 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                 {/* 6. SCOUT MOCKUP */}
                 {activeTabId === 'scout' && (
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs text-zinc-400 font-mono border-b border-zinc-800/80 pb-3">
+                    <div className="flex items-center justify-between text-xs text-[var(--md-sys-color-on-surface-variant)] font-mono border-b border-[var(--md-sys-color-outline-variant)] pb-3">
                       <span>SCOUT RÁPIDO & ELEIÇÃO DE MVP</span>
                       <span className="text-amber-400 font-bold">CRAQUE DA RODADA ELEITO</span>
                     </div>
 
-                    <div className="p-3 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-between">
+                    <div className="p-3 rounded-lg bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-black">
                           10
                         </div>
                         <div>
                           <div className="text-sm font-bold text-white">Danilo Artilheiro</div>
-                          <div className="text-[11px] text-zinc-400">2 Gols • 1 Assistência • 80 Minutos</div>
+                          <div className="text-[11px] text-[var(--md-sys-color-on-surface-variant)]">2 Gols • 1 Assistência • 80 Minutos</div>
                         </div>
                       </div>
                       <span className="px-2.5 py-1 rounded bg-amber-500 text-zinc-950 font-black text-xs flex items-center gap-1 shadow-md">
@@ -401,7 +401,7 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
                       </span>
                     </div>
 
-                    <div className="text-xs text-zinc-400 flex items-center justify-between font-mono">
+                    <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] flex items-center justify-between font-mono">
                       <span>Garantia de Unicidade:</span>
                       <span className="text-emerald-400 font-bold">Apenas 1 MVP por partida (ACID)</span>
                     </div>
@@ -412,7 +412,7 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
 
               {/* Business Rule & Moat Highlights */}
               <div className="space-y-3 pt-2">
-                <div className="p-3.5 rounded-xl bg-zinc-950/60 border border-zinc-800/80 text-xs text-zinc-300">
+                <div className="p-3.5 rounded-xl bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] text-xs text-[var(--md-sys-color-on-surface-variant)]">
                   <span className="font-mono text-emerald-400 font-bold block mb-1">
                     REGRA DE NEGÓCIO EMBUTIDA:
                   </span>
@@ -428,8 +428,8 @@ export const LandingFeatureShowcase: React.FC<{ onEnterApp: () => void }> = ({ o
               </div>
 
               {/* Bottom Call to Action inside Panel */}
-              <div className="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between">
-                <span className="text-xs text-zinc-400">
+              <div className="mt-6 pt-4 border-t border-[var(--md-sys-color-outline-variant)] flex items-center justify-between">
+                <span className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
                   Quer ver como funciona na prática?
                 </span>
                 <button

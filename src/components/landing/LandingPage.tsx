@@ -18,7 +18,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterApp }) => {
   const [isPitchModalOpen, setIsPitchModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col selection:bg-emerald-500/30 selection:text-emerald-300 font-['Plus_Jakarta_Sans']">
+    <div className="min-h-screen bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] flex flex-col selection:bg-emerald-500/30 selection:text-emerald-300 font-['Plus_Jakarta_Sans']">
       
       {/* 1. Navbar de Navegação e CTAs */}
       <LandingNavbar 

@@ -40,7 +40,7 @@ export const LandingSocialProof: React.FC = () => {
   ];
 
   return (
-    <section id="depoimentos" className="py-24 bg-zinc-950 relative border-t border-zinc-900 overflow-hidden">
+    <section id="depoimentos" className="py-24 bg-[var(--md-sys-color-surface)] relative border-t border-zinc-900 overflow-hidden">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         
@@ -52,7 +52,7 @@ export const LandingSocialProof: React.FC = () => {
           <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-['Cabinet_Grotesk']">
             Aprovado por Quem Vive a Realidade da Várzea
           </h2>
-          <p className="text-base sm:text-lg text-zinc-400 font-['Plus_Jakarta_Sans']">
+          <p className="text-base sm:text-lg text-[var(--md-sys-color-on-surface-variant)] font-['Plus_Jakarta_Sans']">
             Capitães, técnicos e tesoureiros que trocaram o estresse do WhatsApp pela governança profissional do Na Prancheta.
           </p>
         </div>
@@ -62,7 +62,7 @@ export const LandingSocialProof: React.FC = () => {
           {testimonials.map((t, idx) => (
             <div 
               key={idx}
-              className="rounded-2xl bg-zinc-900/40 border border-zinc-800 p-6 sm:p-7 flex flex-col justify-between hover:border-zinc-700 transition-colors shadow-xl relative"
+              className="rounded-2xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] p-6 sm:p-7 flex flex-col justify-between hover:border-[var(--md-sys-color-outline)] transition-colors shadow-xl relative"
             >
               <div className="space-y-4">
                 
@@ -77,7 +77,7 @@ export const LandingSocialProof: React.FC = () => {
                 </div>
 
                 {/* Testimonial Quote */}
-                <p className="text-sm text-zinc-300 leading-relaxed italic">
+                <p className="text-sm text-[var(--md-sys-color-on-surface-variant)] leading-relaxed italic">
                   "{t.text}"
                 </p>
 
@@ -90,14 +90,14 @@ export const LandingSocialProof: React.FC = () => {
               </div>
 
               {/* Author Info */}
-              <div className="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+              <div className="mt-6 pt-4 border-t border-[var(--md-sys-color-outline-variant)] flex items-center gap-3">
                 <div className={`w-10 h-10 rounded-full border flex items-center justify-center font-bold text-xs ${t.color}`}>
                   {t.initials}
                 </div>
                 <div>
                   <div className="text-sm font-bold text-white">{t.author}</div>
-                  <div className="text-[11px] text-zinc-400">{t.role}</div>
-                  <div className="text-[10px] text-zinc-500 font-mono">{t.club}</div>
+                  <div className="text-[11px] text-[var(--md-sys-color-on-surface-variant)]">{t.role}</div>
+                  <div className="text-[10px] text-[var(--md-sys-color-outline)] font-mono">{t.club}</div>
                 </div>
               </div>
             </div>
@@ -105,12 +105,12 @@ export const LandingSocialProof: React.FC = () => {
         </div>
 
         {/* Badges Band */}
-        <div className="rounded-2xl bg-zinc-900/50 border border-zinc-800 p-6 sm:p-8 flex flex-wrap items-center justify-around gap-6 text-center">
+        <div className="rounded-2xl bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)] p-6 sm:p-8 flex flex-wrap items-center justify-around gap-6 text-center">
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-8 h-8 text-emerald-400 shrink-0" />
             <div className="text-left">
               <div className="text-sm font-bold text-white">Governança Cultural</div>
-              <div className="text-xs text-zinc-400">Regras alinhadas à tradição brasileira</div>
+              <div className="text-xs text-[var(--md-sys-color-on-surface-variant)]">Regras alinhadas à tradição brasileira</div>
             </div>
           </div>
 
@@ -118,7 +118,7 @@ export const LandingSocialProof: React.FC = () => {
             <Trophy className="w-8 h-8 text-amber-400 shrink-0" />
             <div className="text-left">
               <div className="text-sm font-bold text-white">Alta Retenção Semanal</div>
-              <div className="text-xs text-zinc-400">Engajamento recorrente toda rodada</div>
+              <div className="text-xs text-[var(--md-sys-color-on-surface-variant)]">Engajamento recorrente toda rodada</div>
             </div>
           </div>
 
@@ -126,7 +126,7 @@ export const LandingSocialProof: React.FC = () => {
             <HeartHandshake className="w-8 h-8 text-teal-400 shrink-0" />
             <div className="text-left">
               <div className="text-sm font-bold text-white">Comunidade Apaixonada</div>
-              <div className="text-xs text-zinc-400">Fidelidade extrema ao clube e ao app</div>
+              <div className="text-xs text-[var(--md-sys-color-on-surface-variant)]">Fidelidade extrema ao clube e ao app</div>
             </div>
           </div>
         </div>

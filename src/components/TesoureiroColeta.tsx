@@ -1,6 +1,19 @@
 import React, { useState } from 'react';
-import { Evento, EventoColetaDia, EventoPresenca, Atleta } from '../types';
-import { DollarSign, CheckCircle, Clock, Copy, Check, Users, Sparkles, AlertCircle, Landmark, Loader2 } from 'lucide-react';
+import { Evento, EventoColetaDia, EventoPresenca } from '../types';
+import {
+  DollarSign,
+  CheckCircle,
+  Clock,
+  Copy,
+  Check,
+  Sparkles,
+  Landmark,
+  Loader2,
+} from 'lucide-react';
+import { M3Card } from './ui/M3Card';
+import { M3Button } from './ui/M3Button';
+import { M3Chip } from './ui/M3Chip';
+import { M3Snackbar } from './ui/M3Snackbar';
 
 interface TesoureiroColetaProps {
   evento: Evento;
@@ -21,6 +34,7 @@ export const TesoureiroColeta: React.FC<TesoureiroColetaProps> = ({
   const [copiedPix, setCopiedPix] = useState(false);
   const [copiedResumo, setCopiedResumo] = useState(false);
   const [isEncerrando, setIsEncerrando] = useState(false);
+  const [snackbarMsg, setSnackbarMsg] = useState<string | null>(null);
   const [encerradoInfo, setEncerradoInfo] = useState<{
     saldoExcedente: number;
     saldoGeral: number;
@@ -42,18 +56,17 @@ export const TesoureiroColeta: React.FC<TesoureiroColetaProps> = ({
         saldoExcedente: (res?.saldo_excedente_centavos || 0) / 100,
         saldoGeral: (res?.saldo_geral_equipe_centavos || 0) / 100,
       });
+      setSnackbarMsg('Vaquinha liquidada e saldo creditado no Caixa Geral!');
     } catch (err: any) {
-      alert(err.message || 'Erro ao encerrar vaquinha na API');
+      setSnackbarMsg(err.message || 'Erro ao encerrar vaquinha na API');
     } finally {
       setIsEncerrando(false);
     }
   };
 
-  // Apenas atletas confirmados no jogo participam do rateio/vaquinha
   const confirmadosIds = new Set(
     presencas.filter((p) => p.status === 'confirmado').map((p) => p.atleta_id)
   );
-
   const coletasConfirmados = coletas.filter((c) => confirmadosIds.has(c.atleta_id));
 
   const totalEsperado = coletasConfirmados.length * evento.valor_taxa_jogo;
@@ -64,15 +77,14 @@ export const TesoureiroColeta: React.FC<TesoureiroColetaProps> = ({
 
   const pagosCount = coletasConfirmados.filter((c) => c.pago).length;
   const pendentesCount = coletasConfirmados.filter((c) => !c.pago).length;
-
-  const custoArbitragem = 300.0; // custo fixo do trio de arbitragem
   const percentualArrecadado = totalEsperado > 0 ? (totalArrecadado / totalEsperado) * 100 : 0;
 
-  const chavePixTesoureiro = '11943210987'; // Pix de exemplo
+  const chavePixTesoureiro = '11943210987';
 
   const handleCopyPix = () => {
     navigator.clipboard.writeText(chavePixTesoureiro);
     setCopiedPix(true);
+    setSnackbarMsg('Chave PIX copiada para a área de transferência');
     setTimeout(() => setCopiedPix(false), 2000);
   };
 
@@ -99,6 +111,7 @@ export const TesoureiroColeta: React.FC<TesoureiroColetaProps> = ({
 
     navigator.clipboard.writeText(text);
     setCopiedResumo(true);
+    setSnackbarMsg('Resumo formatado copiado para o WhatsApp!');
     setTimeout(() => setCopiedResumo(false), 2000);
   };
 
@@ -109,221 +122,287 @@ export const TesoureiroColeta: React.FC<TesoureiroColetaProps> = ({
   });
 
   return (
-    <div className="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-4 sm:p-6 shadow-sm mb-6 text-zinc-100">
-      {/* Topo do Módulo */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+    <>
+      <M3Card variant="outlined" className="p-4 sm:p-6 mb-6 rounded-[24px]">
+        {/* Topo */}
+        <div
+          className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b"
+          style={{ borderColor: 'var(--md-sys-color-outline-variant)' }}
+        >
+          <div className="flex items-start gap-3">
+            <span
+              style={{
+                backgroundColor: 'var(--md-sys-color-tertiary-container)',
+                color: 'var(--md-sys-color-on-tertiary-container)',
+              }}
+              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+            >
               <DollarSign className="w-5 h-5" />
             </span>
-            <h2 className="text-base sm:text-lg font-bold text-zinc-100 uppercase tracking-wider">
-              Painel do Tesoureiro do Dia
-            </h2>
+            <div>
+              <h2 className="text-base sm:text-lg font-bold font-m3-display tracking-tight">
+                Painel do Tesoureiro do Dia
+              </h2>
+              <p
+                className="text-xs mt-0.5"
+                style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+              >
+                Arrecadação da taxa de arbitragem e rateio dos confirmados no jogo
+              </p>
+            </div>
           </div>
-          <p className="text-xs text-zinc-400 mt-0.5">
-            Arrecadação da taxa de arbitragem e rateio dos confirmados no jogo
-          </p>
-        </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={handleCopyPix}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-800 text-xs font-semibold text-amber-300 border border-zinc-700/80 transition active:scale-[0.98]"
-          >
-            {copiedPix ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copiedPix ? 'PIX Copiado!' : 'Copiar Chave PIX'}</span>
-          </button>
-
-          <button
-            onClick={handleCopyResumoWhatsApp}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white shadow-sm transition active:scale-[0.98]"
-          >
-            {copiedResumo ? <Check className="w-3.5 h-3.5" /> : <Sparkles className="w-3.5 h-3.5" />}
-            <span>{copiedResumo ? 'Copiado p/ Zap!' : 'Resumo WhatsApp'}</span>
-          </button>
-
-          {onEncerrarVaquinha && (
-            <button
-              onClick={handleEncerrar}
-              disabled={isEncerrando || !!encerradoInfo}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-semibold text-white shadow-sm transition active:scale-[0.98] disabled:opacity-50"
+          <div className="flex flex-wrap items-center gap-2">
+            <M3Button
+              variant="outlined"
+              size="sm"
+              onClick={handleCopyPix}
+              icon={copiedPix ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             >
-              {isEncerrando ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Fechando...</span>
-                </>
-              ) : encerradoInfo ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-300" />
-                  <span>Vaquinha Liquidada</span>
-                </>
-              ) : (
-                <>
-                  <Landmark className="w-3.5 h-3.5" />
-                  <span>Encerrar & Creditar Caixa</span>
-                </>
-              )}
-            </button>
-          )}
-        </div>
-      </div>
+              {copiedPix ? 'PIX Copiado!' : 'Copiar Chave PIX'}
+            </M3Button>
 
-      {/* Banner de Encerramento com Sucesso */}
-      {encerradoInfo && (
-        <div className="my-3 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+            <M3Button
+              variant="tonal"
+              size="sm"
+              onClick={handleCopyResumoWhatsApp}
+              icon={
+                copiedResumo ? <Check className="w-3.5 h-3.5" /> : <Sparkles className="w-3.5 h-3.5" />
+              }
+            >
+              {copiedResumo ? 'Copiado p/ Zap!' : 'Resumo WhatsApp'}
+            </M3Button>
+
+            {onEncerrarVaquinha && (
+              <M3Button
+                variant="filled"
+                size="sm"
+                onClick={handleEncerrar}
+                disabled={isEncerrando || !!encerradoInfo}
+                icon={
+                  isEncerrando ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : encerradoInfo ? (
+                    <Check className="w-3.5 h-3.5" />
+                  ) : (
+                    <Landmark className="w-3.5 h-3.5" />
+                  )
+                }
+              >
+                {isEncerrando
+                  ? 'Fechando...'
+                  : encerradoInfo
+                  ? 'Vaquinha Liquidada'
+                  : 'Encerrar & Creditar Caixa'}
+              </M3Button>
+            )}
+          </div>
+        </div>
+
+        {/* Banner de Encerramento */}
+        {encerradoInfo && (
+          <div
+            style={{
+              backgroundColor: 'var(--md-sys-color-primary-container)',
+              color: 'var(--md-sys-color-on-primary-container)',
+            }}
+            className="my-4 p-3.5 rounded-2xl text-xs flex items-center gap-2.5"
+          >
+            <CheckCircle className="w-4 h-4 shrink-0" />
             <span>
               <strong>Vaquinha encerrada na API:</strong> Taxa de arbitragem quitada. Excedente de{' '}
-              <strong>R$ {encerradoInfo.saldoExcedente.toFixed(2)}</strong> creditado no Caixa Geral. Saldo acumulado do clube: <strong>R$ {encerradoInfo.saldoGeral.toFixed(2)}</strong>.
+              <strong>R$ {encerradoInfo.saldoExcedente.toFixed(2)}</strong> creditado no Caixa
+              Geral. Saldo acumulado do clube: <strong>R$ {encerradoInfo.saldoGeral.toFixed(2)}</strong>.
             </span>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Cards de Métricas Financeiras */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4">
-        <div className="bg-zinc-950/80 p-3.5 rounded-xl border border-zinc-800/80">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">
-            Total Arrecadado
-          </div>
-          <div className="text-xl font-black text-emerald-400 font-mono">
-            R$ {totalArrecadado.toFixed(2)}
-          </div>
-          <div className="text-[11px] text-zinc-400 mt-1">
-            {pagosCount} de {coletasConfirmados.length} confirmados
-          </div>
-        </div>
-
-        <div className="bg-zinc-950/80 p-3.5 rounded-xl border border-zinc-800/80">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">
-            Pendente de Pagamento
-          </div>
-          <div className="text-xl font-black text-amber-400 font-mono">
-            R$ {totalPendente.toFixed(2)}
-          </div>
-          <div className="text-[11px] text-zinc-400 mt-1">
-            {pendentesCount} atletas ainda não pagaram
-          </div>
-        </div>
-
-        <div className="bg-zinc-950/80 p-3.5 rounded-xl border border-zinc-800/80">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">
-            Meta Arbitragem (R$ 300,00)
-          </div>
-          <div className="text-xl font-black text-zinc-100 font-mono">
-            {percentualArrecadado.toFixed(0)}% Coberto
-          </div>
-          <div className="w-full bg-zinc-800 h-2 rounded-full mt-2 overflow-hidden">
+        {/* Métricas Financeiras */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4">
+          <div
+            style={{ backgroundColor: 'var(--md-sys-color-surface-container-low)' }}
+            className="p-4 rounded-2xl"
+          >
             <div
-              className="bg-emerald-500 h-full rounded-full transition-all duration-500"
-              style={{ width: `${Math.min(percentualArrecadado, 100)}%` }}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Filtros e Lista com Toque Rápido */}
-      <div className="flex items-center justify-between mt-5 mb-3">
-        <div className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
-          Checklist de Cobrança da Rodada
-        </div>
-
-        <div className="flex items-center gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800/80">
-          <button
-            onClick={() => setFilter('todos')}
-            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold transition active:scale-95 ${
-              filter === 'todos' ? 'bg-zinc-800 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'
-            }`}
-          >
-            Todos ({coletasConfirmados.length})
-          </button>
-          <button
-            onClick={() => setFilter('pendentes')}
-            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold transition active:scale-95 ${
-              filter === 'pendentes' ? 'bg-amber-600 text-white' : 'text-zinc-400 hover:text-zinc-200'
-            }`}
-          >
-            Pendentes ({pendentesCount})
-          </button>
-          <button
-            onClick={() => setFilter('pagos')}
-            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold transition active:scale-95 ${
-              filter === 'pagos' ? 'bg-emerald-600 text-white' : 'text-zinc-400 hover:text-zinc-200'
-            }`}
-          >
-            Pagos ({pagosCount})
-          </button>
-        </div>
-      </div>
-
-      {/* Grid de Atletas com Botão Grande de Toggle Pago/Pendente (RN-04 - 48x48px) */}
-      <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
-        {filteredColetas.map((coleta) => {
-          const atleta = presencas.find((p) => p.atleta_id === coleta.atleta_id)?.atleta;
-          if (!atleta) return null;
-
-          return (
-            <div
-              key={coleta.id}
-              className={`p-3 rounded-xl border flex items-center justify-between transition-all ${
-                coleta.pago
-                  ? 'bg-zinc-900/80 border-zinc-800/80'
-                  : 'bg-amber-500/5 border-amber-500/25'
-              }`}
+              className="text-[11px] font-medium uppercase tracking-wider mb-1"
+              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
             >
-              <div className="flex items-center gap-3">
-                <div
-                  className={`w-9 h-9 rounded-lg flex items-center justify-center font-bold text-xs ${
-                    coleta.pago
-                      ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                      : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                  }`}
-                >
-                  {atleta.numero_camisa || '•'}
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-zinc-100 flex items-center gap-1.5">
-                    <span>{atleta.apelido || atleta.nome}</span>
-                    {atleta.tipo_vinculo === 'convidado' && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
-                        Convidado
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-xs text-zinc-400">
-                    {atleta.posicao_principal} • Taxa: R$ {coleta.valor_pago.toFixed(2)}
-                  </div>
-                </div>
-              </div>
-
-              {/* Botão de Toque Rápido Mobile (RN-04: Mínimo 48px) */}
-              <button
-                onClick={() => onTogglePago(coleta.atleta_id)}
-                className={`touch-target min-h-[48px] px-4 rounded-xl flex items-center gap-2 text-xs font-bold transition-all active:scale-95 ${
-                  coleta.pago
-                    ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20'
-                    : 'bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-sm font-extrabold'
-                }`}
-              >
-                {coleta.pago ? (
-                  <>
-                    <CheckCircle className="w-4 h-4 text-emerald-400" />
-                    <span>Pago</span>
-                  </>
-                ) : (
-                  <>
-                    <Clock className="w-4 h-4" />
-                    <span>Cobrar</span>
-                  </>
-                )}
-              </button>
+              Total Arrecadado
             </div>
-          );
-        })}
-      </div>
-    </div>
+            <div
+              className="text-xl font-bold font-mono tabular-nums"
+              style={{ color: 'var(--md-sys-color-primary)' }}
+            >
+              R$ {totalArrecadado.toFixed(2)}
+            </div>
+            <div
+              className="text-[11px] mt-1"
+              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+            >
+              {pagosCount} de {coletasConfirmados.length} confirmados
+            </div>
+          </div>
+
+          <div
+            style={{ backgroundColor: 'var(--md-sys-color-surface-container-low)' }}
+            className="p-4 rounded-2xl"
+          >
+            <div
+              className="text-[11px] font-medium uppercase tracking-wider mb-1"
+              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+            >
+              Pendente de Pagamento
+            </div>
+            <div
+              className="text-xl font-bold font-mono tabular-nums"
+              style={{ color: 'var(--md-sys-color-tertiary)' }}
+            >
+              R$ {totalPendente.toFixed(2)}
+            </div>
+            <div
+              className="text-[11px] mt-1"
+              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+            >
+              {pendentesCount} atletas ainda não pagaram
+            </div>
+          </div>
+
+          <div
+            style={{ backgroundColor: 'var(--md-sys-color-surface-container-low)' }}
+            className="p-4 rounded-2xl"
+          >
+            <div
+              className="text-[11px] font-medium uppercase tracking-wider mb-1"
+              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+            >
+              Meta Arbitragem (R$ 300,00)
+            </div>
+            <div className="text-xl font-bold font-mono tabular-nums">
+              {percentualArrecadado.toFixed(0)}% Coberto
+            </div>
+            {/* M3 Linear Progress Indicator */}
+            <div
+              style={{ backgroundColor: 'var(--md-sys-color-surface-container-highest)' }}
+              className="w-full h-1.5 rounded-full mt-2.5 overflow-hidden"
+            >
+              <div
+                style={{
+                  width: `${Math.min(percentualArrecadado, 100)}%`,
+                  backgroundColor: 'var(--md-sys-color-primary)',
+                }}
+                className="h-full rounded-full transition-all duration-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Filtros M3 */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mt-5 mb-3">
+          <div
+            className="text-xs font-bold uppercase tracking-wider"
+            style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+          >
+            Checklist de Cobrança da Rodada
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <M3Chip selected={filter === 'todos'} onClick={() => setFilter('todos')}>
+              Todos ({coletasConfirmados.length})
+            </M3Chip>
+            <M3Chip selected={filter === 'pendentes'} onClick={() => setFilter('pendentes')}>
+              Pendentes ({pendentesCount})
+            </M3Chip>
+            <M3Chip selected={filter === 'pagos'} onClick={() => setFilter('pagos')}>
+              Pagos ({pagosCount})
+            </M3Chip>
+          </div>
+        </div>
+
+        {/* Lista */}
+        <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
+          {filteredColetas.map((coleta) => {
+            const atleta = presencas.find((p) => p.atleta_id === coleta.atleta_id)?.atleta;
+            if (!atleta) return null;
+
+            return (
+              <div
+                key={coleta.id}
+                style={{
+                  backgroundColor: coleta.pago
+                    ? 'var(--md-sys-color-surface-container-low)'
+                    : 'var(--md-sys-color-surface-container-high)',
+                  borderColor: 'var(--md-sys-color-outline-variant)',
+                }}
+                className="p-3 rounded-2xl border flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div
+                    style={{
+                      backgroundColor: coleta.pago
+                        ? 'var(--md-sys-color-primary-container)'
+                        : 'var(--md-sys-color-tertiary-container)',
+                      color: coleta.pago
+                        ? 'var(--md-sys-color-on-primary-container)'
+                        : 'var(--md-sys-color-on-tertiary-container)',
+                    }}
+                    className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0"
+                  >
+                    {atleta.numero_camisa || '•'}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold flex items-center gap-1.5">
+                      <span className="truncate">{atleta.apelido || atleta.nome}</span>
+                      {atleta.tipo_vinculo === 'convidado' && (
+                        <span
+                          style={{
+                            backgroundColor: 'var(--md-sys-color-secondary-container)',
+                            color: 'var(--md-sys-color-on-secondary-container)',
+                          }}
+                          className="text-[10px] px-2 py-0.5 rounded-full font-medium shrink-0"
+                        >
+                          Convidado
+                        </span>
+                      )}
+                    </div>
+                    <div
+                      className="text-xs truncate"
+                      style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+                    >
+                      {atleta.posicao_principal} • Taxa: R$ {coleta.valor_pago.toFixed(2)}
+                    </div>
+                  </div>
+                </div>
+
+                <M3Button
+                  variant={coleta.pago ? 'tonal' : 'filled'}
+                  size="sm"
+                  onClick={() => onTogglePago(coleta.atleta_id)}
+                  className="touch-target shrink-0"
+                  icon={
+                    coleta.pago ? (
+                      <CheckCircle className="w-4 h-4" />
+                    ) : (
+                      <Clock className="w-4 h-4" />
+                    )
+                  }
+                  style={
+                    !coleta.pago
+                      ? {
+                          backgroundColor: 'var(--md-sys-color-tertiary)',
+                          color: 'var(--md-sys-color-on-tertiary)',
+                        }
+                      : undefined
+                  }
+                >
+                  {coleta.pago ? 'Pago' : 'Cobrar'}
+                </M3Button>
+              </div>
+            );
+          })}
+        </div>
+      </M3Card>
+
+      <M3Snackbar message={snackbarMsg} onClose={() => setSnackbarMsg(null)} />
+    </>
   );
 };

@@ -2,6 +2,8 @@ import React from 'react';
 import { ShieldAlert, ArrowLeft, LogIn } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { NivelAcesso } from '../types';
+import { M3Card } from './ui/M3Card';
+import { M3Button } from './ui/M3Button';
 
 interface AcessoRestritoProps {
   moduloNome: string;
@@ -27,56 +29,88 @@ export const AcessoRestrito: React.FC<AcessoRestritoProps> = ({
   const { user, activeRole, openLoginModal } = useAuth();
 
   return (
-    <div className="bg-zinc-900/90 border border-amber-500/30 rounded-2xl p-6 sm:p-8 text-center max-w-lg mx-auto my-8 shadow-xl backdrop-blur-sm">
-      <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-4">
-        <ShieldAlert className="w-8 h-8 text-amber-400" />
+    <M3Card variant="outlined" className="p-6 sm:p-8 text-center max-w-lg mx-auto my-8 rounded-[28px]">
+      <div
+        style={{
+          backgroundColor: 'var(--md-sys-color-tertiary-container)',
+          color: 'var(--md-sys-color-on-tertiary-container)',
+        }}
+        className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
+      >
+        <ShieldAlert className="w-8 h-8" />
       </div>
 
-      <h2 className="text-xl font-extrabold text-zinc-100 font-['Cabinet_Grotesk',sans-serif] tracking-tight mb-2">
+      <h2 className="text-xl font-bold font-m3-display tracking-tight mb-2">
         Acesso Restrito: {moduloNome}
       </h2>
 
-      <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+      <p
+        className="text-sm leading-relaxed mb-6"
+        style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+      >
         Este módulo possui governança estrita de vestiário e requer permissão de{' '}
-        <strong className="text-amber-300 font-semibold">{papelNecessario}</strong>.
+        <strong style={{ color: 'var(--md-sys-color-tertiary)' }} className="font-semibold">
+          {papelNecessario}
+        </strong>
+        .
       </p>
 
-      <div className="bg-zinc-950/80 rounded-xl p-3.5 mb-6 text-xs text-zinc-300 border border-zinc-800 text-left flex items-center justify-between">
+      <div
+        style={{
+          backgroundColor: 'var(--md-sys-color-surface-container-high)',
+          borderColor: 'var(--md-sys-color-outline-variant)',
+        }}
+        className="rounded-2xl p-4 mb-6 text-xs border text-left flex items-center justify-between gap-3"
+      >
         <div>
-          <span className="text-zinc-500 block text-[10px] uppercase font-bold tracking-wider">
+          <span
+            className="block text-[11px] font-medium uppercase tracking-wider"
+            style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+          >
             Seu Usuário Atual
           </span>
-          <span className="font-semibold text-zinc-100">
+          <span className="font-semibold text-sm">
             {user ? user.name : 'Visitante não autenticado'}
           </span>
         </div>
         <div className="text-right">
-          <span className="text-zinc-500 block text-[10px] uppercase font-bold tracking-wider">
+          <span
+            className="block text-[11px] font-medium uppercase tracking-wider mb-1"
+            style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+          >
             Papel Ativo
           </span>
-          <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-zinc-800 text-zinc-300 border border-zinc-700">
+          <span
+            style={{
+              backgroundColor: 'var(--md-sys-color-secondary-container)',
+              color: 'var(--md-sys-color-on-secondary-container)',
+            }}
+            className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium"
+          >
             {ROLE_LABELS[activeRole] || activeRole}
           </span>
         </div>
       </div>
 
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-        <button
+        <M3Button
+          variant="tonal"
           onClick={onGoBack}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition active:scale-[0.98]"
+          icon={<ArrowLeft className="w-4 h-4" />}
+          className="w-full sm:w-auto"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Voltar para Ficha do Jogo</span>
-        </button>
+          Voltar para Ficha do Jogo
+        </M3Button>
 
-        <button
+        <M3Button
+          variant="filled"
           onClick={openLoginModal}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md shadow-emerald-950/40 transition active:scale-[0.98]"
+          icon={<LogIn className="w-4 h-4" />}
+          className="w-full sm:w-auto"
         >
-          <LogIn className="w-4 h-4" />
-          <span>Trocar de Conta / Login</span>
-        </button>
+          Trocar de Conta / Login
+        </M3Button>
       </div>
-    </div>
+    </M3Card>
   );
 };

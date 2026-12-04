@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Evento, EventoScout, Atleta, EventoPresenca } from '../types';
-import { Trophy, Award, Plus, Minus, Check, Clock, ShieldCheck, Flame, Star, PackageCheck } from 'lucide-react';
+import { Trophy, Plus, Minus, Star, PackageCheck } from 'lucide-react';
+import { M3Card } from './ui/M3Card';
+import { M3Button } from './ui/M3Button';
 
 interface ScoutPosJogoProps {
   evento: Evento;
@@ -17,10 +19,10 @@ export const ScoutPosJogo: React.FC<ScoutPosJogoProps> = ({
   scoutList,
   onUpdateScout,
 }) => {
-  const [selectedAtletaId, setSelectedAtletaId] = useState<string>(atletas[9]?.id || atletas[0]?.id);
-  const [savedSuccess, setSavedSuccess] = useState(false);
+  const [selectedAtletaId, setSelectedAtletaId] = useState<string>(
+    atletas[9]?.id || atletas[0]?.id
+  );
 
-  // Apenas quem estava confirmado participa do scout
   const confirmadosIds = new Set(
     presencas.filter((p) => p.status === 'confirmado').map((p) => p.atleta_id)
   );
@@ -43,19 +45,15 @@ export const ScoutPosJogo: React.FC<ScoutPosJogoProps> = ({
   const updateField = (field: keyof EventoScout, delta: number) => {
     const val = (currentScout[field] as number) + delta;
     if (val < 0) return;
-    const updated = { ...currentScout, [field]: val };
-    onUpdateScout(updated);
+    onUpdateScout({ ...currentScout, [field]: val });
   };
 
   const toggleMvp = () => {
-    // Apenas um MVP pode existir
-    const updated = { ...currentScout, foi_mvp: !currentScout.foi_mvp };
-    onUpdateScout(updated);
+    onUpdateScout({ ...currentScout, foi_mvp: !currentScout.foi_mvp });
   };
 
   const selectedAtleta = atletas.find((a) => a.id === selectedAtletaId);
 
-  // Métricas agregadas do jogo
   const totalGolsTime = scoutList.reduce((acc, s) => acc + s.gols, 0);
   const totalAssistenciasTime = scoutList.reduce((acc, s) => acc + s.assistencias, 0);
   const mvpAtleta = atletas.find(
@@ -63,42 +61,86 @@ export const ScoutPosJogo: React.FC<ScoutPosJogoProps> = ({
   );
 
   return (
-    <div className="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-4 sm:p-6 shadow-sm mb-6 text-zinc-100">
+    <M3Card variant="outlined" className="p-4 sm:p-6 mb-6 rounded-[24px]">
       {/* Topo */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20">
-              <Trophy className="w-5 h-5" />
-            </span>
-            <h2 className="text-base sm:text-lg font-bold text-zinc-100 uppercase tracking-wider">
+      <div
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b"
+        style={{ borderColor: 'var(--md-sys-color-outline-variant)' }}
+      >
+        <div className="flex items-start gap-3">
+          <span
+            style={{
+              backgroundColor: 'var(--md-sys-color-secondary-container)',
+              color: 'var(--md-sys-color-on-secondary-container)',
+            }}
+            className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+          >
+            <Trophy className="w-5 h-5" />
+          </span>
+          <div>
+            <h2 className="text-base sm:text-lg font-bold font-m3-display tracking-tight">
               Scout Pós-Jogo Simplificado
             </h2>
+            <p
+              className="text-xs mt-0.5"
+              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+            >
+              Lançamento expresso em menos de 2 minutos: gols, passes, cartões e Craque do Jogo (MVP)
+            </p>
           </div>
-          <p className="text-xs text-zinc-400 mt-0.5">
-            Lançamento expresso em menos de 2 minutos: gols, passes, cartões e Craque do Jogo (MVP)
-          </p>
         </div>
 
         {/* Resumo do Placar */}
-        <div className="flex items-center gap-3 bg-zinc-950/80 px-3.5 py-2 rounded-xl border border-zinc-800/80">
+        <div
+          style={{
+            backgroundColor: 'var(--md-sys-color-surface-container-high)',
+            borderColor: 'var(--md-sys-color-outline-variant)',
+          }}
+          className="flex items-center gap-3 px-4 py-2 rounded-2xl border self-start sm:self-auto"
+        >
           <div className="text-center">
-            <div className="text-[10px] uppercase font-bold text-zinc-400">Gols do Time</div>
-            <div className="text-lg font-black text-emerald-400 font-mono">{totalGolsTime}</div>
+            <div
+              className="text-[10px] uppercase font-medium"
+              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+            >
+              Gols
+            </div>
+            <div
+              className="text-lg font-bold font-mono tabular-nums"
+              style={{ color: 'var(--md-sys-color-primary)' }}
+            >
+              {totalGolsTime}
+            </div>
           </div>
-          <div className="h-6 w-px bg-zinc-800" />
+          <div className="h-6 w-px" style={{ backgroundColor: 'var(--md-sys-color-outline-variant)' }} />
           <div className="text-center">
-            <div className="text-[10px] uppercase font-bold text-zinc-400">Assistências</div>
-            <div className="text-lg font-black text-blue-400 font-mono">{totalAssistenciasTime}</div>
+            <div
+              className="text-[10px] uppercase font-medium"
+              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+            >
+              Assistências
+            </div>
+            <div
+              className="text-lg font-bold font-mono tabular-nums"
+              style={{ color: 'var(--md-sys-color-secondary)' }}
+            >
+              {totalAssistenciasTime}
+            </div>
           </div>
           {mvpAtleta && (
             <>
-              <div className="h-6 w-px bg-zinc-800" />
+              <div
+                className="h-6 w-px"
+                style={{ backgroundColor: 'var(--md-sys-color-outline-variant)' }}
+              />
               <div className="text-center">
-                <div className="text-[10px] uppercase font-bold text-amber-400 flex items-center justify-center gap-1">
-                  <Star className="w-3 h-3 fill-amber-400" /> MVP
+                <div
+                  className="text-[10px] uppercase font-bold flex items-center justify-center gap-1"
+                  style={{ color: 'var(--md-sys-color-tertiary)' }}
+                >
+                  <Star className="w-3 h-3 fill-current" /> MVP
                 </div>
-                <div className="text-xs font-bold text-zinc-100 truncate max-w-[80px]">
+                <div className="text-xs font-bold truncate max-w-[80px]">
                   {mvpAtleta.apelido || mvpAtleta.nome}
                 </div>
               </div>
@@ -107,10 +149,13 @@ export const ScoutPosJogo: React.FC<ScoutPosJogoProps> = ({
         </div>
       </div>
 
-      {/* Seletor Rápido de Atleta (Scroll Horizontal Mobile) */}
+      {/* Seletor Rápido de Atleta */}
       <div className="my-4">
-        <div className="text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2">
-          1. Selecione o Atleta para Lançamento:
+        <div
+          className="text-xs font-bold uppercase tracking-wider mb-2"
+          style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+        >
+          1. Selecione o Atleta para Lançamento
         </div>
         <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
           {atletasParticipantes.map((atleta) => {
@@ -122,14 +167,28 @@ export const ScoutPosJogo: React.FC<ScoutPosJogoProps> = ({
             return (
               <button
                 key={atleta.id}
+                type="button"
                 onClick={() => setSelectedAtletaId(atleta.id)}
-                className={`flex-shrink-0 px-3 py-2 rounded-xl border text-left transition flex items-center gap-2 ${
-                  isSelected
-                    ? 'bg-purple-600 text-white border-purple-400 shadow-sm ring-2 ring-purple-400/20'
-                    : 'bg-zinc-900/80 border-zinc-800/80 text-zinc-300 hover:bg-zinc-800 hover:border-zinc-700'
-                }`}
+                style={{
+                  backgroundColor: isSelected
+                    ? 'var(--md-sys-color-secondary-container)'
+                    : 'var(--md-sys-color-surface-container-low)',
+                  color: isSelected
+                    ? 'var(--md-sys-color-on-secondary-container)'
+                    : 'var(--md-sys-color-on-surface)',
+                  borderColor: isSelected
+                    ? 'var(--md-sys-color-primary)'
+                    : 'var(--md-sys-color-outline-variant)',
+                }}
+                className="m3-state-layer flex-shrink-0 px-3 py-2 rounded-2xl border text-left flex items-center gap-2 cursor-pointer"
               >
-                <div className="w-7 h-7 rounded-lg bg-zinc-950 text-zinc-100 font-bold text-xs flex items-center justify-center shrink-0 border border-zinc-800">
+                <div
+                  style={{
+                    backgroundColor: 'var(--md-sys-color-surface-container-highest)',
+                    color: 'var(--md-sys-color-on-surface)',
+                  }}
+                  className="w-7 h-7 rounded-xl font-bold text-xs flex items-center justify-center shrink-0"
+                >
                   {atleta.numero_camisa || '•'}
                 </div>
                 <div>
@@ -139,7 +198,11 @@ export const ScoutPosJogo: React.FC<ScoutPosJogoProps> = ({
                   <div className="text-[10px] opacity-80">{atleta.posicao_principal}</div>
                 </div>
                 {hasStats && (
-                  <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0" title="Possui scout lançado" />
+                  <span
+                    style={{ backgroundColor: 'var(--md-sys-color-tertiary)' }}
+                    className="w-2 h-2 rounded-full shrink-0"
+                    title="Possui scout lançado"
+                  />
                 )}
               </button>
             );
@@ -147,148 +210,175 @@ export const ScoutPosJogo: React.FC<ScoutPosJogoProps> = ({
         </div>
       </div>
 
-      {/* Painel de Contadores Rápidos do Atleta Selecionado */}
+      {/* Painel de Contadores */}
       {selectedAtleta && (
-        <div className="bg-zinc-950/80 p-4 rounded-xl border border-zinc-800/80 mb-5">
-          <div className="flex items-center justify-between mb-4">
+        <div
+          style={{
+            backgroundColor: 'var(--md-sys-color-surface-container-low)',
+            borderColor: 'var(--md-sys-color-outline-variant)',
+          }}
+          className="p-4 rounded-2xl border mb-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-purple-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">
+              <div
+                style={{
+                  backgroundColor: 'var(--md-sys-color-primary-container)',
+                  color: 'var(--md-sys-color-on-primary-container)',
+                }}
+                className="w-10 h-10 rounded-xl font-bold flex items-center justify-center text-sm"
+              >
                 #{selectedAtleta.numero_camisa}
               </div>
               <div>
-                <div className="text-sm font-bold text-zinc-100 flex items-center gap-2">
+                <div className="text-sm font-bold flex items-center gap-2">
                   <span>{selectedAtleta.nome}</span>
                   {selectedAtleta.apelido && (
-                    <span className="text-xs text-purple-300">({selectedAtleta.apelido})</span>
+                    <span
+                      className="text-xs font-medium"
+                      style={{ color: 'var(--md-sys-color-primary)' }}
+                    >
+                      ({selectedAtleta.apelido})
+                    </span>
                   )}
                 </div>
-                <div className="text-xs text-zinc-400">{selectedAtleta.posicao_principal}</div>
+                <div
+                  className="text-xs"
+                  style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+                >
+                  {selectedAtleta.posicao_principal}
+                </div>
               </div>
             </div>
 
-            {/* Toggle MVP */}
-            <button
+            <M3Button
+              variant={currentScout.foi_mvp ? 'filled' : 'outlined'}
+              size="sm"
               onClick={toggleMvp}
-              className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition active:scale-[0.98] ${
+              icon={<Star className={`w-4 h-4 ${currentScout.foi_mvp ? 'fill-current' : ''}`} />}
+              style={
                 currentScout.foi_mvp
-                  ? 'bg-amber-500 text-zinc-950 shadow-sm font-black ring-2 ring-amber-300/50'
-                  : 'bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800'
-              }`}
+                  ? {
+                      backgroundColor: 'var(--md-sys-color-tertiary)',
+                      color: 'var(--md-sys-color-on-tertiary)',
+                    }
+                  : undefined
+              }
             >
-              <Star className={`w-4 h-4 ${currentScout.foi_mvp ? 'fill-zinc-950' : ''}`} />
-              <span>{currentScout.foi_mvp ? 'Eleito MVP do Jogo!' : 'Eleger Craque (MVP)'}</span>
-            </button>
+              {currentScout.foi_mvp ? 'Eleito MVP do Jogo!' : 'Eleger Craque (MVP)'}
+            </M3Button>
           </div>
 
-          {/* Grid de Contadores Rápidos de Toque */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {/* Gols */}
-            <div className="bg-zinc-900/90 p-3 rounded-xl border border-zinc-800 text-center">
-              <div className="text-xs font-bold uppercase text-emerald-400 mb-1">Gols</div>
-              <div className="text-2xl font-black text-zinc-100 font-mono my-1">
-                {currentScout.gols}
-              </div>
-              <div className="flex items-center justify-center gap-2 mt-2">
-                <button
-                  onClick={() => updateField('gols', -1)}
-                  className="w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold flex items-center justify-center transition active:scale-[0.98] border border-zinc-700/60"
+            {[
+              {
+                label: 'Gols',
+                value: currentScout.gols,
+                field: 'gols' as keyof EventoScout,
+                step: 1,
+                accent: 'var(--md-sys-color-primary)',
+                onAccent: 'var(--md-sys-color-on-primary)',
+              },
+              {
+                label: 'Assistências',
+                value: currentScout.assistencias,
+                field: 'assistencias' as keyof EventoScout,
+                step: 1,
+                accent: 'var(--md-sys-color-secondary)',
+                onAccent: 'var(--md-sys-color-on-secondary)',
+              },
+              {
+                label: 'Minutagem',
+                value: `${currentScout.minutos_jogados}'`,
+                field: 'minutos_jogados' as keyof EventoScout,
+                step: 5,
+                accent: 'var(--md-sys-color-secondary-container)',
+                onAccent: 'var(--md-sys-color-on-secondary-container)',
+              },
+              {
+                label: 'C. Amarelo',
+                value: currentScout.cartao_amarelo,
+                field: 'cartao_amarelo' as keyof EventoScout,
+                step: 1,
+                accent: 'var(--md-sys-color-tertiary)',
+                onAccent: 'var(--md-sys-color-on-tertiary)',
+              },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                style={{
+                  backgroundColor: 'var(--md-sys-color-surface-container-high)',
+                  borderColor: 'var(--md-sys-color-outline-variant)',
+                }}
+                className="p-3 rounded-2xl border text-center"
+              >
+                <div
+                  className="text-xs font-bold uppercase mb-1"
+                  style={{ color: stat.accent }}
                 >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => updateField('gols', 1)}
-                  className="w-9 h-9 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center justify-center transition active:scale-[0.98] shadow-sm"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
+                  {stat.label}
+                </div>
+                <div className="text-2xl font-bold font-mono tabular-nums my-1">
+                  {stat.value}
+                </div>
+                <div className="flex items-center justify-center gap-2 mt-2">
+                  <button
+                    type="button"
+                    onClick={() => updateField(stat.field, -stat.step)}
+                    style={{
+                      backgroundColor: 'var(--md-sys-color-surface-container-highest)',
+                      color: 'var(--md-sys-color-on-surface)',
+                    }}
+                    className="m3-state-layer w-9 h-9 rounded-full font-bold flex items-center justify-center text-xs cursor-pointer"
+                  >
+                    {stat.step === 5 ? '-5' : <Minus className="w-4 h-4" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateField(stat.field, stat.step)}
+                    style={{
+                      backgroundColor: stat.accent,
+                      color: stat.onAccent,
+                    }}
+                    className="m3-state-layer w-9 h-9 rounded-full font-bold flex items-center justify-center text-xs cursor-pointer"
+                  >
+                    {stat.step === 5 ? '+5' : <Plus className="w-4 h-4" />}
+                  </button>
+                </div>
               </div>
-            </div>
-
-            {/* Assistências */}
-            <div className="bg-zinc-900/90 p-3 rounded-xl border border-zinc-800 text-center">
-              <div className="text-xs font-bold uppercase text-blue-400 mb-1">Assistências</div>
-              <div className="text-2xl font-black text-zinc-100 font-mono my-1">
-                {currentScout.assistencias}
-              </div>
-              <div className="flex items-center justify-center gap-2 mt-2">
-                <button
-                  onClick={() => updateField('assistencias', -1)}
-                  className="w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold flex items-center justify-center transition active:scale-[0.98] border border-zinc-700/60"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => updateField('assistencias', 1)}
-                  className="w-9 h-9 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold flex items-center justify-center transition active:scale-[0.98] shadow-sm"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Minutos Jogados (Equilíbrio de minutagem em amistosos 30-40 min) */}
-            <div className="bg-zinc-900/90 p-3 rounded-xl border border-zinc-800 text-center">
-              <div className="text-xs font-bold uppercase text-zinc-300 mb-1">Minutagem</div>
-              <div className="text-2xl font-black text-zinc-100 font-mono my-1">
-                {currentScout.minutos_jogados}&apos;
-              </div>
-              <div className="flex items-center justify-center gap-2 mt-2">
-                <button
-                  onClick={() => updateField('minutos_jogados', -5)}
-                  className="w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold flex items-center justify-center transition active:scale-[0.98] text-xs border border-zinc-700/60"
-                >
-                  -5
-                </button>
-                <button
-                  onClick={() => updateField('minutos_jogados', 5)}
-                  className="w-9 h-9 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-zinc-100 font-bold flex items-center justify-center transition active:scale-[0.98] text-xs shadow-sm"
-                >
-                  +5
-                </button>
-              </div>
-            </div>
-
-            {/* Cartões Amarelos */}
-            <div className="bg-zinc-900/90 p-3 rounded-xl border border-zinc-800 text-center">
-              <div className="text-xs font-bold uppercase text-amber-400 mb-1">C. Amarelo</div>
-              <div className="text-2xl font-black text-amber-400 font-mono my-1">
-                {currentScout.cartao_amarelo}
-              </div>
-              <div className="flex items-center justify-center gap-2 mt-2">
-                <button
-                  onClick={() => updateField('cartao_amarelo', -1)}
-                  className="w-9 h-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold flex items-center justify-center transition active:scale-[0.98] border border-zinc-700/60"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => updateField('cartao_amarelo', 1)}
-                  className="w-9 h-9 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold flex items-center justify-center transition active:scale-[0.98] shadow-sm"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       )}
 
-      {/* Protocolo de Pós-Jogo e Regras de Vestiário */}
-      <div className="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-emerald-200">
+      {/* Protocolo de Pós-Jogo */}
+      <div
+        style={{
+          backgroundColor: 'var(--md-sys-color-primary-container)',
+          color: 'var(--md-sys-color-on-primary-container)',
+        }}
+        className="rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+      >
         <div className="flex items-start gap-2.5">
-          <PackageCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <PackageCheck className="w-5 h-5 shrink-0 mt-0.5" />
           <div>
-            <span className="font-bold uppercase tracking-wide text-zinc-100 block">
+            <span className="font-bold uppercase tracking-wide block">
               Protocolo Pós-Jogo Obrigatório:
             </span>
             Roda de 3 min sem discussões ríspidas • Uniformes entregues do lado correto na mala •
             Resenha liberada somente após fechamento das malas pelo almoxarifado.
           </div>
         </div>
-        <span className="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 font-bold border border-emerald-500/20 shrink-0 self-start sm:self-auto">
+        <span
+          style={{
+            backgroundColor: 'var(--md-sys-color-primary)',
+            color: 'var(--md-sys-color-on-primary)',
+          }}
+          className="px-3 py-1 rounded-full font-semibold shrink-0 self-start sm:self-auto"
+        >
           Protocolo Ativo
         </span>
       </div>
-    </div>
+    </M3Card>
   );
 };

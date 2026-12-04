@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  ClipboardList, 
-  ArrowRight, 
-  Sparkles, 
-  Menu, 
-  X, 
-  TrendingUp,
-  Briefcase
+import {
+  ClipboardList,
+  ArrowRight,
+  Sparkles,
+  Menu,
+  X,
+  Briefcase,
+  Sun,
+  Moon,
 } from 'lucide-react';
+import { useTheme } from '../../contexts/ThemeContext';
 
 interface LandingNavbarProps {
   onEnterApp: () => void;
@@ -17,6 +19,7 @@ interface LandingNavbarProps {
 export const LandingNavbar: React.FC<LandingNavbarProps> = ({ onEnterApp, onOpenPitchModal }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,7 +42,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({ onEnterApp, onOpen
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled 
-          ? 'bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800/80 shadow-2xl shadow-black/60 py-3' 
+          ? 'bg-[var(--md-sys-color-surface)] backdrop-blur-xl border-b border-[var(--md-sys-color-outline-variant)] shadow-2xl shadow-black/60 py-3' 
           : 'bg-transparent py-5'
       }`}
     >
@@ -50,7 +53,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({ onEnterApp, onOpen
           <div className="flex items-center gap-3">
             <a href="#" className="flex items-center gap-2.5 group">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 p-0.5 shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform duration-300">
-                <div className="w-full h-full bg-zinc-950 rounded-[10px] flex items-center justify-center">
+                <div className="w-full h-full bg-[var(--md-sys-color-surface)] rounded-[10px] flex items-center justify-center">
                   <ClipboardList className="w-5 h-5 text-emerald-400 group-hover:rotate-6 transition-transform" />
                 </div>
               </div>
@@ -76,7 +79,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({ onEnterApp, onOpen
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-200 relative group"
+                className="text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] hover:text-white transition-colors duration-200 relative group"
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-500 group-hover:w-full transition-all duration-300" />
@@ -85,12 +88,21 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({ onEnterApp, onOpen
           </nav>
 
           {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Alternar para tema claro' : 'Alternar para tema escuro'}
+              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
+              className="m3-state-layer w-10 h-10 rounded-full flex items-center justify-center cursor-pointer"
+            >
+              {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </button>
             <button
               onClick={onOpenPitchModal}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-zinc-300 hover:text-white bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/70 rounded-lg transition-all duration-200 hover:border-zinc-600 shadow-sm"
+              className="m3-state-layer inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-[var(--md-sys-color-on-surface)] bg-[var(--md-sys-color-surface-container)] hover:bg-[var(--md-sys-color-surface-container-high)] border border-[var(--md-sys-color-outline)] rounded-full transition-all duration-200 cursor-pointer"
             >
-              <Briefcase className="w-3.5 h-3.5 text-amber-400" />
+              <Briefcase className="w-3.5 h-3.5" style={{ color: 'var(--md-sys-color-tertiary)' }} />
               <span>Solicitar Pitch Deck</span>
             </button>
 
@@ -114,7 +126,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({ onEnterApp, onOpen
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-zinc-400 hover:text-white rounded-lg bg-zinc-900 border border-zinc-800"
+              className="p-2 text-[var(--md-sys-color-on-surface-variant)] hover:text-white rounded-lg bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)]"
               aria-label="Abrir menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -125,27 +137,27 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({ onEnterApp, onOpen
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="sm:hidden bg-zinc-950/95 backdrop-blur-2xl border-b border-zinc-800 px-4 pt-3 pb-6 mt-3 space-y-3 animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="sm:hidden bg-[var(--md-sys-color-surface)] backdrop-blur-2xl border-b border-[var(--md-sys-color-outline-variant)] px-4 pt-3 pb-6 mt-3 space-y-3 animate-in fade-in slide-in-from-top-4 duration-200">
           <div className="flex flex-col space-y-2">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900 rounded-lg"
+                className="px-3 py-2 text-sm font-medium text-[var(--md-sys-color-on-surface-variant)] hover:text-white hover:bg-[var(--md-sys-color-surface-container)] rounded-lg"
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          <div className="pt-3 border-t border-zinc-800/80 flex flex-col gap-2">
+          <div className="pt-3 border-t border-[var(--md-sys-color-outline-variant)] flex flex-col gap-2">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenPitchModal();
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-zinc-200 bg-zinc-900 border border-zinc-700 rounded-lg"
+              className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-[var(--md-sys-color-on-surface)] bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline)] rounded-lg"
             >
               <Briefcase className="w-4 h-4 text-amber-400" />
               <span>Solicitar Pitch Deck</span>
