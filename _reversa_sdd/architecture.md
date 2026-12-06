@@ -1,6 +1,6 @@
 # Arquitetura do Sistema — Na Prancheta
 
-> Gerado pelo **Reversa Arquiteto** em 05/11/2026  
+> Gerado pelo **Reversa Arquiteto** em 06/12/2026 (Re-extração pós-redesign M3)  
 > Nível de Documentação: **Detalhado**  
 > Escala de Confiança: 🟢 CONFIRMADO | 🟡 INFERIDO | 🔴 LACUNA
 
@@ -8,7 +8,7 @@
 
 ## 1. Visão Geral da Arquitetura
 
-O **Na Prancheta** opera como uma plataforma **SaaS Multi-Tenant (Whitelabel) e Mobile-First** composta por uma Single Page Application instalável como **PWA** (**React 19 + Vite 6 + Tailwind CSS v4 + Workbox**) acoplada a uma **API RESTful centralizada em Laravel 11 (PHP 8.2+)** com autenticação **Laravel Sanctum 4** e banco relacional **PostgreSQL 16** (em produção) / **SQLite** (em desenvolvimento e testes automatizados).
+O **Na Prancheta** opera como uma plataforma **SaaS Multi-Tenant (Whitelabel) e Mobile-First** composta por uma Single Page Application instalável como **PWA** (**React 19 + Vite 6 + Tailwind CSS v4 + Material Design 3 + Workbox**) acoplada a uma **API RESTful centralizada em Laravel 11 (PHP 8.2+)** com autenticação **Laravel Sanctum 4** e banco relacional **PostgreSQL 16** (em produção) / **SQLite** (em desenvolvimento e testes automatizados).
 
 ```mermaid
 flowchart TD
@@ -28,9 +28,9 @@ flowchart TD
 
 ### 2.1 Padrão SPA Reativa & PWA Offline-Ready
 - **Orquestração Central (`src/App.tsx` & `src/contexts/AuthContext.tsx`)**: A rota raiz renderiza por padrão a **Vitrine Comercial (`viewMode = 'landing'`)** para captação de clubes e investidores, permitindo entrada imediata no **App Operacional (`viewMode = 'app'`)** e retorno pela ação "Vitrine" no `Header`.
-- **Navegação Dual (Mobile-First vs. Desktop)**:
-  - Em viewports `< 768px`, a navegação é governada pela **Bottom Navigation Bar fixa (`MobileNavigation.tsx`)** com 5 abas na *Thumb Zone* (`Vestiário`, `Presença`, `Tática`, `Caixa`, `Mais`) respeitando `pb-safe`, e gaveta deslizável **`BottomSheet.tsx`** para recursos secundários (`Almoxarifado`, `Scouts`, `Admin`, `Branding`, `Planos`, `Vitrine`). A abertura do teclado virtual móvel (`visualViewport` encolhendo $> 120\text{px}$) aplica `.keyboard-open` e oculta a barra inferior.
-  - Em viewports `>= 768px`, mantém barra de abas horizontal no topo.
+- **Navegação Dual M3 (Mobile-First vs. Desktop)**:
+  - Em viewports `< 768px`, a navegação é governada pela **M3 Navigation Bar fixa (`MobileNavigation.tsx`)** com 5 abas na *Thumb Zone* (`Vestiário`, `Presença`, `Tática`, `Caixa`, `Mais`), pílula ativa `64x32dp` (`secondary-container`), respeitando `pb-safe`, e gaveta deslizável **M3 Modal Bottom Sheet (`BottomSheet.tsx`)** para recursos secundários (`Almoxarifado`, `Scouts`, `Admin`, `Branding`, `Planos`, `Vitrine`). A abertura do teclado virtual móvel (`visualViewport` encolhendo $> 120\text{px}$) aplica `.keyboard-open` e oculta a barra inferior.
+  - Em viewports `>= 768px`, utiliza **M3 Navigation Rail (`NavigationRail.tsx`, `88px`)** lateral esquerdo com FAB `56x56dp` e pílula ativa `56x32dp`.
 - **Ciclo PWA (`vite-plugin-pwa` + `usePwa.ts` + `PwaPrompt.tsx`)**: Gera `manifest.webmanifest` (`display: standalone`), `sw.js` Workbox com precaching local e runtime caching de Google Fonts, detector `online`/`offline` com banner de conectividade e atualização controlada por confirmação do usuário (`registerType: 'prompt'` / `needRefresh`).
 
 ### 2.2 Camada de API REST Multi-Tenant e Middlewares (`backend/`)
@@ -38,8 +38,8 @@ flowchart TD
 - **Controle de Acesso RBAC (`CheckRole.php`)**: Impõe permissões estritas por rota (`role:root`, `role:tecnico,geral`, `role:financeiro,geral`, `role:almoxarifado,geral`), preservando consultas `GET /api/partidas/{id}*` abertas para visitantes oriundos de links compartilhados no WhatsApp.
 - **Documentação Viva OpenAPI 3.1**: Gerada automaticamente pelo pacote **Dedoc Scramble** (`/docs/api` e `backend/api.json`).
 
-### 2.3 Design System Moderno e Theming Dinâmico Whitelabel
-- **Tailwind CSS v4 (`@tailwindcss/vite`)** com fundo escuro de alto contraste (`Zinc 950`), tipografias `Cabinet Grotesk` + `Plus Jakarta Sans`, utilitários `.touch-target` ($\ge 48\times 48\text{px}$) e Safe Area Insets (`pt-safe`, `pb-safe`, `pb-safe-nav`).
+### 2.3 Design System Material Design 3 e Theming Dinâmico Whitelabel
+- **Material Design 3 (`src/index.css`, `DESIGN.md`, `ThemeContext.tsx`)**: Substitui os tokens estáticos `Zinc 950` por papéis tonais M3 (`--md-sys-color-primary`, `secondary`, `tertiary`, `error`, `surface` → `surface-container-highest`), tipografia `Outfit` (Display) + `Roboto` (Plain), state layers `.m3-state-layer`, primitivas canônicas em `src/components/ui/` (`M3Button`, `M3Card`, `M3Chip`, `M3SegmentedButton`, `M3Snackbar`, `BottomSheet`) e alternância **M3 Dark** (padrão) / **M3 Light** persistida em `naprancheta_m3_theme`.
 - **Injeção Dinâmica de Marca (`whitelabelService.ts`)**: Ao autenticar ou personificar um clube, `applyBrandingToCssVars` aplica `--club-primary` e `--club-secondary` diretamente em `document.documentElement`, personalizando cabeçalho, botões, badges e escudo sem rebuild de CSS.
 
 ---

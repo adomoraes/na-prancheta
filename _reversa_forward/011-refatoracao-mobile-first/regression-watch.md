@@ -31,6 +31,16 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-06 18:10
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | `MobileNavigation.tsx` mantida fixa na base em `< 768px` com `pb-safe` e pílula M3 `64x32dp` |
+| W002 | 🟢 verde | Aba "Mais" abre `BottomSheet.tsx` M3 (`rounded-t-[28px]`) com os atalhos operacionais |
+| W003 | 🟢 verde | Campo tático 4-3-3 em `PranchetaTecnica.tsx` mantido fluido sem scroll horizontal em `>= 360px` |
+| W004 | 🟢 verde | Controle `.keyboard-open` em `App.tsx` / `src/index.css` continua ocultando a barra inferior com teclado aberto |
+| W005 | 🔴 vermelho | Regressão detectada no código atual (PR #27): `MatchCardConfirmacao.tsx` passou a usar `M3SegmentedButton.tsx:46` com `min-h-[40px]`, abaixo dos `48px` mínimos exigidos pela RN-04 |
+
 ### Re-extração 2026-12-03 17:06
 
 | ID | Veredito | Observação |

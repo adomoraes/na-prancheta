@@ -30,6 +30,14 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-06 18:10
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | Rotas mutatórias protegidas por `auth:sanctum` retornando 401 (`_reversa_sdd/autenticacao-rbac/`) |
+| W002 | 🟢 verde | `GET /api/partidas/{id}` permanece público para compartilhamento via WhatsApp |
+| W003 | 🟢 verde | `NavigationRail`, `MobileNavigation` e `MatchCardConfirmacao` preservam guarda `openLoginModal()` |
+
 ### Re-extração 2026-12-03 17:06
 
 | ID | Veredito | Observação |

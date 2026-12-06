@@ -1,6 +1,6 @@
 # Modelo de Domínio e Regras de Negócio — Na Prancheta
 
-> Gerado pelo **Reversa Detetive** em 05/11/2026  
+> Gerado pelo **Reversa Detetive** em 06/12/2026 (Re-extração pós-redesign M3)  
 > Nível de Documentação: **Detalhado**  
 > Escala de Confiança: 🟢 CONFIRMADO | 🟡 INFERIDO | 🔴 LACUNA
 
@@ -32,7 +32,8 @@
 - **RN-01 (Elegibilidade Restrita a Confirmados)** 🟢 CONFIRMADO: Somente atletas com `status = 'confirmado'` em `confirmacoes_presenca` podem ser escalados como titulares na `PranchetaTecnica` / `EscalacaoController` ou incluídos na cobrança da vaquinha.
 - **RN-02 (Corte Disciplinar Inegociável em $T-35$)** 🟢 CONFIRMADO: Atletas com `atrasado_prelecao_t35 = true` (ou indicação de atraso) são bloqueados na API (`HTTP 422`) e na UI de compor os 11 titulares, permanecendo compulsoriamente no banco de reservas.
 - **RN-03 (Teto Regulamentar de 11 Titulares)** 🟢 CONFIRMADO: `EscalacaoController::salvarEscalacao` e `PranchetaTecnica.tsx` impedem o registro de mais de 11 titulares na formação 4-3-3 (`HTTP 422`).
-- **RN-04 (Ergonomia Mobile-First e Thumb Zone)** 🟢 CONFIRMADO: Botões críticos de confirmação de presença ("Vou", "Não Vou", "Dúvida") e baixa de PIX mantêm área mínima de toque $\ge 48 \times 48\text{px}$ (`.touch-target`), navegação inferior fixa de 5 abas em viewports `< 768px` (`MobileNavigation.tsx`), gaveta deslizável `BottomSheet.tsx` para a aba "Mais", campo 4-3-3 sem scroll horizontal a partir de 360px e ocultação automática da barra inferior quando o teclado virtual abre (`.keyboard-open`).
+- **RN-04 (Ergonomia Mobile-First e Thumb Zone)** 🟢 CONFIRMADO: Botões críticos de baixa de PIX mantêm área mínima de toque $\ge 48 \times 48\text{px}$ (`.touch-target`), navegação inferior fixa de 5 abas em viewports `< 768px` (`MobileNavigation.tsx`), gaveta deslizável `BottomSheet.tsx` para a aba "Mais", campo 4-3-3 sem scroll horizontal a partir de 360px e ocultação automática da barra inferior quando o teclado virtual abre (`.keyboard-open`). *(⚠️ Regressão detectada no PR #27: os botões "Vou / Não Vou / Dúvida" em `MatchCardConfirmacao.tsx` passaram a usar `M3SegmentedButton` com `min-h-[40px]`, abaixo dos 48px previstos originalmente.)*
+- **RN-25 (Theming Dual Material Design 3)** 🟢 CONFIRMADO: A interface opera por padrão em M3 Dark Tonal (`#0F1512`) com alternador para M3 Light Tonal (`#F5FBF5`) persistido em `localStorage` (`naprancheta_m3_theme`), preservando os papéis tonais M3 (`primary`, `secondary`, `tertiary`, `error`) e overrides whitelabel (`ThemeContext.tsx`, `src/index.css`).
 - **RN-05 (Transbordo Automático para Fila de Espera)** 🟢 CONFIRMADO: Se `confirmados >= limite_confirmados` da partida, uma nova confirmação é gravada como `lista_espera` com `ordem_fila_espera` sequencial.
 - **RN-06 (Ficha de Jogo Pública para Links de WhatsApp)** 🟢 CONFIRMADO: As rotas de leitura `GET /api/partidas/{id}` (e sub-recursos de leitura) e a aba `jogo` permanecem públicas para visualização rápida via link compartilhado no WhatsApp, sem exigir login prévio.
 

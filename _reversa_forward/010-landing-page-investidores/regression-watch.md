@@ -30,6 +30,15 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-06 18:10
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | Rota raiz (`/`) continua renderizando `LandingPage.tsx` por padrão sem exigir autenticação |
+| W002 | 🟡 amarelo | Botão de retorno existe em `Header.tsx:278`, mas o rótulo foi encurtado para `"Vitrine"` com `hidden md:inline` (apenas ícone em `< 768px`); aguarda julgamento humano |
+| W003 | 🟢 verde | `POST /api/leads/investor` permanece público com `throttle:10,1` |
+| W004 | 🟢 verde | `InvestorLeadController::store` grava `origem: landing_page` e `status: novo` |
+
 ### Re-extração 2026-12-03 17:06
 
 | ID | Veredito | Observação |

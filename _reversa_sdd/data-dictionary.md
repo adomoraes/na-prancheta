@@ -1,8 +1,8 @@
 # Dicionário de Dados — Na Prancheta
 
-> Gerado pelo **Reversa Arqueólogo** em 05/11/2026  
+> Gerado pelo **Reversa Arqueólogo** em 06/12/2026  
 > Nível de Documentação: **Detalhado**  
-> Escopo: Schema Relacional (20 Models Eloquent / 23 Migrações) + Tipos e DTOs TypeScript (`src/types.ts`)
+> Escopo: Schema Relacional (20 Models Eloquent / 23 Migrações) + Tipos e DTOs TypeScript (`src/types.ts`) + Chaves `localStorage` M3
 
 ---
 
@@ -124,3 +124,12 @@ Evento de jogo agendado para uma agremiação.
 | `webhook_events` (`WebhookEvent`) | `id` (bigint PK), `event_id` (`string` unique), `provedor`, `tipo_evento`, `processado` (`bool`), `payload` (`json`). |
 | `impersonation_logs` (`ImpersonationLog`) | `id` (bigint PK), `root_user_id` (FK `users.id`), `time_id` (FK `times.id`), `action` (`start`, `stop`), `ip_address`, `user_agent`, `created_at`. |
 | `investor_leads` (`InvestorLead`) | `id` (bigint PK), `nome`, `email`, `telefone`, `tipo_investidor` (`anjo`, `fundo_vc`, `arena_liga`, `outro`), `ticket_estimado`, `mensagem`, `origem` (`landing_page`), `ip_address`, `status` (`novo`, `em_contato`, `qualificado`, `arquivado`). |
+
+---
+
+## 3. Persistência Local de Cliente (`localStorage`)
+
+| Chave | Tipo / Valores | Padrão | Origem | Confiança |
+|---|---|---|---|---|
+| `naprancheta_m3_theme` | `'dark' \| 'light'` | `'dark'` | `src/contexts/ThemeContext.tsx:16-39` | 🟢 |
+| `naprancheta_protocolo_expanded` | `'true' \| 'false'` | `'true'` | `src/components/VestiarioTimeline.tsx:17-34` | 🟢 |

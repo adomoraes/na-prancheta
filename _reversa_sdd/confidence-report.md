@@ -1,8 +1,8 @@
 # Relatório de Confiança — na-prancheta
 
-> Gerado pelo Revisor em 2026-12-03  
+> Gerado pelo Revisor em 2026-12-06 (Re-extração pós-redesign Material Design 3 — PR #27)  
 > Nível de Documentação: **Detalhado**  
-> Escopo: 11 módulos (55 arquivos de spec SDD)
+> Escopo: **12 módulos** (60 arquivos de spec SDD de unit + artefatos globais + OpenAPI)
 
 ---
 
@@ -10,12 +10,12 @@
 
 | Nível | Quantidade | Percentual |
 |-------|-----------|------------|
-| 🟢 CONFIRMADO | 629 | 96.2% |
-| 🟡 INFERIDO   | 12 | 1.8% |
-| 🔴 LACUNA     | 13 | 2.0% |
-| **Total**     | **654** | **100%** |
+| 🟢 CONFIRMADO | 683 | 96.3% |
+| 🟡 INFERIDO   | 13 | 1.8% |
+| 🔴 LACUNA     | 13 | 1.8% |
+| **Total**     | **709** | **100%** |
 
-**Confiança geral:** **97.1%** (`(629 + 12 * 0.5) / 654 * 100 = 97.09%`)
+**Confiança geral:** **97.2%** (`(683 + 13 * 0.5) / 709 * 100 = 97.25%`)
 
 ---
 
@@ -34,33 +34,22 @@
 | `painel-admin-backoffice` | 48 | 0 | 0 | 48 | 100.0% |
 | `whitelabel-assinaturas` | 51 | 0 | 0 | 51 | 100.0% |
 | `landing-investidores-pwa` | 37 | 0 | 0 | 37 | 100.0% |
+| `design-system-m3` | 54 | 1 | 0 | 55 | 99.1% |
 
 ---
 
-## Lacunas Pendentes 🔴
+## Lacunas e Regressões Pendentes
 
-As 3 lacunas operacionais novas da re-extração (Perguntas 7–9 em [`questions.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/questions.md)) foram respondidas pelo usuário. Os 13 marcadores 🔴 restantes correspondem a evoluções pendentes já catalogadas em `design.md` e `tasks.md` dos 7 módulos originais (detalhadas por severidade em [`gaps.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/gaps.md)).
+- **Regressão Semântica Detectada (🔴 `W005`):** [`M3SegmentedButton.tsx:46`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/ui/M3SegmentedButton.tsx#L46) usa `min-h-[40px]` para os botões de presença em `MatchCardConfirmacao.tsx`, violando o mínimo de `48px` da regra RN-04.
+- **Resolvidos desde 2026-12-03:**
+  - `code-spec-matrix.md` expandida para cobrir os **12 módulos** e controllers Laravel (`backend/`).
+  - `EC-AP-07` e `EC-AP-09` resolvidos em `AlmoxarifadoView.tsx`.
+  - `EC-OE-01` resolvido em `SelfOnboardingModal.tsx`.
 
 ---
 
 ## Recomendações
 
-- [ ] Atualizar [`traceability/code-spec-matrix.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/traceability/code-spec-matrix.md) para incluir os 4 módulos novos (`autenticacao-rbac`, `painel-admin-backoffice`, `whitelabel-assinaturas`, `landing-investidores-pwa`) e os arquivos do `backend/`.
-- [ ] Aplicar no backend Laravel as 3 decisões validadas pelo usuário em [`questions.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/questions.md#L79-L116): débito automático por déficit na vaquinha, rejeição `422` para scout de atleta não confirmado e guarda `local`/`testing` em `dev-login`/`demo-google-token:`.
-- [ ] Limpar referências residuais a `localStorage` nos `tasks.md` de `prancheta-tatica` e `almoxarifado-patrimonio`, já que a persistência oficial é via backend.
-
----
-
-## Histórico de Reclassificações (Sessão 2026-12-03)
-
-| De | Para | Afirmação | Evidência |
-|----|------|-----------|-----------|
-| 🟡 | 🟢 | `mock_time` inválido retorna `500` sem `Request::validate()` | `PartidaController.php:50-52` |
-| 🟡 | 🟢 | `POST /presencas/{atletaId}/chegada` exige apenas `auth:sanctum` sem `role:tecnico,geral` | `backend/routes/api.php:69-73` |
-| 🟡 | 🟢 | `count()` em `PresencaController` sem `lockForUpdate()` dentro de `DB::transaction` | `PresencaController.php:29-59` |
-| 🟡 | 🟢 | Fallback `where('role', 'admin')->orWhere('role', 'tesoureiro')` em `encerrarVaquinha` | `VaquinhaController.php:83-86` |
-| 🟡 | 🟢 | `POST /scouts/{atletaId}` sem validação `exists:atletas,id` | `ScoutController.php:29-74` |
-| 🟡 | 🟢 | Índice `idx_scout_partida_mvp` é `index` não-único | `2026_09_18_000012_create_scouts_partida_table.php:25` |
-| 🔴 | 🟢 | Déficit da vaquinha abaixo da meta deve lançar débito automático no caixa | Confirmação do usuário (`questions.md#pergunta-7`) |
-| 🔴 | 🟢 | Backend deve rejeitar com `422` scout para atleta não confirmado | Confirmação do usuário (`questions.md#pergunta-8`) |
-| 🔴 | 🟢 | `dev-login` e `demo-google-token:` devem ser bloqueados fora de `local`/`testing` | Confirmação do usuário (`questions.md#pergunta-9`) |
+- [ ] Restaurar `min-h-[48px]` (`.touch-target`) nos botões de presença em `M3SegmentedButton.tsx` / `MatchCardConfirmacao.tsx` para eliminar a regressão **🔴 `W005`**.
+- [ ] Avaliar com o usuário o encurtamento de rótulo `"Vitrine"` (`hidden md:inline`) em `Header.tsx:278` (**🟡 `W002`**).
+- [ ] Aplicar no backend Laravel as 3 decisões validadas em [`questions.md`](file:///home/eduardo-moraes/Projects/na-prancheta/_reversa_sdd/questions.md#L79-L116): débito automático por déficit na vaquinha, rejeição `422` para scout de atleta não confirmado e guarda `local`/`testing` em `dev-login`/`demo-google-token:`.

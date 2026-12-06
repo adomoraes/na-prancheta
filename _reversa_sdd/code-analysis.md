@@ -1,6 +1,6 @@
 # Análise Técnica Consolidada de Código — Na Prancheta
 
-> Gerado pelo **Reversa Arqueólogo** em 05/11/2026  
+> Gerado pelo **Reversa Arqueólogo** em 06/12/2026 (Re-extração pós-redesign M3)  
 > Nível de Documentação: **Detalhado**  
 > Escala de Confiança: 🟢 CONFIRMADO | 🟡 INFERIDO | 🔴 LACUNA
 
@@ -9,7 +9,7 @@
 ## 1. Arquitetura Geral do Sistema
 
 O **Na Prancheta** evoluiu de uma SPA puramente local para uma plataforma **SaaS Full-Stack Multi-Tenant (Whitelabel)** composta por:
-- **Frontend SPA / PWA Mobile-First**: **React 19** + **TypeScript 5.8** + **Vite 6** + **Tailwind CSS v4** + **Workbox (`vite-plugin-pwa`)**, com suporte offline e fallback resiliente em `localStorage`.
+- **Frontend SPA / PWA Mobile-First**: **React 19** + **TypeScript 5.8** + **Vite 6** + **Tailwind CSS v4** + **Material Design 3 (`src/index.css`, `DESIGN.md`)** + **Workbox (`vite-plugin-pwa`)**, com suporte offline e fallback resiliente em `localStorage`.
 - **Backend REST API Multi-Tenant**: **Laravel 11** + **PHP 8.2+** + **Laravel Sanctum 4** + **Eloquent ORM** (SQLite em dev/testes, PostgreSQL/MySQL em produção) + **Dedoc Scramble** (especificação OpenAPI 3.1.0 automática).
 
 ### 1.1 Modelo de Execução, Hidratação e Resiliência Híbrida
@@ -18,7 +18,7 @@ O **Na Prancheta** evoluiu de uma SPA puramente local para uma plataforma **SaaS
 
 ---
 
-## 2. Análise Detalhada dos 11 Módulos
+## 2. Análise Detalhada dos 12 Módulos
 
 ### 2.1 Módulo: `protocolo-vestiario`
 - **Arquivos Primários**: [`src/components/VestiarioTimeline.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/VestiarioTimeline.tsx), [`backend/app/Http/Controllers/Api/PartidaController.php`](file:///home/eduardo-moraes/Projects/na-prancheta/backend/app/Http/Controllers/Api/PartidaController.php)
@@ -114,4 +114,12 @@ O **Na Prancheta** evoluiu de uma SPA puramente local para uma plataforma **SaaS
 - **Propósito**: Vitrine comercial para captação de clubes e investidores (com simulador interativo de ROI/ARR), infraestrutura PWA offline-first e ergonomia 100% Mobile-First.
 - **Algoritmos e Regras** 🟢 CONFIRMADO:
   - **Captação de Leads Protegida (`InvestorLeadController::store`)**: Endpoint público com rate limiting `throttle:10,1`, classificando `tipo_investidor` (`anjo`, `fundo_vc`, `arena_liga`, `outro`) e `ticket_estimado`.
-  - **Navegação Mobile-First & Teclado Virtual**: Em viewports `< 768px`, exibe `MobileNavigation` fixa de 5 abas (`Vestiário`, `Presença`, `Tática`, `Caixa`, `Mais`) e `BottomSheet` deslizável; monitora `window.visualViewport` aplicando `.keyboard-open` quando o teclado reduz a altura em mais de 120px.
+  - **Navegação Mobile-First & Teclado Virtual**: Em viewports `< 768px`, exibe `MobileNavigation` fixa de 5 abas (`Vestiário`, `Presença`, `Tática`, `Caixa`, `Mais`) com pílula M3 `64x32dp` e `BottomSheet` M3 (`rounded-t-[28px]`); monitora `window.visualViewport` aplicando `.keyboard-open` quando o teclado reduz a altura em mais de 120px.
+
+### 2.12 Módulo: `design-system-m3`
+- **Arquivos Primários**: [`index.html`](file:///home/eduardo-moraes/Projects/na-prancheta/index.html), [`src/index.css`](file:///home/eduardo-moraes/Projects/na-prancheta/src/index.css), [`src/main.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/main.tsx), [`src/contexts/ThemeContext.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/contexts/ThemeContext.tsx), [`src/components/Header.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/Header.tsx), [`src/components/navigation/NavigationRail.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/navigation/NavigationRail.tsx), [`src/components/navigation/MobileNavigation.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/navigation/MobileNavigation.tsx), [`src/components/ui/M3Button.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/ui/M3Button.tsx), [`src/components/ui/M3Card.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/ui/M3Card.tsx), [`src/components/ui/M3Chip.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/ui/M3Chip.tsx), [`src/components/ui/M3SegmentedButton.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/ui/M3SegmentedButton.tsx), [`src/components/ui/M3Snackbar.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/ui/M3Snackbar.tsx), [`src/components/ui/BottomSheet.tsx`](file:///home/eduardo-moraes/Projects/na-prancheta/src/components/ui/BottomSheet.tsx), [`DESIGN.md`](file:///home/eduardo-moraes/Projects/na-prancheta/DESIGN.md)
+- **Propósito**: Camada transversal de Design System baseada no Material Design 3 (`m3.material.io`) aplicada ao App Operacional, Painel Admin ROOT, modais Auth/Whitelabel e Landing Page.
+- **Evoluções e Descobertas na Re-extração (PR #27)** 🟢 CONFIRMADO:
+  - **Tokens Tonais M3 & Tema Dual**: `src/index.css` define papéis semânticos (`primary`, `secondary`, `tertiary`, `error`), superfícies tonais (`surface` → `surface-container-highest`) e state layers (`.m3-state-layer`) para `[data-theme="dark"]` e `[data-theme="light"]`.
+  - **Shell Responsivo M3**: `src/App.tsx` passou a renderizar `NavigationRail` (`88px` com FAB `56x56dp`) em `md:`+ em substituição às abas horizontais anteriores, mantendo `MobileNavigation` em `< md`.
+  - **Refinamentos de Módulos no Redesign**: `AlmoxarifadoView.tsx` passou a exibir dinamicamente `conferenciaInicial?.custodiante?.name` e distinguir status de API vs checklist local; `SelfOnboardingModal.tsx` passou a enviar siglas de posição (`GOL`, `ZAG`, `LD`, `LE`, `VOL`, `MEI`, `PD`, `PE`, `ATA`) compatíveis com `max:10` da API; `PranchetaTecnica.tsx` e `TesoureiroColeta.tsx` substituíram `alert()` por `M3Snackbar`; `MatchCardConfirmacao.tsx` adotou `M3SegmentedButton` (`min-h-[40px]`, causando desvio de altura em relação aos `48px` da RN-04) e `M3Chip`.

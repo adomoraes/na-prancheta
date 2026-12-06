@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-11-05T16:20:00-03:00",
+  "generated_at": "2026-12-06T18:08:00-03:00",
   "project_root": "/home/eduardo-moraes/Projects/na-prancheta",
   "languages": [
-    { "name": "PHP", "extensions": [".php"], "file_count": 104 },
-    { "name": "TypeScript", "extensions": [".ts", ".tsx"], "file_count": 39 },
+    { "name": "PHP", "extensions": [".php"], "file_count": 106 },
+    { "name": "TypeScript", "extensions": [".ts", ".tsx"], "file_count": 46 },
     { "name": "JSON", "extensions": [".json"], "file_count": 7 },
+    { "name": "Markdown", "extensions": [".md"], "file_count": 7 },
     { "name": "JavaScript", "extensions": [".js", ".mjs"], "file_count": 6 },
-    { "name": "Markdown", "extensions": [".md"], "file_count": 5 },
     { "name": "CSS", "extensions": [".css"], "file_count": 2 },
     { "name": "Shell", "extensions": [".sh"], "file_count": 2 },
     { "name": "YAML", "extensions": [".yml"], "file_count": 2 },
     { "name": "HTML", "extensions": [".html"], "file_count": 1 }
   ],
-  "primary_language": "PHP / TypeScript (Full-Stack Laravel 11 + React 19)",
+  "primary_language": "PHP / TypeScript (Full-Stack Laravel 11 + React 19 + Material Design 3)",
   "frameworks": [
     { "name": "Laravel Framework", "version": "11.31", "source": "backend/composer.json" },
     { "name": "Laravel Sanctum", "version": "4.0", "source": "backend/composer.json" },
@@ -22,6 +22,7 @@
     { "name": "React-DOM", "version": "19.0.1", "source": "package.json" },
     { "name": "Vite", "version": "6.2.3", "source": "package.json" },
     { "name": "TailwindCSS", "version": "4.1.14", "source": "package.json" },
+    { "name": "Material Design 3 Tokens (Custom CSS)", "version": "M3 (m3.material.io)", "source": "src/index.css + DESIGN.md" },
     { "name": "Vite Plugin PWA / Workbox", "version": "1.3.0 / 7.4.1", "source": "package.json" },
     { "name": "Motion", "version": "12.23.24", "source": "package.json" },
     { "name": "Google GenAI SDK", "version": "2.4.0", "source": "package.json" },
@@ -30,7 +31,7 @@
   "package_manager": "npm + composer",
   "entry_points": [
     { "path": "index.html", "type": "html_entry" },
-    { "path": "src/main.tsx", "type": "react_bootstrap" },
+    { "path": "src/main.tsx", "type": "react_bootstrap_with_theme_provider" },
     { "path": "src/App.tsx", "type": "app_entry" },
     { "path": "backend/public/index.php", "type": "http_entry" },
     { "path": "backend/bootstrap/app.php", "type": "laravel_bootstrap" },
@@ -41,6 +42,8 @@
     "vite.config.ts",
     "tsconfig.json",
     "package.json",
+    "PRODUCT.md",
+    "DESIGN.md",
     ".env.example",
     ".env.production.example",
     "backend/composer.json",
@@ -81,19 +84,22 @@
     "autenticacao-rbac",
     "painel-admin-backoffice",
     "whitelabel-assinaturas",
-    "landing-investidores-pwa"
+    "landing-investidores-pwa",
+    "design-system-m3"
   ],
-  "total_files": 184,
+  "total_files": 214,
   "organization_suggestion": {
     "granularity": "feature",
-    "rationale": "Sistema full-stack (React 19 + Laravel 11) estruturado em torno de 11 funcionalidades de domínio bem delimitadas entre componentes visuais e controllers REST.",
+    "rationale": "Sistema full-stack (React 19 + M3 + Laravel 11) estruturado em 12 features/units bem delimitadas entre componentes visuais, sistema de design M3 e controllers REST.",
     "signals": [
       {
         "type": "centralized_api_routes_and_feature_components",
         "evidence": [
           "backend/routes/api.php",
           "backend/app/Http/Controllers/Api/",
-          "src/components/"
+          "src/components/",
+          "src/components/ui/",
+          "src/components/navigation/"
         ]
       }
     ],
@@ -108,7 +114,8 @@
       "autenticacao-rbac",
       "painel-admin-backoffice",
       "whitelabel-assinaturas",
-      "landing-investidores-pwa"
+      "landing-investidores-pwa",
+      "design-system-m3"
     ]
   }
 }

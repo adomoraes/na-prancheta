@@ -31,6 +31,15 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-06 18:10
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | `dist/manifest.webmanifest` gerado com `display: standalone` e ícones válidos (`vite.config.ts`) |
+| W002 | 🟢 verde | Service Worker (`dist/sw.js`) e runtime caching Workbox preservados após redesign M3 |
+| W003 | 🟢 verde | `PwaPrompt.tsx` atualizado para tokens M3 mantendo banner offline/reconectado |
+| W004 | 🟢 verde | `registerType: 'prompt'` e toast interativo `needRefresh` preservados |
+
 ### Re-extração 2026-12-03 17:06
 
 | ID | Veredito | Observação |

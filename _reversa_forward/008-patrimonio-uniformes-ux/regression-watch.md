@@ -17,6 +17,12 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-06 18:10
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| ALL | 🟢 verde | Tipagem condicional de uniformes, contagem de malas (`AlmoxarifadoView.tsx`) e build Vite preservados |
+
 ### Re-extração 2026-12-03 17:06
 
 | ID | Veredito | Observação |
