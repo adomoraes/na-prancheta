@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `confirmacao-presenca`  
-> Componente Base: [`src/components/MatchCardConfirmacao.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/MatchCardConfirmacao.tsx)
+> Componente Base: [`src/components/MatchCardConfirmacao.tsx`](src/components/MatchCardConfirmacao.tsx)
 
 ---
 

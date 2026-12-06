@@ -86,5 +86,5 @@ Cenário: Atleta chega após T-35 e sofre corte compulsório
 
 | Arquivo do Legado | Linhas | Símbolo / Responsabilidade | Confiança |
 |---|---|---|---|
-| [`src/components/VestiarioTimeline.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/VestiarioTimeline.tsx) | 1-204 | Componente `VestiarioTimeline`, estados de contagem e badges | 🟢 CONFIRMADO |
-| [`src/types.ts`](file:///home/adomoraes/projects/na-prancheta/src/types.ts) | 42-44 | Definições de horários $T-50$, $T-35$ e $T-25$ em `Evento` | 🟢 CONFIRMADO |
+| [`src/components/VestiarioTimeline.tsx`](src/components/VestiarioTimeline.tsx) | 1-204 | Componente `VestiarioTimeline`, estados de contagem e badges | 🟢 CONFIRMADO |
+| [`src/types.ts`](src/types.ts) | 42-44 | Definições de horários $T-50$, $T-35$ e $T-25$ em `Evento` | 🟢 CONFIRMADO |

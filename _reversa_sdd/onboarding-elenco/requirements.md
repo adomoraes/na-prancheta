@@ -96,6 +96,6 @@ Cenário: Tentativa de cadastro com nome vazio
 
 | Arquivo do Legado | Linhas | Símbolo / Responsabilidade | Confiança |
 |---|---|---|---|
-| [`src/components/SelfOnboardingModal.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/SelfOnboardingModal.tsx) | 1-287 | Componente `SelfOnboardingModal` e validação do formulário | 🟢 CONFIRMADO |
-| [`src/App.tsx`](file:///home/adomoraes/projects/na-prancheta/src/App.tsx) | 94-110 | Handler `handleAddAtleta` e criação em cascata de presença/coleta | 🟢 CONFIRMADO |
-| [`src/types.ts`](file:///home/adomoraes/projects/na-prancheta/src/types.ts) | 1-24 | Interfaces `Atleta`, `TipoVinculo`, `NivelAcesso` | 🟢 CONFIRMADO |
+| [`src/components/SelfOnboardingModal.tsx`](src/components/SelfOnboardingModal.tsx) | 1-287 | Componente `SelfOnboardingModal` e validação do formulário | 🟢 CONFIRMADO |
+| [`src/App.tsx`](src/App.tsx) | 94-110 | Handler `handleAddAtleta` e criação em cascata de presença/coleta | 🟢 CONFIRMADO |
+| [`src/types.ts`](src/types.ts) | 1-24 | Interfaces `Atleta`, `TipoVinculo`, `NivelAcesso` | 🟢 CONFIRMADO |

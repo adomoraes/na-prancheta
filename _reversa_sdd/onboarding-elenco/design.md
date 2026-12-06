@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `onboarding-elenco`  
-> Componente Base: [`src/components/SelfOnboardingModal.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/SelfOnboardingModal.tsx)
+> Componente Base: [`src/components/SelfOnboardingModal.tsx`](src/components/SelfOnboardingModal.tsx)
 
 ---
 
@@ -80,27 +80,26 @@
 const [nome, setNome] = useState<string>('');
 const [apelido, setApelido] = useState<string>('');
 const [telefone, setTelefone] = useState<string>('');
-const [posicaoPrincipal, setPosicaoPrincipal] = useState<string>('Meio-Campo');
-const [posicaoSecundaria, setPosicaoSecundaria] = useState<string>('Volante');
+const [posicaoPrincipal, setPosicaoPrincipal] = useState<string>('MEI');
+const [posicaoSecundaria, setPosicaoSecundaria] = useState<string>('VOL');
 const [numeroCamisa, setNumeroCamisa] = useState<number | ''>('');
 const [tamanhoCamisa, setTamanhoCamisa] = useState<string>('G');
 const [tamanhoCalcao, setTamanhoCalcao] = useState<string>('G');
+const [numeroCalcado, setNumeroCalcado] = useState<number | ''>(41);
 const [tipoVinculo, setTipoVinculo] = useState<TipoVinculo>('mensalista');
 ```
 
 ---
 
-## 7. Observabilidade
+## 7. Observabilidade e Persistência
 
-- Ao salvar, os dados são distribuídos em três chaves do `localStorage`:
-  - `naprancheta_atletas`: cadastro do jogador.
-  - `naprancheta_presencas`: presença confirmada.
-  - `naprancheta_coletas`: débito da vaquinha.
+- Quando conectado à API (`apiConnected === true`), `App.tsx::handleAddAtleta` persiste o novo atleta via `POST /api/atletas` (`AtletaController::store`) e confirma sua presença na partida via `POST /api/partidas/{id}/presencas` (`PresencaController::updatePresenca`) 🟢 CONFIRMADO.
+- Em modo offline, os dados permanecem no estado otimista e em cache local do cliente (`naprancheta_atletas`, `naprancheta_presencas`, `naprancheta_coletas`) 🟢 CONFIRMADO.
 
 ---
 
-## 8. Riscos e Lacunas (🔴 / 🟡 / 🟢)
+## 8. Riscos e Lacunas (🟢 / 🟡)
 
-- 🟢 **CONFIRMADO (Regra Validada)**: O número de camisa é único e intransferível no elenco ativo. Na evolução do formulário de onboarding, deve-se validar `atletas.some(a => a.numero_camisa === numeroCamisa)` e rejeitar duplicidades.
-- 🟡 **INFERIDO**: Ausência de validação de máscara no campo de telefone WhatsApp (aceita caracteres alfanuméricos arbitrários).
-- 🟡 **INFERIDO**: A pontualidade é atribuída compulsoriamente como "No Horário", impedindo cadastrar um convidado que tenha chegado após o horário regulamentar de troca.
+- 🟢 **CONFIRMADO (Resolvido)**: Unicidade de `numero_camisa` por `time_id` validada no backend (`Rule::unique` em `AtletaController::store`), campo `numero_calcado` (`25..50`) suportado no modal/admin e siglas canônicas de posição (`GOL`, `ZAG`, `LD`, `LE`, `VOL`, `MEI`, `PD`, `PE`, `ATA`) alinhadas com `max:10`.
+- 🟡 **INFERIDO**: Ausência de validação de máscara no campo de telefone WhatsApp; `handleAddAtleta` ainda não repassa `numero_calcado` na chamada pública `api.createAtleta` e não reconcilia o ID sintético `atl-*` com o UUID retornado pela API (`edge-cases.md#EC-OE-03` e `#EC-OE-05`).
+- 🟡 **INFERIDO**: A pontualidade é atribuída compulsoriamente como `'T-50 min (No Horário)'` no modal, impedindo cadastrar um convidado que tenha chegado após T-35.

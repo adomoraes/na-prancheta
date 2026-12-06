@@ -2,7 +2,7 @@
 
 > Gerado pelo Revisor em 2026-12-06 (Re-extração pós-redesign Material Design 3 — PR #27)  
 > Nível de Documentação: **Detalhado**  
-> Nota: As recomendações estruturais de `code-spec-matrix.md` (expansão para todos os módulos), `EC-AP-07`, `EC-AP-09` (`AlmoxarifadoView.tsx`) e `EC-OE-01` (`SelfOnboardingModal.tsx`) foram resolvidas nesta re-extração. Abaixo constam as lacunas e regressões atuais categorizadas por severidade.
+> Nota: As recomendações estruturais de `code-spec-matrix.md` (expansão para todos os módulos), `EC-AP-07`, `EC-AP-09` (`AlmoxarifadoView.tsx`), `EC-OE-01` (`SelfOnboardingModal.tsx`) e a limpeza das menções residuais a `localStorage` em `prancheta-tatica`, `almoxarifado-patrimonio` e `onboarding-elenco` foram resolvidas nesta atualização. Abaixo constam as lacunas e regressões atuais categorizadas por severidade.
 
 ---
 
@@ -56,5 +56,4 @@
 ## 🟢 Cosmético
 
 1. **Clique nos cards da timeline (`protocolo-vestiario`)** — `setSelectedProtocolPhase` altera estado local sem abrir modal dedicado.
-2. **Tasks de `localStorage` legadas (`prancheta-tatica/tasks.md`, `almoxarifado-patrimonio/tasks.md`)** — menções residuais à PoC original.
-3. **Classes residuais na Landing Page em Light Mode (`design-system-m3`)** — alguns textos/bordas decorativos nas seções de landing ainda assumem fundo escuro em `data-theme="light"`.
+2. **Classes residuais na Landing Page em Light Mode (`design-system-m3`)** — alguns textos/bordas decorativos nas seções de landing ainda assumem fundo escuro em `data-theme="light"`.

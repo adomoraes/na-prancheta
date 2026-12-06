@@ -1,6 +1,6 @@
 # Matriz de Permissões e Controle de Acesso (RBAC & Multi-Tenant) — Na Prancheta
 
-> Gerado pelo **Reversa Detetive** em 05/11/2026  
+> Gerado pelo **Reversa Detetive** em 06/12/2026  
 > Nível de Documentação: **Detalhado**  
 > Escopo: Papéis de usuário (`NivelAcesso`), guardas de frontend (`AuthContext`) e middlewares de backend (`auth:sanctum`, `CheckRole`, `EnsureTenantContext`)
 

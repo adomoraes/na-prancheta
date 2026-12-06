@@ -86,5 +86,5 @@ Cenário: Atleta convidado visualiza indicação de vínculo
 
 | Arquivo do Legado | Linhas | Símbolo / Responsabilidade | Confiança |
 |---|---|---|---|
-| [`src/components/MatchCardConfirmacao.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/MatchCardConfirmacao.tsx) | 1-276 | Componente `MatchCardConfirmacao` e handlers de presença | 🟢 CONFIRMADO |
-| [`src/types.ts`](file:///home/adomoraes/projects/na-prancheta/src/types.ts) | 57-64 | Interface `EventoPresenca` e enum `StatusConfirmacao` | 🟢 CONFIRMADO |
+| [`src/components/MatchCardConfirmacao.tsx`](src/components/MatchCardConfirmacao.tsx) | 1-276 | Componente `MatchCardConfirmacao` e handlers de presença | 🟢 CONFIRMADO |
+| [`src/types.ts`](src/types.ts) | 57-64 | Interface `EventoPresenca` e enum `StatusConfirmacao` | 🟢 CONFIRMADO |

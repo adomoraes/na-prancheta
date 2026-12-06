@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `prancheta-tatica`  
-> Componente Base: [`src/components/PranchetaTecnica.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/PranchetaTecnica.tsx)
+> Componente Base: [`src/components/PranchetaTecnica.tsx`](src/components/PranchetaTecnica.tsx)
 
 ---
 
@@ -118,14 +118,15 @@ const [notifiedPrelecao, setNotifiedPrelecao] = useState<boolean>(false);
 
 ---
 
-## 7. Observabilidade
+## 7. Observabilidade e Persistência
 
-- Não há telemetria, analytics ou persistência em `localStorage` para a formação tática. Apenas mutação em memória volátil de componente.
+- A formação oficial é persistida no backend Laravel via `POST /api/partidas/{id}/escalacao` (`EscalacaoController::salvarEscalacao` na tabela `partida_titulares`, exigindo `auth:sanctum` + `role:tecnico,geral`) 🟢 CONFIRMADO.
+- Quando offline (`apiConnected === false`), o cliente mantém o estado otimista em `titularesIds` e `presencas` localmente; violações da regra T-35 ou do limite de 11 titulares são comunicadas via `M3Snackbar` 🟢 CONFIRMADO.
 
 ---
 
-## 8. Riscos e Lacunas (🔴 / 🟡 / 🟢)
+## 8. Riscos e Lacunas (🟢 / 🟡)
 
-- 🟢 **CONFIRMADO (Decisão de Migração)**: A volatilidade do array `titularesIds` na SPA local-first foi validada com o usuário. A persistência multi-sessão e colaborativa foi formalmente designada como requisito da camada de backend no plano de migração (`_reversa_migrate`).
-- 🟡 **INFERIDO**: O posicionamento tático no gramado depende puramente da ordem do array (`slice(0,1)`, `slice(1,5)`, etc.). Não existe vínculo inteligente com a propriedade `posicao_principal` do atleta (ex: adicionar um zagueiro no final do array o fará aparecer graficamente na linha de ataque).
-- 🟡 **INFERIDO**: A ação "Liberar Escalação (T-35)" simula uma emissão com timeout local de 3 segundos, porém não dispara notificações push, envio de webhook para WhatsApp ou gravação de auditoria em banco.
+- 🟢 **CONFIRMADO (Resolvido no Backend)**: A persistência multi-sessão da escalação e a trava de atraso `T-35` (HTTP `422`) estão implementadas no backend (`EscalacaoController.php`).
+- 🟡 **INFERIDO**: O posicionamento tático no gramado (`PranchetaTecnica.tsx`) depende da ordem do array (`slice(0,1)`, `slice(1,5)`, `slice(5,8)`, `slice(8,11)`), sem vínculo automático com a propriedade `posicao_principal` do atleta.
+- 🟡 **INFERIDO**: A ação "Liberar Escalação (T-35)" persiste os titulares via API e exibe confirmação visual (`M3Snackbar` + botão por 3s), porém não dispara notificações push ou envio automático para WhatsApp.

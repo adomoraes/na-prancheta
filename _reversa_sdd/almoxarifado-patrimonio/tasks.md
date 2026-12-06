@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `almoxarifado-patrimonio`  
-> Componente Base: [`src/components/AlmoxarifadoView.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/AlmoxarifadoView.tsx)
+> Componente Base: [`src/components/AlmoxarifadoView.tsx`](src/components/AlmoxarifadoView.tsx)
 
 ---
 
@@ -66,7 +66,7 @@
 
 ---
 
-## 5. Lacunas Pendentes (🔴)
+## 5. Status das Lacunas (🟢)
 
-- 🔴 **Persistência de Conferência no LocalStorage**: Armazenar o status dos checkboxes sob a chave `naprancheta_almoxarifado` para manter o estado após recarregamento de tela.
-- 🔴 **Custodiante Parametrizável**: Tornar o responsável pela custódia um campo dinâmico associado ao evento ou configurável nas preferências do clube.
+- 🟢 **Persistência Oficial de Conferência (Resolvido)**: O status da tríplice conferência e a liberação da resenha são persistidos na tabela `conferencias_malas` via `POST /api/partidas/{id}/almoxarifado/fechar-malas`.
+- 🟢 **Custodiante Dinâmico (Resolvido)**: `AlmoxarifadoView.tsx` agora lê `conferenciaInicial?.custodiante?.name` dinamicamente, mantendo `"Carlos Eduardo (Kadu)"` apenas como fallback.
