@@ -11,7 +11,7 @@ flowchart TB
     end
 
     subgraph Platform["Containers Na Prancheta (docker-compose.prod.yml)"]
-        WebSPA["Frontend Web Container\n[Nginx + React 19 + Vite 6 + Tailwind v4]\nServe bundle estático SPA e assets PWA"]
+        WebSPA["Frontend Web Container\n[Nginx + React 19 + Vite 6 + Tailwind v4 + Material Design 3]\nServe bundle estático SPA e assets PWA"]
         SW["Service Worker & LocalStorage\n[Workbox 7 + Web Storage]\nCache offline, manifesto standalone e sessão"]
         ApiBackend["Backend API Container\n[Nginx + PHP 8.2-FPM + Laravel 11 + Supervisor]\nREST API Multi-Tenant, Sanctum, RBAC, Scramble OpenAPI"]
         Database[("Banco de Dados Relacional\n[PostgreSQL 16 Alpine / SQLite dev]\n20 tabelas de domínio, billing, cache e filas")]

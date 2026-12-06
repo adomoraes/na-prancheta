@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `scout-pos-jogo`  
-> Componente Base: [`src/components/ScoutPosJogo.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/ScoutPosJogo.tsx)
+> Componente Base: [`src/components/ScoutPosJogo.tsx`](src/components/ScoutPosJogo.tsx)
 
 ---
 

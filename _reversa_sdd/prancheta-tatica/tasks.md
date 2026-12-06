@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `prancheta-tatica`  
-> Componente Base: [`src/components/PranchetaTecnica.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/PranchetaTecnica.tsx)
+> Componente Base: [`src/components/PranchetaTecnica.tsx`](src/components/PranchetaTecnica.tsx)
 
 ---
 
@@ -48,8 +48,8 @@
 
 ## 3. Tarefas de Teste Automatizado
 
-- [ ] **TT-PT-01: Teste de Bloqueio da Regra T-35 no Banco de Reservas**
-  - **Cenário**: Ao tentar promover um atleta com `chegou_em: "Atrasado (19:45)"`, interceptar `window.alert` e garantir que o array `titularesIds` permaneça inalterado.
+- [x] **TT-PT-01: Teste de Bloqueio da Regra T-35 no Banco de Reservas**
+  - **Cenário**: Ao tentar promover um atleta com `chegou_em: "Atrasado"`, validar bloqueio na API (`HTTP 422` em `EscalacaoControllerTest` / `ParityTest`) e emissão de `M3Snackbar` no frontend sem alterar `titularesIds`.
 - [ ] **TT-PT-02: Teste de Limite Estrito de 11 Titulares**
   - **Cenário**: Com 11 titulares definidos, clicar em um 12º atleta reserva pontual e verificar se a inclusão é bloqueada com mensagem de alerta de limite.
 - [ ] **TT-PT-03: Teste de Remoção de Titular por Clique no Campo**
@@ -69,7 +69,7 @@
 
 ---
 
-## 5. Lacunas Pendentes (🔴)
+## 5. Status das Lacunas (🟢 / 🔴)
 
-- 🔴 **Persistência Local da Escalação**: Persistir o array `titularesIds` no `localStorage` sob a chave `naprancheta_titulares` para sobreviver a recarregamentos de página (F5).
+- 🟢 **Persistência Oficial da Escalação (Resolvido)**: A escalação oficial agora é persistida no banco relacional via `POST /api/partidas/{id}/escalacao` (tabela `partida_titulares`), sobrevivendo a recarregamentos de página e compartilhamento entre comissão e elenco.
 - 🔴 **Posicionamento Tático Dinâmico**: Mapear nós do campo dinamicamente conforme `posicao_principal` do atleta em vez de cortes posicionais fixos por índice (`slice`).

@@ -1,6 +1,6 @@
 # Máquinas de Estado — Na Prancheta
 
-> Gerado pelo **Reversa Detetive** em 05/11/2026  
+> Gerado pelo **Reversa Detetive** em 06/12/2026  
 > Nível de Documentação: **Detalhado**  
 > Escopo: Ciclos de vida de entidades operacionais, financeiras, disciplinares e SaaS Multi-Tenant
 

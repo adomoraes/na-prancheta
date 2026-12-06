@@ -99,6 +99,6 @@ Cenário: Geração e cópia de resumo para grupo de WhatsApp
 
 | Arquivo do Legado | Linhas | Símbolo / Responsabilidade | Confiança |
 |---|---|---|---|
-| [`src/components/TesoureiroColeta.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/TesoureiroColeta.tsx) | 1-262 | Componente `TesoureiroColeta`, métricas e resumo WhatsApp | 🟢 CONFIRMADO |
-| [`src/App.tsx`](file:///home/adomoraes/projects/na-prancheta/src/App.tsx) | 112-127 | Handler `handleTogglePago` e persistência em `localStorage` | 🟢 CONFIRMADO |
-| [`src/types.ts`](file:///home/adomoraes/projects/na-prancheta/src/types.ts) | 66-74 | Interface `EventoColetaDia` | 🟢 CONFIRMADO |
+| [`src/components/TesoureiroColeta.tsx`](src/components/TesoureiroColeta.tsx) | 1-262 | Componente `TesoureiroColeta`, métricas e resumo WhatsApp | 🟢 CONFIRMADO |
+| [`src/App.tsx`](src/App.tsx) | 112-127 | Handler `handleTogglePago` e persistência em `localStorage` | 🟢 CONFIRMADO |
+| [`src/types.ts`](src/types.ts) | 66-74 | Interface `EventoColetaDia` | 🟢 CONFIRMADO |

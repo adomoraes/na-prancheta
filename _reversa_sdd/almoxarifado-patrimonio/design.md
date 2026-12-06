@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `almoxarifado-patrimonio`  
-> Componente Base: [`src/components/AlmoxarifadoView.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/AlmoxarifadoView.tsx)
+> Componente Base: [`src/components/AlmoxarifadoView.tsx`](src/components/AlmoxarifadoView.tsx)
 
 ---
 
@@ -81,13 +81,14 @@ const [malaConferida, setMalaConferida] = useState<boolean>(false);
 
 ---
 
-## 7. Observabilidade
+## 7. Observabilidade e Persistência
 
-- Não há persistência no `localStorage` nem telemetria remota para o checklist de devolução. As variáveis residem estritamente na memória volátil do componente React.
+- A conferência pós-jogo e a liberação da resenha são persistidas no backend Laravel via `POST /api/partidas/{id}/almoxarifado/fechar-malas` (`AlmoxarifadoController::fecharMalas` na tabela `conferencias_malas`, exigindo `auth:sanctum` + `role:almoxarifado,geral`) e lidas via `GET /api/partidas/{id}/almoxarifado` 🟢 CONFIRMADO.
+- Na UI M3 (`AlmoxarifadoView.tsx`), há distinção explícita entre `"Checklist pronto (clique em Registrar)"` (local) e `"LIBERADA (Confirmada na API)"` (`resenha_liberada === true`), além de exibição dinâmica de `conferenciaInicial?.custodiante?.name` 🟢 CONFIRMADO.
 
 ---
 
-## 8. Riscos e Lacunas (🔴 / 🟡 / 🟢)
+## 8. Riscos e Lacunas (🟢 / 🟡)
 
-- 🟢 **CONFIRMADO (Decisão de Migração)**: A persistência do checklist de devolução pós-jogo e do custodiante das malas foi validada para tratamento na arquitetura de backend durante a migração (`_reversa_migrate`), mantendo o comportamento de memória local no frontend legado.
-- 🟡 **INFERIDO**: A "trava da resenha" no frontend legado opera em nível visual/informativo, devendo ser estendida para travas de permissão na evolução do sistema.
+- 🟢 **CONFIRMADO (Resolvido no Backend e M3)**: A persistência do checklist em `conferencias_malas`, a trava estrita com HTTP `422` no servidor e a exibição dinâmica do custodiante na UI estão implementadas.
+- 🟡 **INFERIDO**: A UI utiliza checkboxes binários (`22` ou `0` camisas; `6` ou `0` bolas), não permitindo informar contagens parciais intermediárias pela tela (embora a API valide contagens inteiras).

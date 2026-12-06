@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `protocolo-vestiario`  
-> Componente Base: [`src/components/VestiarioTimeline.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/VestiarioTimeline.tsx)
+> Componente Base: [`src/components/VestiarioTimeline.tsx`](src/components/VestiarioTimeline.tsx)
 
 ---
 

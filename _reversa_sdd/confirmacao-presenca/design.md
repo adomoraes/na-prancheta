@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `confirmacao-presenca`  
-> Componente Base: [`src/components/MatchCardConfirmacao.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/MatchCardConfirmacao.tsx)
+> Componente Base: [`src/components/MatchCardConfirmacao.tsx`](src/components/MatchCardConfirmacao.tsx)
 
 ---
 
@@ -38,7 +38,7 @@
    - Filtra os atletas conforme o estado local `filter`: `'todos'`, `'confirmado'` ou `'duvida'`.
 5. **Ação de Toque do Usuário (1 Toque)**:
    - Ao tocar em "Vou", "Não Vou" ou "Dúvida", dispara `onUpdatePresenca(currentAtletaId, novoStatus)`.
-   - O componente raiz [`src/App.tsx`](file:///home/adomoraes/projects/na-prancheta/src/App.tsx) atualiza o array de presenças e salva no `localStorage`.
+   - O componente raiz [`src/App.tsx`](src/App.tsx) atualiza o array de presenças e salva no `localStorage`.
 
 ---
 

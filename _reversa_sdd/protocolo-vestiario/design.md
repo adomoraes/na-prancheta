@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `protocolo-vestiario`  
-> Componente Base: [`src/components/VestiarioTimeline.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/VestiarioTimeline.tsx)
+> Componente Base: [`src/components/VestiarioTimeline.tsx`](src/components/VestiarioTimeline.tsx)
 
 ---
 
@@ -56,7 +56,7 @@ interface Evento {
 
 - **Atleta com Chegada Registrada Após $T-35$**:
   - O componente `VestiarioTimeline` comunica a regra institucional.
-  - A aplicação prática do corte ocorre no componente parceiro [`src/components/PranchetaTecnica.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/PranchetaTecnica.tsx) através da checagem da flag de atraso.
+  - A aplicação prática do corte ocorre no componente parceiro [`src/components/PranchetaTecnica.tsx`](src/components/PranchetaTecnica.tsx) através da checagem da flag de atraso.
 - **Pausa da Simulação de Tempo**:
   - Caso `isLiveSimulating` seja comutado para `false`, o `useEffect` interrompe os ticks do cronômetro.
 

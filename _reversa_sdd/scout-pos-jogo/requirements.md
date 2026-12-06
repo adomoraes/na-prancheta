@@ -99,6 +99,6 @@ Cenário: Eleição do Craque do Jogo (MVP)
 
 | Arquivo do Legado | Linhas | Símbolo / Responsabilidade | Confiança |
 |---|---|---|---|
-| [`src/components/ScoutPosJogo.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/ScoutPosJogo.tsx) | 1-295 | Componente `ScoutPosJogo`, contadores e eleição de MVP | 🟢 CONFIRMADO |
-| [`src/App.tsx`](file:///home/adomoraes/projects/na-prancheta/src/App.tsx) | 129-142 | Handler `handleUpdateScout` e persistência em `localStorage` | 🟢 CONFIRMADO |
-| [`src/types.ts`](file:///home/adomoraes/projects/na-prancheta/src/types.ts) | 76-88 | Interface `EventoScout` | 🟢 CONFIRMADO |
+| [`src/components/ScoutPosJogo.tsx`](src/components/ScoutPosJogo.tsx) | 1-295 | Componente `ScoutPosJogo`, contadores e eleição de MVP | 🟢 CONFIRMADO |
+| [`src/App.tsx`](src/App.tsx) | 129-142 | Handler `handleUpdateScout` e persistência em `localStorage` | 🟢 CONFIRMADO |
+| [`src/types.ts`](src/types.ts) | 76-88 | Interface `EventoScout` | 🟢 CONFIRMADO |

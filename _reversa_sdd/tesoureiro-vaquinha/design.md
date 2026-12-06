@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `tesoureiro-vaquinha`  
-> Componente Base: [`src/components/TesoureiroColeta.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/TesoureiroColeta.tsx)
+> Componente Base: [`src/components/TesoureiroColeta.tsx`](src/components/TesoureiroColeta.tsx)
 
 ---
 

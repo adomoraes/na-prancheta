@@ -102,6 +102,6 @@ Cenário: Tentativa de adicionar 12º titular
 
 | Arquivo do Legado | Linhas | Símbolo / Responsabilidade | Confiança |
 |---|---|---|---|
-| [`src/components/PranchetaTecnica.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/PranchetaTecnica.tsx) | 1-254 | Componente `PranchetaTecnica`, lógica de formação 4-3-3 e trava T-35 | 🟢 CONFIRMADO |
-| [`src/types.ts`](file:///home/adomoraes/projects/na-prancheta/src/types.ts) | 1-32 | Tipos `Atleta`, `Evento`, `EventoPresenca`, `PosicaoCampo` | 🟢 CONFIRMADO |
-| [`src/data/initialData.ts`](file:///home/adomoraes/projects/na-prancheta/src/data/initialData.ts) | 1-133 | Definição do elenco base com posições táticas e números de camisa | 🟢 CONFIRMADO |
+| [`src/components/PranchetaTecnica.tsx`](src/components/PranchetaTecnica.tsx) | 1-254 | Componente `PranchetaTecnica`, lógica de formação 4-3-3 e trava T-35 | 🟢 CONFIRMADO |
+| [`src/types.ts`](src/types.ts) | 1-32 | Tipos `Atleta`, `Evento`, `EventoPresenca`, `PosicaoCampo` | 🟢 CONFIRMADO |
+| [`src/data/initialData.ts`](src/data/initialData.ts) | 1-133 | Definição do elenco base com posições táticas e números de camisa | 🟢 CONFIRMADO |

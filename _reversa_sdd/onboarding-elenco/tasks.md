@@ -2,7 +2,7 @@
 
 > Nível de Documentação: **Detalhado**  
 > Unit: `onboarding-elenco`  
-> Componente Base: [`src/components/SelfOnboardingModal.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/SelfOnboardingModal.tsx)
+> Componente Base: [`src/components/SelfOnboardingModal.tsx`](src/components/SelfOnboardingModal.tsx)
 
 ---
 
@@ -63,7 +63,9 @@
 
 ---
 
-## 5. Lacunas Pendentes (🔴)
+## 5. Status das Lacunas (🟢 / 🔴)
 
-- 🔴 **Validação de Camisa Única**: Impedir que dois atletas compartilhem o mesmo número de camisa no elenco ativo.
+- 🟢 **Validação de Camisa Única (Resolvido no Backend)**: `AtletaController::store` e `AdminController::storeAtleta` validam unicidade de `numero_camisa` (`1..99`) escopada por `time_id`.
+- 🟢 **Siglas Táticas Compatíveis (Resolvido no PR #27)**: `SelfOnboardingModal.tsx` envia siglas canônicas (`GOL`, `ZAG`, `LD`, `LE`, `VOL`, `MEI`, `PD`, `PE`, `ATA`) compatíveis com `max:10`.
 - 🔴 **Máscara de Telefone**: Implementar formatação automática `(XX) XXXXX-XXXX` para o WhatsApp do atleta.
+- 🔴 **Reconciliação de ID & Repasse de `numero_calcado`**: Repassar `numero_calcado` em `App.tsx::handleAddAtleta` e substituir o ID temporário `atl-*` pelo UUID retornado por `POST /api/atletas`.

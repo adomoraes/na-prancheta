@@ -87,6 +87,6 @@ Cenário: Cumprimento integral do checklist de devolução
 
 | Arquivo do Legado | Linhas | Símbolo / Responsabilidade | Confiança |
 |---|---|---|---|
-| [`src/components/AlmoxarifadoView.tsx`](file:///home/adomoraes/projects/na-prancheta/src/components/AlmoxarifadoView.tsx) | 1-129 | Componente `AlmoxarifadoView`, checklist tríplice e trava da resenha | 🟢 CONFIRMADO |
-| [`src/data/initialData.ts`](file:///home/adomoraes/projects/na-prancheta/src/data/initialData.ts) | 179-204 | Mock do inventário inicial de patrimônio (`initialPatrimonio`) | 🟢 CONFIRMADO |
-| [`src/types.ts`](file:///home/adomoraes/projects/na-prancheta/src/types.ts) | 90-99 | Interface `PatrimonioItem` | 🟢 CONFIRMADO |
+| [`src/components/AlmoxarifadoView.tsx`](src/components/AlmoxarifadoView.tsx) | 1-129 | Componente `AlmoxarifadoView`, checklist tríplice e trava da resenha | 🟢 CONFIRMADO |
+| [`src/data/initialData.ts`](src/data/initialData.ts) | 179-204 | Mock do inventário inicial de patrimônio (`initialPatrimonio`) | 🟢 CONFIRMADO |
+| [`src/types.ts`](src/types.ts) | 90-99 | Interface `PatrimonioItem` | 🟢 CONFIRMADO |
