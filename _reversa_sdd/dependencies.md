@@ -1,7 +1,7 @@
 # Dependências do Sistema — Na Prancheta
 
-> Gerado pelo **Reversa Scout** em 05/11/2026  
-> Origem: `package.json` (Frontend) e `backend/composer.json` (Backend)
+> Gerado pelo **Reversa Scout** em 06/12/2026 (Re-extração pós-M3; fontes externas atualizadas para Google Fonts `Outfit` + `Roboto`)  
+> Origem: `package.json` (Frontend), `index.html` (Fontes/GIS) e `backend/composer.json` (Backend)
 
 ---
 

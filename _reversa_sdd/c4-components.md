@@ -1,13 +1,15 @@
 # Diagrama C4 — Nível 3: Componentes Internos — Na Prancheta
 
-> Decomposição interna da SPA React 19 (`src/`) e da API Laravel 11 (`backend/app/`)
+> Decomposição interna da SPA React 19 + Material Design 3 (`src/`) e da API Laravel 11 (`backend/app/`) — atualizada em 2026-12-06
 
 ```mermaid
 flowchart LR
     subgraph Frontend["Container Frontend (React 19 SPA/PWA)"]
         AppRoot["App.tsx\n(Orquestrador de modos, hidratação e CSS vars)"]
+        ThemeCtx["ThemeContext.tsx + index.css\n(Tokens M3 Dark/Light + State Layers)"]
         AuthCtx["AuthContext.tsx + LoginModal.tsx\n(Sessão Sanctum, Google GIS, RBAC)"]
-        MobileUI["MobileNavigation.tsx + BottomSheet.tsx\n(Ergonomia Thumb Zone & visualViewport)"]
+        MobileUI["NavigationRail + MobileNavigation + BottomSheet\n(Rail 88px desktop, Bottom Bar + Thumb Zone mobile)"]
+        M3UI["Primitivas M3 (src/components/ui/)\n(M3Button, M3Card, M3Chip, M3SegmentedButton, M3Snackbar)"]
         MatchMods["Módulos de Jogo\n(VestiarioTimeline, MatchCard, PranchetaTecnica, Tesoureiro, Scout, Almoxarifado)"]
         WhitelabelUI["Módulos Whitelabel\n(ClubOnboarding, TenantBranding, PlansCheckout, ImpersonationBanner)"]
         AdminUI["AdminDashboard.tsx\n(Backoffice 9 abas ROOT)"]
@@ -25,11 +27,13 @@ flowchart LR
     end
 
     AppRoot --> AuthCtx
+    AppRoot --> ThemeCtx
     AppRoot --> MobileUI
     AppRoot --> MatchMods
     AppRoot --> WhitelabelUI
     AppRoot --> AdminUI
     AppRoot --> LandingUI
+    MatchMods & WhitelabelUI & AdminUI & LandingUI --> M3UI
     MatchMods & WhitelabelUI & AdminUI & LandingUI & AuthCtx --> ApiClients
     ApiClients -->|"REST JSON"| Middlewares
     Middlewares --> AuthCtrl & MatchCtrls & SaaSCtrls & BackofficeCtrls

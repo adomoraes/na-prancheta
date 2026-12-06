@@ -16,6 +16,16 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-06 18:10
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| PT-006 | 🟢 verde | Exclusividade transacional de MVP por partida preservada no backend |
+| UK-Scout | 🟢 verde | Upsert por `(partida_id, atleta_id)` preservado |
+| Min-0 | 🟢 verde | Validação não-negativa (`min:0`) preservada na API e UI M3 |
+| RBAC-Root | 🟢 verde | `/api/admin/scouts*` protegido por `role:root` |
+| Vite-Build | 🟢 verde | Build Vite e `tsc --noEmit` aprovados após redesign M3 |
+
 ### Re-extração 2026-12-03 17:06
 
 | ID | Veredito | Observação |

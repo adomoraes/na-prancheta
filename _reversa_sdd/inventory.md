@@ -1,7 +1,7 @@
 # Inventário do Sistema — Na Prancheta
 
-> Gerado pelo **Reversa Scout** em 05/11/2026  
-> Escopo: Mapeamento completo de superfície e inventário estrutural full-stack (React 19 + Laravel 11)
+> Gerado pelo **Reversa Scout** em 06/12/2026 (Re-extração pós-redesign Material Design 3 — PR #27)  
+> Escopo: Mapeamento completo de superfície e inventário estrutural full-stack (React 19 + Material Design 3 + Laravel 11)
 
 ---
 
@@ -11,11 +11,11 @@
 |---|---|
 | **Nome do Projeto** | Na Prancheta |
 | **Descrição** | Plataforma SaaS multi-tenant (Whitelabel) de gestão esportiva amadora: protocolo de vestiário T-50/T-35/T-25, presença, prancheta tática 4-3-3, vaquinha PIX, scout pós-jogo, almoxarifado, painel administrativo ROOT, assinaturas/planos e landing page comercial |
-| **Linguagens Principais** | PHP (^8.2 — 104 arquivos) & TypeScript (~5.8.2 — 39 arquivos `.ts`/`.tsx`) |
-| **Arquitetura** | Full-Stack desacoplado: Frontend SPA/PWA Mobile-First (React 19 + Vite 6 + Tailwind v4) + Backend REST API Multi-Tenant (Laravel 11 + Sanctum + SQLite/PostgreSQL) |
+| **Linguagens Principais** | PHP (^8.2 — 106 arquivos) & TypeScript (~5.8.2 — 46 arquivos `.ts`/`.tsx`) |
+| **Arquitetura** | Full-Stack desacoplado: Frontend SPA/PWA Mobile-First (React 19 + Vite 6 + Tailwind v4 + Material Design 3 Dark/Light) + Backend REST API Multi-Tenant (Laravel 11 + Sanctum + SQLite/PostgreSQL) |
 | **Build & Tooling** | Vite 6.2.3, TailwindCSS 4.1.14 (`@tailwindcss/vite`), `vite-plugin-pwa` 1.3.0, Composer, PHPUnit 11, Dedoc Scramble (OpenAPI) |
 | **Gerenciadores de Pacotes** | `npm` (Frontend) e `composer` (Backend) |
-| **Total de Arquivos Rastreados** | 184 arquivos de código, configuração e testes (excluindo `node_modules`, `vendor`, `dist`, `.reversa` e `_reversa_*`) |
+| **Total de Arquivos Rastreados** | 214 arquivos de código, configuração e testes (excluindo `node_modules`, `vendor`, `dist`, `.reversa`, `.agents`, `.impeccable` e `_reversa_*`) |
 
 ---
 
@@ -28,7 +28,9 @@ na-prancheta/
 ├── Dockerfile                    # Container multi-stage Frontend (Node build + Nginx)
 ├── docker-compose.yml            # Orquestração local Docker (Frontend + Backend + DB)
 ├── docker-compose.prod.yml       # Orquestração de produção (Coolify / Docker Compose)
-├── index.html                    # Entrada HTML da SPA / PWA com ícones e Google Fonts
+├── PRODUCT.md                    # Verdade de produto consolidada (Impeccable)
+├── DESIGN.md                     # Documentação viva do Design System Material Design 3
+├── index.html                    # Entrada HTML da SPA / PWA com Google Fonts (Outfit + Roboto) e tema M3
 ├── metadata.json                 # Metadados de capacidades da aplicação
 ├── package.json                  # Manifesto npm, scripts e dependências React 19 / PWA
 ├── start.sh                      # Script de inicialização unificada (Backend + Frontend)
@@ -42,9 +44,23 @@ na-prancheta/
 ├── scripts/
 │   └── verify-pwa.mjs            # Script automatizado de verificação de manifesto/SW PWA
 ├── src/                          # Código-fonte Frontend (React 19 + TypeScript)
-│   ├── App.tsx                   # Orquestrador raiz: abas, hidratação API, tenant branding e modais
-│   ├── index.css                 # Tokens visuais Tailwind v4, CSS vars whitelabel e utilitários mobile-first
-│   ├── main.tsx                  # Bootstrap React DOM + AuthProvider
+│   ├── App.tsx                   # Orquestrador raiz: M3 NavigationRail/MobileNavigation, hidratação API, tenant branding e modais
+│   ├── index.css                 # Tokens Material Design 3 (--md-sys-color-*, Dark/Light), state layers e safe-area
+│   ├── main.tsx                  # Bootstrap React DOM + ThemeProvider (M3 Dark/Light)
+│   ├── contexts/
+│   │   ├── AuthContext.tsx       # Autenticação Sanctum/Google GIS e RBAC
+│   │   └── ThemeContext.tsx      # Alternância persistente M3 Dark / M3 Light (data-theme)
+│   ├── components/
+│   │   ├── navigation/
+│   │   │   ├── MobileNavigation.tsx  # M3 Navigation Bar mobile (pílula 64x32dp)
+│   │   │   └── NavigationRail.tsx    # M3 Navigation Rail desktop (88px + FAB 56x56dp + pílula 56x32dp)
+│   │   ├── ui/
+│   │   │   ├── BottomSheet.tsx       # M3 Modal Bottom Sheet (28px, drag handle 32x4dp)
+│   │   │   ├── M3Button.tsx          # Botões canônicos M3 (filled, tonal, outlined, text, elevated)
+│   │   │   ├── M3Card.tsx            # Cards M3 (elevated, filled, outlined)
+│   │   │   ├── M3Chip.tsx            # Chips M3 (filter, assist, suggestion)
+│   │   │   ├── M3SegmentedButton.tsx # Segmented Button M3 conectado com checkmark
+│   │   │   └── M3Snackbar.tsx        # Snackbar M3 inverse-surface com auto-dismiss
 │   ├── types.ts                  # Contratos TypeScript de domínio, RBAC, Whitelabel e Billing
 │   ├── vite-env.d.ts             # Tipagens de ambiente Vite e PWA
 │   ├── components/

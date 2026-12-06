@@ -30,6 +30,14 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-06 18:10
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | Coluna `numero_calcado` permanece nullable sem quebrar listagens na API ou UI M3 |
+| W002 | 🟢 verde | Faixa `25..50` preservada em `AtletaController`, `AdminController` e `SelfOnboardingModal.tsx` |
+| W003 | 🟢 verde | Atualização parcial em `AdminController::updateAtleta` continua opcional para `numero_calcado` |
+
 ### Re-extração 2026-12-03 17:06
 
 | ID | Veredito | Observação |

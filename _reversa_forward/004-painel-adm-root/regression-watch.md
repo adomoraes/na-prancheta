@@ -34,6 +34,14 @@ Itens resolvidos ou obsoletos após migrações de arquitetura futuras.
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-06 18:10
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | Prefixo `/api/admin/*` protegido por `auth:sanctum` + `role:root` (`_reversa_sdd/painel-admin-backoffice/`) |
+| W002 | 🟢 verde | Soft delete (`ativo: false`) de atletas preservado no `AdminController` |
+| W003 | 🟢 verde | `AdminDashboard.tsx` permanece isolado em `currentView === 'admin'`, fora da Navigation Bar/Rail |
+
 ### Re-extração 2026-12-03 17:06
 
 | ID | Veredito | Observação |

@@ -18,13 +18,13 @@
   ],
   "pending": [],
   "redator_progress": {
-    "last_completed": "_reversa_sdd/openapi/na-prancheta-api.yaml",
-    "total_completed": 37,
-    "total_files": 37
+    "last_completed": "_reversa_sdd/traceability/code-spec-matrix.md",
+    "total_completed": 42,
+    "total_files": 42
   },
   "checkpoints": {
     "scout": {
-      "completed_at": "2026-11-05T16:20:00-03:00",
+      "completed_at": "2026-12-06T18:08:00-03:00",
       "files": [
         "_reversa_sdd/inventory.md",
         "_reversa_sdd/dependencies.md",
@@ -32,7 +32,7 @@
       ]
     },
     "archaeologist": {
-      "completed_at": "2026-11-05T16:25:00-03:00",
+      "completed_at": "2026-12-06T18:11:30-03:00",
       "modules_analyzed": [
         "protocolo-vestiario",
         "confirmacao-presenca",
@@ -44,7 +44,8 @@
         "autenticacao-rbac",
         "painel-admin-backoffice",
         "whitelabel-assinaturas",
-        "landing-investidores-pwa"
+        "landing-investidores-pwa",
+        "design-system-m3"
       ],
       "modules_pending": [],
       "files": [
@@ -68,11 +69,12 @@
         "_reversa_sdd/flowcharts/painel-admin-backoffice-impersonate.md",
         "_reversa_sdd/flowcharts/whitelabel-assinaturas.md",
         "_reversa_sdd/flowcharts/whitelabel-assinaturas-webhook.md",
-        "_reversa_sdd/flowcharts/landing-investidores-pwa.md"
+        "_reversa_sdd/flowcharts/landing-investidores-pwa.md",
+        "_reversa_sdd/flowcharts/design-system-m3.md"
       ]
     },
     "detective": {
-      "completed_at": "2026-11-05T16:38:30-03:00",
+      "completed_at": "2026-12-06T18:12:30-03:00",
       "files": [
         "_reversa_sdd/domain.md",
         "_reversa_sdd/state-machines.md",
@@ -85,11 +87,12 @@
         "_reversa_sdd/adrs/006-migracao-backend-laravel-sanctum-rbac.md",
         "_reversa_sdd/adrs/007-arquitetura-pwa-mobile-first-thumb-zone.md",
         "_reversa_sdd/adrs/008-multi-tenancy-whitelabel-billing-pix-idempotente.md",
-        "_reversa_sdd/adrs/009-blindagem-deploy-coolify-docker.md"
+        "_reversa_sdd/adrs/009-blindagem-deploy-coolify-docker.md",
+        "_reversa_sdd/adrs/010-redesign-material-design-3-dark-light.md"
       ]
     },
     "architect": {
-      "completed_at": "2026-11-05T16:41:00-03:00",
+      "completed_at": "2026-12-06T18:12:30-03:00",
       "files": [
         "_reversa_sdd/architecture.md",
         "_reversa_sdd/c4-context.md",
@@ -101,7 +104,7 @@
       ]
     },
     "redator": {
-      "completed_at": "2026-09-18T14:30:00-03:00",
+      "completed_at": "2026-12-06T18:13:30-03:00",
       "files": [
         "_reversa_sdd/protocolo-vestiario/requirements.md",
         "_reversa_sdd/protocolo-vestiario/design.md",
@@ -124,13 +127,31 @@
         "_reversa_sdd/onboarding-elenco/requirements.md",
         "_reversa_sdd/onboarding-elenco/design.md",
         "_reversa_sdd/onboarding-elenco/tasks.md",
+        "_reversa_sdd/autenticacao-rbac/requirements.md",
+        "_reversa_sdd/autenticacao-rbac/design.md",
+        "_reversa_sdd/autenticacao-rbac/tasks.md",
+        "_reversa_sdd/painel-admin-backoffice/requirements.md",
+        "_reversa_sdd/painel-admin-backoffice/design.md",
+        "_reversa_sdd/painel-admin-backoffice/tasks.md",
+        "_reversa_sdd/whitelabel-assinaturas/requirements.md",
+        "_reversa_sdd/whitelabel-assinaturas/design.md",
+        "_reversa_sdd/whitelabel-assinaturas/tasks.md",
+        "_reversa_sdd/landing-investidores-pwa/requirements.md",
+        "_reversa_sdd/landing-investidores-pwa/design.md",
+        "_reversa_sdd/landing-investidores-pwa/tasks.md",
+        "_reversa_sdd/design-system-m3/requirements.md",
+        "_reversa_sdd/design-system-m3/design.md",
+        "_reversa_sdd/design-system-m3/tasks.md",
+        "_reversa_sdd/design-system-m3/contracts.md",
+        "_reversa_sdd/design-system-m3/edge-cases.md",
+        "_reversa_sdd/openapi/na-prancheta-api.yaml",
         "_reversa_sdd/user-stories/jornada-dia-de-jogo.md",
         "_reversa_sdd/traceability/code-spec-matrix.md"
       ]
     },
     "reviewer": {
-      "completed_at": "2026-12-03T17:06:00-03:00",
-      "confidence_score": 97.1,
+      "completed_at": "2026-12-06T18:15:00-03:00",
+      "confidence_score": 97.2,
       "files": [
         "_reversa_sdd/questions.md",
         "_reversa_sdd/gaps.md",

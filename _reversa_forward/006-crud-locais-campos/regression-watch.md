@@ -31,6 +31,15 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-06 18:10
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | `partidas.local_id` mantém `nullOnDelete` preservando partidas passadas |
+| W002 | 🟢 verde | Unicidade de `locais.nome` por `time_id` preservada |
+| W003 | 🟢 verde | `/api/admin/locais` protegido por `role:root` |
+| W004 | 🟢 verde | `GET /api/locais` retorna estritamente registros com `ativo = true` |
+
 ### Re-extração 2026-12-03 17:06
 
 | ID | Veredito | Observação |

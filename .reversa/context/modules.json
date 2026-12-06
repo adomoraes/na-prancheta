@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-05T16:25:00-03:00",
+  "generated_at": "2026-12-06T18:11:00-03:00",
   "modules": [
     {
       "name": "protocolo-vestiario",
@@ -680,6 +680,83 @@
       "dependencies": ["whitelabel-assinaturas"],
       "algorithms": [
         "Detecção de teclado virtual via window.visualViewport e gerenciamento de atualização/instalação do Service Worker Workbox"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "design-system-m3",
+      "path": "src/index.css",
+      "purpose": "Sistema de design Material Design 3 (tokens tonais Dark/Light, ThemeContext, NavigationRail desktop, MobileNavigation M3, BottomSheet M3 e primitivas M3Button, M3Card, M3Chip, M3SegmentedButton, M3Snackbar).",
+      "primary_files": [
+        "index.html",
+        "src/index.css",
+        "src/main.tsx",
+        "src/contexts/ThemeContext.tsx",
+        "src/components/Header.tsx",
+        "src/components/navigation/NavigationRail.tsx",
+        "src/components/navigation/MobileNavigation.tsx",
+        "src/components/ui/BottomSheet.tsx",
+        "src/components/ui/M3Button.tsx",
+        "src/components/ui/M3Card.tsx",
+        "src/components/ui/M3Chip.tsx",
+        "src/components/ui/M3SegmentedButton.tsx",
+        "src/components/ui/M3Snackbar.tsx",
+        "DESIGN.md"
+      ],
+      "functions": [
+        {
+          "name": "ThemeProvider",
+          "file": "src/contexts/ThemeContext.tsx",
+          "params": ["children: React.ReactNode"],
+          "returns": "JSX.Element",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "NavigationRail",
+          "file": "src/components/navigation/NavigationRail.tsx",
+          "params": ["NavigationRailProps"],
+          "returns": "JSX.Element",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "M3Button",
+          "file": "src/components/ui/M3Button.tsx",
+          "params": ["M3ButtonProps"],
+          "returns": "JSX.Element",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "M3SegmentedButton",
+          "file": "src/components/ui/M3SegmentedButton.tsx",
+          "params": ["M3SegmentedButtonProps<T>"],
+          "returns": "JSX.Element",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "M3ThemeMode",
+          "fields": [
+            { "name": "theme", "type": "'dark' | 'light'", "required": true }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "Tema padrão é M3 Dark Tonal; alternância atualiza atributo data-theme no documentElement, localStorage (naprancheta_m3_theme) e meta[name=theme-color].",
+          "location": "src/contexts/ThemeContext.tsx:16-43",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Em viewports >= 768px (md), a navegação usa M3 NavigationRail lateral (88px) com FAB de Self-Onboarding e pílula 56x32dp em secondary-container; em < 768px usa MobileNavigation com pílula 64x32dp.",
+          "location": "src/components/navigation/NavigationRail.tsx:46-127, src/components/navigation/MobileNavigation.tsx:53-114",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": ["landing-investidores-pwa", "whitelabel-assinaturas"],
+      "algorithms": [
+        "Resolução de tema M3 Dark/Light com fallback seguro de localStorage e state layers CSS via currentColor"
       ],
       "complexity": "medium"
     }

@@ -23,6 +23,16 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-06 18:10
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| Tenant-Isolation | 🟢 verde | Isolamento multi-tenant por `time_id` e `EnsureTenantContext` preservados |
+| Clube-Fundador | 🟢 verde | Clube fundador legado preservado sem bloqueios indevidos |
+| Public-Partidas | 🟢 verde | Leituras públicas `/partidas/{id}` preservadas |
+| Webhook-Idempotency | 🟢 verde | Deduplicação por `webhook_events.event_id` preservada |
+| Impersonate-RBAC | 🟢 verde | Restrição `isRoot()` e `ImpersonationBanner.tsx` (M3) preservados |
+
 ### Re-extração 2026-12-03 17:06
 
 | ID | Veredito | Observação |

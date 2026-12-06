@@ -18,6 +18,12 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-06 18:10
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| ALL | 🟢 verde | Regras de `Adversario` (`exists`, snapshot imutável, `unique` por `time_id`, `nullOnDelete`) preservadas |
+
 ### Re-extração 2026-12-03 17:06
 
 | ID | Veredito | Observação |
