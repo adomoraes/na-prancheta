@@ -105,7 +105,22 @@ export default defineConfig(() => {
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      watch:
+        process.env.DISABLE_HMR === 'true'
+          ? null
+          : {
+              ignored: [
+                '**/backend/**',
+                '**/_reversa_sdd/**',
+                '**/_reversa_docs/**',
+                '**/_reversa_forward/**',
+                '**/_reversa_bugs/**',
+                '**/_reversa_refactor/**',
+                '**/.reversa/**',
+                '**/dist/**',
+                '**/.git/**',
+              ],
+            },
     },
   };
 });
