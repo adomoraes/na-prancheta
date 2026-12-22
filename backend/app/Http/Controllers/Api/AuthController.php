@@ -144,9 +144,10 @@ class AuthController extends Controller
 
             // Tenta vincular automaticamente a um atleta existente por e-mail ou nome
             if ($email) {
+                $normalizedName = mb_strtolower($name);
                 $atleta = Atleta::whereNull('user_id')
-                    ->where(function ($q) use ($name) {
-                        $q->where('nome', 'ILIKE', "%{$name}%");
+                    ->where(function ($q) use ($normalizedName) {
+                        $q->whereRaw('LOWER(nome) LIKE ?', ["%{$normalizedName}%"]);
                     })->first();
 
                 if ($atleta) {
